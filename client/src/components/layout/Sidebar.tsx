@@ -8,7 +8,9 @@ import {
   MessageSquare, 
   Settings, 
   LogOut,
-  Sparkles
+  Sparkles,
+  Megaphone,
+  Lightbulb
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -17,6 +19,8 @@ const sidebarItems = [
   { icon: Calendar, label: "Content Calendar", href: "/app/calendar" },
   { icon: PenTool, label: "Content Studio", href: "/app/studio" },
   { icon: BarChart2, label: "Analytics", href: "/app/analytics" },
+  { icon: Megaphone, label: "Campaigns", href: "/app/campaigns" },
+  { icon: Lightbulb, label: "Strategist", href: "/app/strategist" },
   { icon: MessageSquare, label: "Sterling AI", href: "/app/sterling" },
   { icon: Settings, label: "Settings", href: "/app/settings" },
 ];
@@ -26,13 +30,13 @@ export function Sidebar() {
   const { logoutMutation } = useAuth();
 
   return (
-    <aside className="w-64 bg-[#161821] border-r border-white/5 flex flex-col fixed h-screen z-50">
+    <aside className="w-64 bg-card border-r border-border flex flex-col fixed h-screen z-50 shadow-sm">
       <div className="p-8">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary/20">
             <span className="text-xl font-display font-bold">A</span>
           </div>
-          <span className="text-xl font-display font-bold text-white tracking-tight">Adelo<span className="text-primary">.ai</span></span>
+          <span className="text-xl font-display font-bold text-foreground tracking-tight">Adelo<span className="text-primary">.ai</span></span>
         </div>
       </div>
 
@@ -45,10 +49,10 @@ export function Sidebar() {
                 "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group cursor-pointer",
                 isActive 
                   ? "bg-primary text-white shadow-lg shadow-primary/10" 
-                  : "text-gray-400 hover:text-white hover:bg-white/5"
+                  : "text-muted-foreground hover:text-primary hover:bg-primary/5"
               )}>
-                <item.icon size={20} className={cn(isActive ? "text-white" : "text-gray-500 group-hover:text-primary transition-colors")} />
-                <span className="font-medium text-sm">{item.label}</span>
+                <item.icon size={20} className={cn(isActive ? "text-white" : "text-muted-foreground group-hover:text-primary transition-colors")} />
+                <span className="font-semibold text-sm">{item.label}</span>
               </div>
             </Link>
           );
@@ -56,16 +60,16 @@ export function Sidebar() {
       </nav>
 
       <div className="p-4">
-        <div className="bg-gradient-to-br from-primary/10 to-purple-500/10 border border-primary/20 rounded-2xl p-5 relative overflow-hidden group">
+        <div className="bg-gradient-to-br from-primary/10 to-purple-500/10 border border-primary/20 rounded-2xl p-5 relative overflow-hidden group shadow-sm">
           <div className="relative z-10">
             <div className="flex items-center gap-2 text-primary mb-2">
               <Sparkles size={14} />
               <span className="text-[10px] font-bold uppercase tracking-wider">Pro Insight</span>
             </div>
-            <p className="text-xs text-gray-400 leading-relaxed mb-4">
+            <p className="text-xs text-muted-foreground leading-relaxed mb-4 font-medium">
               Unlock Sterling's full potential with advanced analytics.
             </p>
-            <button className="w-full py-2 bg-white/5 hover:bg-white/10 text-white text-xs font-bold rounded-lg transition-colors border border-white/10">
+            <button className="w-full py-2 bg-white hover:bg-muted text-primary text-[10px] font-bold rounded-lg transition-colors border border-border shadow-sm uppercase tracking-wider">
               Upgrade Plan
             </button>
           </div>
@@ -73,7 +77,7 @@ export function Sidebar() {
 
         <button 
           onClick={() => logoutMutation.mutate()}
-          className="w-full mt-4 flex items-center gap-3 px-4 py-3 text-gray-500 hover:text-red-400 hover:bg-red-500/5 rounded-xl transition-all text-sm font-medium"
+          className="w-full mt-4 flex items-center gap-3 px-4 py-3 text-muted-foreground hover:text-red-500 hover:bg-red-500/5 rounded-xl transition-all text-sm font-semibold"
         >
           <LogOut size={18} />
           Sign Out

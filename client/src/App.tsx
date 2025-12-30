@@ -12,6 +12,10 @@ import AuthPage from "@/pages/AuthPage";
 import Dashboard from "@/pages/Dashboard";
 import Studio from "@/pages/Studio";
 import ContentCalendar from "@/pages/ContentCalendar";
+import Analytics from "@/pages/Analytics";
+import Campaigns from "@/pages/Campaigns";
+import Strategist from "@/pages/Strategist";
+import SterlingAI from "@/pages/SterlingAI";
 import NotFound from "@/pages/not-found";
 
 function ProtectedRoute({ component: Component }: { component: React.ComponentType }) {
@@ -47,6 +51,18 @@ function Router() {
       </Route>
       <Route path="/app/studio">
         <ProtectedRoute component={Studio} />
+      </Route>
+      <Route path="/app/analytics">
+        <ProtectedRoute component={Analytics} />
+      </Route>
+      <Route path="/app/campaigns">
+        <ProtectedRoute component={Campaigns} />
+      </Route>
+      <Route path="/app/strategist">
+        <ProtectedRoute component={Strategist} />
+      </Route>
+      <Route path="/app/sterling">
+        <ProtectedRoute component={SterlingAI} />
       </Route>
       
       {/* Catch-all */}
