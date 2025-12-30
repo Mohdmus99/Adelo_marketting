@@ -1,0 +1,338 @@
+Here’s the more technical, Replit Agent friendly master prompt. It includes that you’ve attached references and Adelo logos, and that the agent can use your existing links as guidance.
+
+Copy and paste all of this into Replit.
+
+---
+
+Build a production-ready full-stack SaaS web app named Adelo (adelo.ai). This app is an AI-native marketing suite for small businesses with deep onboarding personalization, social profile intelligence, content creation + scheduling, analytics + AI insights, and a global AI assistant named Sterling.
+
+I have attached:
+
+* Visual reference screenshots (premium SaaS landing pages, Blaze-style UI, Realize-style sections, analytics layouts, content flows)
+* Adelo logos (logo-only and logo-with-wordmark)
+  Use these references to match polish, hierarchy, spacing, and premium feel. Use Adelo logos consistently across pre-login and post-login UI. Do not copy layouts directly, but the finished product must look and feel premium and branded, not templated.
+
+If needed for inspiration, you can also reference these existing Adelo links:
+
+* adelo.ai
+* [https://social.adelo.ai/](https://social.adelo.ai/)
+* [https://adelo-cb9e1df4.base44.app/](https://adelo-cb9e1df4.base44.app/)
+  These are guidance only; rebuild the full experience in this Replit project.
+
+Core product requirements
+Adelo must feel premium, calm, intelligent, guided. The user should rarely feel confused about what to do next. AI is embedded throughout the platform via:
+
+* Global Sterling assistant (floating dock on all post-login pages)
+* Dedicated Sterling page for full chat hub and tools
+* Inline AI “i” icons next to metrics, labels, charts, campaign elements, etc.
+* Page-level “Performance Summary” and “Sterling Daily Insight” modules with actionable next steps
+
+Sterling writing standards (must enforce globally)
+Sterling responses must never be a wall of text. Always format as:
+
+* Short greeting + context
+* Section headers (short)
+* Bullet points for recommendations
+* Clear spacing and paragraph breaks
+* End with a clear next action or question
+
+Tone: senior marketing strategist, calm, confident, clear. No filler or buzzwords.
+
+Tech stack requirements (choose a solid default)
+Use a modern React stack:
+
+* Next.js (App Router) or Vite + React Router (either is fine; prioritize speed and routing clarity)
+* TypeScript
+* TailwindCSS
+* Component library: shadcn/ui or equivalent (buttons, cards, tabs, dialogs) but customize heavily so it does not look like defaults
+* Icons: lucide-react
+* Charts: Recharts
+* Animations: Framer Motion (subtle)
+
+Backend:
+
+* For v1, mock data is acceptable but structure code like a real app
+* Use a simple DB (SQLite/Prisma or Supabase mock) or local JSON store for rapid build
+* Auth can be mocked but implement real route guards and user session shape
+* “Connect social profiles” can be simulated but must have realistic mock data models
+
+Global branding system (premium dark theme)
+Colors:
+
+* Primary background: #0E0F13
+* Secondary panels: #161821
+* Primary accent: #4F7CFF
+* AI gradient accent: #7B8CFF to #4FD1FF (use sparingly)
+* Success muted green, warning soft amber, error muted red
+  Typography: Inter or SF Pro style with clear typographic scale.
+  Visual rules:
+* Increase spacing and breathing room (premium feel)
+* Refined cards with subtle depth/shadow, soft rounded corners
+* Clear hierarchy, intentional layouts, not stacked blocks
+* AI elements have controlled glow/gradient accents only where AI is active
+  Branding:
+* Use attached Adelo logos. Make the logo visible and confidently sized on landing hero, navbar, sidebar header, dashboard, and Sterling UI.
+
+App routing and information architecture
+Two experiences:
+Pre-login marketing site:
+
+* /
+* /pricing
+* /contact
+* /signin
+* /start (start free trial)
+
+Post-login app:
+
+* /app/dashboard
+* /app/calendar
+* /app/studio
+* /app/analytics
+* /app/campaigns
+* /app/strategist
+* /app/ideas
+* /app/brand
+* /app/lifecycle
+* /app/sterling
+* /app/settings
+
+App behavior:
+
+* The preview must start at the pre-login home page (/)
+* No post-login sidebar on pre-login pages
+* Sign out must redirect back to pre-login home (/)
+
+Data models (define cleanly even if mocked)
+UserProfile:
+
+* id
+* businessName
+* industry
+* websiteUrl
+* goals (array)
+* targetAudience: ageRange, location, persona
+* brandVoice: tone, descriptors, doDonts, examples
+* preferredPlatforms
+* competitors
+* onboardingCompleted boolean
+
+SocialProfileConnection:
+
+* platform (instagram|tiktok|linkedin)
+* connected boolean
+* username
+* followerCount
+* engagementRate
+* avgPostsPerWeek
+* topFormats (array)
+* bestTimes (array)
+* topPosts (array of { id, title, thumbnailUrl, engagement })
+
+ContentItem:
+
+* id
+* title
+* caption
+* platform
+* format (post|reel|story|video|carousel)
+* scheduledAt datetime
+* status (draft|scheduled|live|archived)
+* aiSuggested boolean
+* assetType (image|video)
+* assetUrl
+* tags (array)
+
+Campaign:
+
+* id
+* name
+* objective
+* platform(s)
+* status (draft|active|paused|completed)
+* budget
+* targeting: ageRange, interests, geo (mock)
+* metrics: impressions, clicks, ctr, conversions, spend, roas
+* creatives: (array)
+* createdAt
+
+SterlingConversation:
+
+* id
+* title
+* messages: {role, content, createdAt, context}
+* uploads: {fileName, fileType, fileUrl}
+
+Feature requirements by page
+
+1. Pre-login Home Page (premium and long)
+   Use attached references to build a conversion-focused landing:
+
+* Header nav: Home, Pricing, Contact + grouped CTAs (Start Free Trial, Sign In)
+* Hero: bold headline, subheadline, primary CTA, product preview mock
+* “How Adelo works” step flow (3–5 steps)
+* Feature highlights: onboarding intelligence, calendar, studio, analytics, campaigns, Sterling
+* Social proof / performance highlight cards (numbers with credibility styling)
+* Testimonials section (mocked)
+* FAQ section at the end (populated and useful)
+* Footer includes socials: LinkedIn and Instagram links (not in header)
+
+2. Pricing Page
+
+* Tiers with included features
+* Clear CTA buttons
+
+3. Contact Page
+
+* Contact form (mock submit)
+* Basic company info
+
+4. Auth Pages
+
+* Sign in mock
+* Start trial can route to sign in then onboarding
+
+5. Onboarding Flow (pre-account personalization)
+   Guided multi-step flow collecting user profile fields and social connections before fully entering the app.
+
+* Steps: business basics, website URL, goals, audience, brand tone, connect socials
+* Store profile persistently and use it throughout the app
+
+6. Post-login layout
+
+* Premium sidebar with tools listed
+* Global Sterling floating dock visible on every /app route
+* No dead links
+
+7. Dashboard
+   Include:
+
+* Performance snapshot cards
+* Connected social profiles module (quick stats and connection status)
+* Active campaigns overview
+* Upcoming scheduled content preview
+* “Performance Summary” module (2–4 bullets)
+* “Sterling Daily Insight” module (actionable next steps)
+  Include AI info icons next to metrics.
+
+8. Content Calendar (must look like a real calendar)
+   Implement:
+
+* Weekly view (true week grid)
+* Monthly view (month grid)
+* List view
+  Editing:
+* Click item opens right-side edit panel (not modal)
+* Editable fields: title, caption, platform, format, date/time, status
+* Must allow changing creative asset (image/video) directly in calendar edit panel (upload/replace)
+  AI:
+* “Edit with AI” actions: concise, stronger CTA, tone shift, platform rewrite, clarity improvement
+* AI posting cadence suggestions and best-time suggestions (use mock social profile data)
+
+9. Content Studio (tabs: Create / Repurpose / Analyze)
+   Create:
+
+* Generate new content by platform, goal, tone, dimensions, format
+* Provide variations + preview
+  Repurpose:
+* Upload long-form content (doc/text)
+* Generate IG captions, LinkedIn posts, TikTok scripts, reel/story concepts
+* Outputs editable manually and via AI
+* One-click send to calendar
+  Analyze:
+* Upload or paste content for critique: hook, clarity, CTA, platform fit
+  Uploads:
+* Support uploads in Studio and Sterling (docs/images/videos)
+* “Use as reference” toggle to influence generation (simulated)
+
+10. Analytics
+    Include:
+
+* Cross-platform comparison charts (IG/TikTok/LinkedIn)
+* Best posting times per platform
+* Top formats
+* Top posts
+* Campaign analytics summary
+  AI:
+* Sterling explains what’s happening, why it matters, what to do next
+* Identify underperformers, suggest budget reallocations, targeting refinements, platform shifts (simulated)
+  Include performance summary + daily insight modules.
+
+11. Campaigns (AI-driven campaign builder)
+    Workflow:
+
+* User selects goal, audience, budget, platform, offer, timeframe
+* Sterling suggests objective, targeting, creative formats, ad copy variations, placements
+* User can “launch” campaign (simulated), appears in dashboard + analytics
+
+12. Strategist (Blaze-inspired strategy)
+    Angle cards:
+
+* Pain point, educational, authority, objection handling, promotional
+  Each includes hook options, CTA options, platform and format suggestions, “why it works”
+  Actions: approve, customize, send to calendar, add to backlog
+
+13. Ideas Backlog
+    Queue with statuses:
+
+* New, Approved, Scheduled, Discarded
+  Actions: approve, edit, schedule, discard
+  Include top summary counts.
+  Allow AI to refresh suggestions (simulated).
+  One-click add to calendar.
+
+14. Brand Voice Memory
+    Store:
+
+* voice description, tone attributes, do/don’ts, examples by platform
+* hook/headline/CTA library (simulated best performers)
+  Ensure generation uses this memory.
+
+15. Lifecycle Tracking
+    Pipeline: Idea -> Draft -> Scheduled -> Live -> Performance Review
+    Show content items in stages with Sterling notes.
+
+16. Sterling page (dedicated hub)
+
+* conversation list + chat window
+* uploads (docs/images/videos)
+* quick tools: rewrite, generate ideas, campaign builder, analyze performance, repurpose
+  Sterling must be context-aware of:
+* current page
+* user profile
+* connected socials
+* recent performance (mock)
+* previously successful strategies (mock memory)
+
+Global AI info icons
+Add info icons on:
+
+* dashboard metrics
+* analytics charts
+* campaign fields
+* calendar cadence hints
+* content scoring/analysis metrics
+  Tooltips/panels must explain: meaning, why it matters, what to do next.
+
+Seeded sample data (must)
+Populate:
+
+* calendar with realistic content items across platforms and statuses
+* campaigns with realistic metrics
+* social profiles with realistic stats
+* strategist angles and ideas backlog items
+  Empty states should still be designed, but the default view should feel alive.
+
+Acceptance tests (must pass)
+
+* UI looks premium and branded, not templated
+* Sterling outputs are formatted with spacing, headers, bullets, and next steps
+* Calendar is a real calendar grid and items are editable including creative asset replacement
+* Social profiles are visible and used for personalization throughout
+* Landing page is long, premium, conversion-focused with FAQ
+* Sign out returns to home page
+* All routes work and sidebar is post-login only
+
+Build the full app now with clean code organization, reusable components, and clear mock service layers so real API integrations can replace mocks later without redesign.
+
+---
