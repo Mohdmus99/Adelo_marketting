@@ -41,15 +41,15 @@ export function Sidebar() {
           const isActive = location === item.href;
           return (
             <Link key={item.href} href={item.href}>
-              <a className={cn(
-                "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group",
+              <div className={cn(
+                "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group cursor-pointer",
                 isActive 
                   ? "bg-primary text-white shadow-lg shadow-primary/10" 
                   : "text-gray-400 hover:text-white hover:bg-white/5"
               )}>
                 <item.icon size={20} className={cn(isActive ? "text-white" : "text-gray-500 group-hover:text-primary transition-colors")} />
                 <span className="font-medium text-sm">{item.label}</span>
-              </a>
+              </div>
             </Link>
           );
         })}

@@ -106,7 +106,7 @@ export async function registerRoutes(
 
   // === STERLING AI (Manual Implementation - for non-streaming simple use) ===
   app.get(api.sterling.history.path, requireAuth, async (req, res) => {
-    const history = await storage.getSterlingMessages(req.user!.id);
+    const history = await storage.getMessages(req.user!.id);
     res.json(history);
   });
 
