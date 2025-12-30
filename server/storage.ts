@@ -1,10 +1,10 @@
 import { db } from "./db";
 import {
-  users, posts, campaigns, analytics, messages,
+  users, posts, campaigns, analytics, sterlingMessages,
   type User, type InsertUser,
   type Post, type InsertPost,
   type Campaign, type InsertCampaign,
-  type Message, type InsertMessage,
+  type SterlingMessage, type InsertSterlingMessage,
   type Analytics
 } from "@shared/schema";
 import { eq, desc } from "drizzle-orm";
@@ -30,8 +30,8 @@ export interface IStorage {
   getAnalytics(userId: number): Promise<Analytics[]>;
 
   // Sterling
-  getMessages(userId: number): Promise<Message[]>;
-  createMessage(message: InsertMessage & { userId: number }): Promise<Message>;
+  getMessages(userId: number): Promise<SterlingMessage[]>;
+  createMessage(message: InsertSterlingMessage & { userId: number }): Promise<SterlingMessage>;
 
   sessionStore: any;
   seedSampleData(userId: number): Promise<void>;
@@ -87,12 +87,12 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(analytics).where(eq(analytics.userId, userId));
   }
 
-  async getMessages(userId: number): Promise<Message[]> {
-    return await db.select().from(messages).where(eq(messages.userId, userId)).orderBy(messages.createdAt);
+  async getMessages(userId: number): Promise<SterlingMessage[]> {
+    return await db.select().from(sterlingMessages).where(eq(sterlingMessages.userId, userId)).orderBy(sterlingMessages.createdAt);
   }
 
-  async createMessage(message: InsertMessage & { userId: number }): Promise<Message> {
-    const [newMessage] = await db.insert(messages).values(message).returning();
+  async createMessage(message: InsertSterlingMessage & { userId: number }): Promise<SterlingMessage> {
+    const [newMessage] = await db.insert(sterlingMessages).values(message).returning();
     return newMessage;
   }
 
