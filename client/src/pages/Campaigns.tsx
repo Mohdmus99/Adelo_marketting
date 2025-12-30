@@ -1,70 +1,184 @@
+import { useState } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Megaphone, Target, ArrowUpRight, Clock } from "lucide-react";
+import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
+import { Megaphone, Target, ArrowUpRight, Clock, Sparkles, Loader2, Rocket, Info } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function Campaigns() {
-  const campaigns = [
-    { name: "Winter Collection Launch", status: "active", spend: "$1,240", impressions: "45K", ctr: "3.2%" },
-    { name: "Brand Awareness Q4", status: "planning", spend: "$0", impressions: "0", ctr: "0%" },
-    { name: "Holiday Flash Sale", status: "completed", spend: "$3,500", impressions: "120K", ctr: "4.8%" },
-  ];
+  const [isBuilding, setIsBuilding] = useState(false);
+  const [recommendation, setRecommendation] = useState<any>(null);
+  const [campaigns, setCampaigns] = useState([
+    { id: 1, name: "Winter Collection Launch", platform: "Instagram", objective: "Conversions", status: "active", budget: "$2,500", spend: "$1,240", ctr: "3.2%" },
+    { id: 2, name: "Brand Awareness Q4", platform: "LinkedIn", objective: "Reach", status: "planning", budget: "$1,000", spend: "$0", ctr: "0%" },
+    { id: 3, name: "Holiday Flash Sale", platform: "TikTok", objective: "Traffic", status: "completed", budget: "$3,500", spend: "$3,500", ctr: "4.8%" },
+    { id: 4, name: "Newsletter Growth", platform: "Meta", objective: "Leads", status: "active", budget: "$500", spend: "$210", ctr: "2.1%" },
+    { id: 5, name: "New Product Teaser", platform: "YouTube", objective: "Views", status: "planning", budget: "$2,000", spend: "$0", ctr: "0%" },
+  ]);
+
+  const handleGeneratePlan = () => {
+    setIsBuilding(true);
+    setTimeout(() => {
+      setRecommendation({
+        targeting: ["Small Business Owners (US)", "Interests: Digital Marketing, AI", "Ages: 25-45"],
+        adCopy: [
+          "Scale your business without the overhead. Try Adelo's AI marketing suite today.",
+          "Consistency is the key to growth. Automate your strategy with Sterling AI.",
+          "High-converting content in seconds. Stop guessing, start growing."
+        ],
+        formats: ["Vertical Video (Reels)", "Carousel Post", "Single Static Image"]
+      });
+      setIsBuilding(false);
+    }, 1500);
+  };
+
+  const handleLaunch = () => {
+    setCampaigns(prev => prev.map(c => c.id === 2 ? {...c, status: "active"} : c));
+    setRecommendation(null);
+  };
 
   return (
     <AppLayout>
-      <div className="max-w-7xl mx-auto space-y-8">
+      <div className="max-w-7xl mx-auto space-y-8 pb-12">
         <div className="flex items-end justify-between">
           <div>
-            <h1 className="text-3xl font-display font-bold text-foreground">Marketing Campaigns</h1>
-            <p className="text-muted-foreground">Manage and optimize your paid and organic marketing efforts.</p>
+            <h1 className="text-3xl font-display font-bold text-foreground">Campaign Management</h1>
+            <p className="text-muted-foreground">Strategic paid media optimization powered by Sterling.</p>
           </div>
-          <button className="px-5 py-2.5 bg-primary text-white rounded-xl font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all text-sm uppercase tracking-wider">
-            Create Campaign
-          </button>
         </div>
 
-        <div className="grid grid-cols-1 gap-6">
-          {campaigns.map((camp, i) => (
-            <Card key={i} className="shadow-sm border-border hover:border-primary/20 transition-colors">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className="p-3 bg-primary/10 rounded-xl text-primary">
-                      <Megaphone size={20} />
+        {/* AI Builder */}
+        <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-purple-500/5 shadow-md overflow-hidden relative">
+          <div className="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
+            <Megaphone size={120} />
+          </div>
+          <CardHeader>
+            <div className="flex items-center gap-2 mb-1">
+              <Sparkles size={16} className="text-primary" />
+              <CardTitle className="text-lg">AI Campaign Builder</CardTitle>
+            </div>
+            <CardDescription>Tell Sterling your goals and get a complete campaign structure in seconds.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mb-6">
+              <div className="space-y-1">
+                <label className="text-[10px] font-bold text-muted-foreground uppercase">Goal</label>
+                <Select defaultValue="conversions"><SelectTrigger className="h-10"><SelectValue /></SelectTrigger>
+                  <SelectContent><SelectItem value="conversions">Conversions</SelectItem><SelectItem value="reach">Reach</SelectItem></SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-1">
+                <label className="text-[10px] font-bold text-muted-foreground uppercase">Audience</label>
+                <Input placeholder="e.g. Agency Owners" className="h-10" />
+              </div>
+              <div className="space-y-1">
+                <label className="text-[10px] font-bold text-muted-foreground uppercase">Offer</label>
+                <Input placeholder="e.g. 20% off yearly" className="h-10" />
+              </div>
+              <div className="space-y-1">
+                <label className="text-[10px] font-bold text-muted-foreground uppercase">Budget</label>
+                <Input placeholder="$1,000" className="h-10" />
+              </div>
+              <div className="flex items-end">
+                <Button className="w-full bg-primary hover:bg-primary/90 text-white rounded-xl h-10 shadow-lg shadow-primary/20" onClick={handleGeneratePlan} disabled={isBuilding}>
+                  {isBuilding ? <Loader2 size={16} className="animate-spin" /> : "Build Strategy"}
+                </Button>
+              </div>
+            </div>
+
+            <AnimatePresence>
+              {recommendation && (
+                <motion.div 
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  className="pt-6 border-t border-border space-y-6"
+                >
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="space-y-3">
+                      <h4 className="text-sm font-bold flex items-center gap-2"><Target size={14} className="text-primary" /> Target Audience</h4>
+                      <ul className="space-y-2">
+                        {recommendation.targeting.map((t: string, i: number) => (
+                          <li key={i} className="text-xs text-muted-foreground flex items-center gap-2">
+                            <div className="w-1 h-1 bg-primary rounded-full" /> {t}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <div>
-                      <h3 className="text-lg font-bold text-foreground">{camp.name}</h3>
-                      <div className="flex items-center gap-2 mt-1">
-                        <Badge variant={camp.status === "active" ? "default" : "secondary"} className="text-[10px] font-bold uppercase tracking-wider">
-                          {camp.status}
-                        </Badge>
-                        <span className="text-xs text-muted-foreground flex items-center gap-1">
-                          <Clock size={12} /> Last updated 2h ago
-                        </span>
+                    <div className="space-y-3">
+                      <h4 className="text-sm font-bold flex items-center gap-2"><Info size={14} className="text-primary" /> Ad Copy Variations</h4>
+                      <div className="space-y-2">
+                        {recommendation.adCopy.map((c: string, i: number) => (
+                          <p key={i} className="text-xs p-3 bg-white border border-border rounded-lg italic leading-relaxed">"{c}"</p>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="space-y-3">
+                      <h4 className="text-sm font-bold flex items-center gap-2"><Rocket size={14} className="text-primary" /> Recommended Formats</h4>
+                      <div className="flex flex-wrap gap-2">
+                        {recommendation.formats.map((f: string, i: number) => (
+                          <Badge key={i} variant="secondary" className="text-[10px] font-bold py-1 px-2">{f}</Badge>
+                        ))}
+                      </div>
+                      <div className="pt-4">
+                        <Button className="w-full bg-green-600 hover:bg-green-700 text-white rounded-xl" onClick={handleLaunch}>
+                          Launch Campaign
+                        </Button>
                       </div>
                     </div>
                   </div>
-                  <div className="flex gap-12 text-right">
-                    <div>
-                      <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">Spend</p>
-                      <p className="text-lg font-bold">{camp.spend}</p>
-                    </div>
-                    <div>
-                      <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">Impressions</p>
-                      <p className="text-lg font-bold">{camp.impressions}</p>
-                    </div>
-                    <div>
-                      <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-1">CTR</p>
-                      <p className="text-lg font-bold text-primary flex items-center justify-end gap-1">
-                        {camp.ctr} <ArrowUpRight size={14} />
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </CardContent>
+        </Card>
+
+        {/* Campaign List */}
+        <Card className="border-border shadow-sm">
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr className="bg-muted/30 border-b border-border">
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Campaign Name</th>
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Platform</th>
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Objective</th>
+                  <th className="px-6 py-4 text-left text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Status</th>
+                  <th className="px-6 py-4 text-right text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Budget</th>
+                  <th className="px-6 py-4 text-right text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Spend</th>
+                  <th className="px-6 py-4 text-right text-[10px] font-bold text-muted-foreground uppercase tracking-wider">CTR</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {campaigns.map((camp) => (
+                  <tr key={camp.id} className="hover:bg-muted/10 transition-colors">
+                    <td className="px-6 py-4">
+                      <div className="font-bold text-sm">{camp.name}</div>
+                      <div className="text-[10px] text-muted-foreground font-medium flex items-center gap-1 mt-0.5">
+                        <Clock size={10} /> Created Dec 28
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 text-sm text-muted-foreground font-medium">{camp.platform}</td>
+                    <td className="px-6 py-4 text-sm text-muted-foreground font-medium">{camp.objective}</td>
+                    <td className="px-6 py-4">
+                      <Badge variant={camp.status === "active" ? "default" : camp.status === "completed" ? "secondary" : "outline"} className="text-[9px] font-bold uppercase tracking-wider">
+                        {camp.status}
+                      </Badge>
+                    </td>
+                    <td className="px-6 py-4 text-right text-sm font-bold">{camp.budget}</td>
+                    <td className="px-6 py-4 text-right text-sm font-medium text-muted-foreground">{camp.spend}</td>
+                    <td className="px-6 py-4 text-right">
+                      <span className={`text-sm font-bold flex items-center justify-end gap-1 ${camp.ctr !== '0%' ? 'text-primary' : 'text-muted-foreground'}`}>
+                        {camp.ctr} {camp.ctr !== '0%' && <ArrowUpRight size={14} />}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
       </div>
     </AppLayout>
   );

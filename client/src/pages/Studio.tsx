@@ -1,143 +1,205 @@
 import { useState } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
-import { useCreatePost, useGenerateContent } from "@/hooks/use-posts";
-import { Sparkles, Image as ImageIcon, Send, Loader2 } from "lucide-react";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Sparkles, Copy, Calendar, Loader2, Instagram, Linkedin, Video } from "lucide-react";
+import { useCreatePost } from "@/hooks/use-posts";
+import { useToast } from "@/hooks/use-toast";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function Studio() {
-  const [content, setContent] = useState("");
-  const [platform, setPlatform] = useState("linkedin");
-  const [prompt, setPrompt] = useState("");
-  
+  const { toast } = useToast();
   const createPost = useCreatePost();
-  const generate = useGenerateContent();
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [variations, setVariations] = useState<any[]>([]);
+  const [formData, setFormData] = useState({
+    platform: "instagram",
+    format: "post",
+    tone: "professional",
+    topic: "",
+    cta: ""
+  });
 
   const handleGenerate = async () => {
-    if (!prompt) return;
-    const res = await generate.mutateAsync({ prompt, platform });
-    setContent(res.content);
+    setIsGenerating(true);
+    // Mocking 3 variations
+    setTimeout(() => {
+      setVariations([
+        {
+          id: 1,
+          title: "Educational Hook",
+          caption: "Did you know that 80% of brands fail to maintain consistency? Here is how Adelo helps you stay on track. #MarketingTips #Consistency"
+        },
+        {
+          id: 2,
+          title: "Direct Benefit",
+          caption: "Stop wasting hours on social media scheduling. Adelo's AI Sterling does the heavy lifting for you. Try it today! #SaaS #AI"
+        },
+        {
+          id: 3,
+          title: "Social Proof",
+          caption: "Join 10,000+ businesses scaling their presence with Adelo. Your brand deserves to be extraordinary. #Growth #Success"
+        }
+      ]);
+      setIsGenerating(false);
+    }, 1500);
   };
 
-  const handleSave = async () => {
-    if (!content) return;
+  const handleAddToCalendar = async (variant: any) => {
     await createPost.mutateAsync({
-      userId: 1, // handled by backend auth in real app
-      platform,
-      content,
-      status: "draft",
-      aiOptimized: true,
+      platform: formData.platform,
+      content: variant.caption,
+      status: "scheduled",
+      scheduledDate: new Date(Date.now() + 86400000), // Tomorrow
+      aiOptimized: true
     });
-    // Reset or show toast
-    setContent("");
-    setPrompt("");
+    toast({
+      title: "Added to Calendar",
+      description: "Post scheduled for tomorrow morning."
+    });
+  };
+
+  const handleCopy = (text: string) => {
+    navigator.clipboard.writeText(text);
+    toast({ title: "Copied to clipboard" });
   };
 
   return (
     <AppLayout>
-      <div className="max-w-4xl mx-auto h-[calc(100vh-140px)] flex flex-col">
-        <div className="flex items-center justify-between mb-6">
-          <h1 className="text-3xl font-display font-bold text-white">Content Studio</h1>
-          <div className="flex gap-2">
-            <button className="px-4 py-2 text-sm font-medium text-gray-400 hover:text-white transition-colors">
-              Save Draft
-            </button>
-            <button 
-              onClick={handleSave}
-              disabled={createPost.isPending || !content}
-              className="px-6 py-2 bg-primary text-white rounded-xl font-medium shadow-lg shadow-primary/25 hover:bg-primary/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
-            >
-              {createPost.isPending ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
-              Schedule Post
-            </button>
-          </div>
+      <div className="max-w-7xl mx-auto space-y-8">
+        <div>
+          <h1 className="text-3xl font-display font-bold text-foreground">Content Studio</h1>
+          <p className="text-muted-foreground">Craft high-converting content with Sterling's assistance.</p>
         </div>
 
-        <div className="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-6 min-h-0">
-          
-          {/* Editor Panel */}
-          <div className="lg:col-span-2 flex flex-col gap-4">
-            {/* AI Prompt Input */}
-            <div className="bg-[#161821] p-4 rounded-2xl border border-white/5">
-              <label className="text-xs font-bold text-primary uppercase tracking-wider mb-2 block flex items-center gap-2">
-                <Sparkles size={14} /> AI Assistant
-              </label>
-              <div className="flex gap-2">
-                <input 
-                  value={prompt}
-                  onChange={e => setPrompt(e.target.value)}
-                  placeholder="Describe what you want to post about..."
-                  className="flex-1 bg-black/20 border border-white/10 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-primary/50"
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Form Side */}
+          <Card className="lg:col-span-4 border-border shadow-sm sticky top-24">
+            <CardHeader>
+              <CardTitle className="text-lg">Create New</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-muted-foreground uppercase">Platform</label>
+                <Select value={formData.platform} onValueChange={(v) => setFormData({...formData, platform: v})}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="instagram">Instagram</SelectItem>
+                    <SelectItem value="linkedin">LinkedIn</SelectItem>
+                    <SelectItem value="tiktok">TikTok</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-muted-foreground uppercase">Format</label>
+                <Select value={formData.format} onValueChange={(v) => setFormData({...formData, format: v})}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="post">Standard Post</SelectItem>
+                    <SelectItem value="reel">Reel / Video</SelectItem>
+                    <SelectItem value="story">Story</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-muted-foreground uppercase">Tone</label>
+                <Select value={formData.tone} onValueChange={(v) => setFormData({...formData, tone: v})}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="professional">Professional</SelectItem>
+                    <SelectItem value="bold">Bold & Witty</SelectItem>
+                    <SelectItem value="friendly">Friendly</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-muted-foreground uppercase">Topic</label>
+                <Input 
+                  placeholder="e.g. Benefits of automation" 
+                  value={formData.topic}
+                  onChange={e => setFormData({...formData, topic: e.target.value})}
                 />
-                <button 
-                  onClick={handleGenerate}
-                  disabled={generate.isPending || !prompt}
-                  className="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-xl text-white text-sm font-medium transition-colors disabled:opacity-50"
-                >
-                  {generate.isPending ? "Generating..." : "Generate"}
-                </button>
               </div>
-            </div>
 
-            {/* Main Editor */}
-            <div className="flex-1 bg-[#161821] rounded-2xl border border-white/5 p-6 flex flex-col">
-              <div className="flex gap-2 mb-4">
-                {['linkedin', 'instagram', 'twitter'].map(p => (
-                  <button
-                    key={p}
-                    onClick={() => setPlatform(p)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wide transition-all ${
-                      platform === p 
-                        ? 'bg-white text-black' 
-                        : 'bg-white/5 text-gray-500 hover:text-gray-300'
-                    }`}
-                  >
-                    {p}
-                  </button>
-                ))}
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-muted-foreground uppercase">Call to Action</label>
+                <Input 
+                  placeholder="e.g. Sign up for free trial" 
+                  value={formData.cta}
+                  onChange={e => setFormData({...formData, cta: e.target.value})}
+                />
               </div>
-              <textarea
-                value={content}
-                onChange={e => setContent(e.target.value)}
-                placeholder="Start writing or use AI to generate a draft..."
-                className="flex-1 bg-transparent resize-none focus:outline-none text-lg leading-relaxed text-gray-200 placeholder:text-gray-700"
-              />
-              <div className="pt-4 border-t border-white/5 flex justify-between items-center text-gray-500 text-sm">
-                <span>{content.length} characters</span>
-                <button className="p-2 hover:bg-white/5 rounded-lg text-gray-400 hover:text-white transition-colors">
-                  <ImageIcon size={20} />
-                </button>
-              </div>
-            </div>
-          </div>
 
-          {/* Preview Panel */}
-          <div className="bg-[#0B0C10] rounded-2xl border border-white/5 p-6 flex flex-col items-center justify-center text-center">
-            <h3 className="text-sm font-bold text-gray-500 uppercase tracking-widest mb-8">Preview</h3>
-            
-            <div className="w-full max-w-xs bg-white text-black rounded-xl p-4 text-left shadow-xl">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-8 h-8 bg-gray-200 rounded-full" />
-                <div>
-                  <div className="h-2 w-20 bg-gray-200 rounded mb-1" />
-                  <div className="h-2 w-12 bg-gray-200 rounded" />
+              <Button 
+                className="w-full bg-primary hover:bg-primary/90 text-white rounded-xl h-11"
+                disabled={isGenerating || !formData.topic}
+                onClick={handleGenerate}
+              >
+                {isGenerating ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
+                Generate Variations
+              </Button>
+            </CardContent>
+          </Card>
+
+          {/* Variations Side */}
+          <div className="lg:col-span-8 space-y-6">
+            <AnimatePresence mode="wait">
+              {variations.length > 0 ? (
+                <div className="grid grid-cols-1 gap-6">
+                  {variations.map((v, i) => (
+                    <motion.div
+                      key={v.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: i * 0.1 }}
+                    >
+                      <Card className="border-border shadow-sm hover:border-primary/20 transition-all">
+                        <CardHeader className="flex flex-row items-center justify-between">
+                          <CardTitle className="text-sm font-bold text-primary uppercase tracking-wider">{v.title}</CardTitle>
+                          <div className="flex gap-2">
+                            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleCopy(v.caption)}>
+                              <Copy size={14} />
+                            </Button>
+                            <Button 
+                              variant="outline" 
+                              size="sm" 
+                              className="h-8 border-primary/20 text-primary hover:bg-primary/5 rounded-lg"
+                              onClick={() => handleAddToCalendar(v)}
+                            >
+                              <Calendar size={14} className="mr-2" /> Add to Calendar
+                            </Button>
+                          </div>
+                        </CardHeader>
+                        <CardContent>
+                          <p className="text-foreground leading-relaxed whitespace-pre-wrap">{v.caption}</p>
+                        </CardContent>
+                      </Card>
+                    </motion.div>
+                  ))}
                 </div>
-              </div>
-              <div className="space-y-2 mb-4">
-                {content ? (
-                  <p className="text-sm text-gray-800 whitespace-pre-wrap">{content}</p>
-                ) : (
-                  <>
-                    <div className="h-2 w-full bg-gray-100 rounded" />
-                    <div className="h-2 w-full bg-gray-100 rounded" />
-                    <div className="h-2 w-2/3 bg-gray-100 rounded" />
-                  </>
-                )}
-              </div>
-              <div className="h-32 bg-gray-100 rounded-lg w-full flex items-center justify-center text-gray-300">
-                <ImageIcon size={32} />
-              </div>
-            </div>
+              ) : (
+                <div className="h-[400px] border-2 border-dashed border-border rounded-3xl flex flex-col items-center justify-center text-center p-12 bg-muted/10">
+                  <div className="p-4 bg-primary/5 rounded-2xl text-primary/40 mb-4">
+                    <Sparkles size={48} />
+                  </div>
+                  <h3 className="text-xl font-bold text-foreground/40">Sterling is ready to help</h3>
+                  <p className="text-muted-foreground/60 max-w-xs mx-auto mt-2">Fill out the form on the left to generate high-performing content variations.</p>
+                </div>
+              )}
+            </AnimatePresence>
           </div>
-
         </div>
       </div>
     </AppLayout>
