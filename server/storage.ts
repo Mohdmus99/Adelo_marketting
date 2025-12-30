@@ -1,13 +1,14 @@
 import { db } from "./db";
 import {
-  users, posts, campaigns, analytics, sterlingMessages,
+  users, posts, campaigns, analytics, messages,
   type User, type InsertUser,
   type Post, type InsertPost,
   type Campaign, type InsertCampaign,
-  type SterlingMessage, type InsertSterlingMessage,
+  type Message, type InsertMessage,
   type Analytics
 } from "@shared/schema";
 import { eq, desc } from "drizzle-orm";
+import { addDays, subDays } from "date-fns";
 
 export interface IStorage {
   // User
@@ -29,10 +30,11 @@ export interface IStorage {
   getAnalytics(userId: number): Promise<Analytics[]>;
 
   // Sterling
-  getSterlingMessages(userId: number): Promise<SterlingMessage[]>;
-  createSterlingMessage(message: InsertSterlingMessage & { userId: number }): Promise<SterlingMessage>;
+  getMessages(userId: number): Promise<Message[]>;
+  createMessage(message: InsertMessage & { userId: number }): Promise<Message>;
 
   sessionStore: any;
+  seedSampleData(userId: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -50,6 +52,7 @@ export class DatabaseStorage implements IStorage {
 
   async createUser(insertUser: InsertUser): Promise<User> {
     const [user] = await db.insert(users).values(insertUser).returning();
+    await this.seedSampleData(user.id);
     return user;
   }
 
@@ -84,13 +87,45 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(analytics).where(eq(analytics.userId, userId));
   }
 
-  async getSterlingMessages(userId: number): Promise<SterlingMessage[]> {
-    return await db.select().from(sterlingMessages).where(eq(sterlingMessages.userId, userId)).orderBy(sterlingMessages.createdAt);
+  async getMessages(userId: number): Promise<Message[]> {
+    return await db.select().from(messages).where(eq(messages.userId, userId)).orderBy(messages.createdAt);
   }
 
-  async createSterlingMessage(message: InsertSterlingMessage & { userId: number }): Promise<SterlingMessage> {
-    const [newMessage] = await db.insert(sterlingMessages).values(message).returning();
+  async createMessage(message: InsertMessage & { userId: number }): Promise<Message> {
+    const [newMessage] = await db.insert(messages).values(message).returning();
     return newMessage;
+  }
+
+  async seedSampleData(userId: number): Promise<void> {
+    const now = new Date();
+    
+    const samplePosts: (InsertPost & { userId: number })[] = [
+      {
+        userId,
+        platform: "instagram",
+        content: "Consistency is the key to organic growth. Here are 3 tips to stay on track.",
+        status: "published",
+        scheduledDate: subDays(now, 2),
+      },
+      {
+        userId,
+        platform: "linkedin",
+        content: "Excited to share our latest milestone! We just hit 10k users. #Growth",
+        status: "scheduled",
+        scheduledDate: addDays(now, 1),
+      },
+      {
+        userId,
+        platform: "tiktok",
+        content: "Behind the scenes of our creative process. #CreatorEconomy",
+        status: "scheduled",
+        scheduledDate: addDays(now, 3),
+      }
+    ];
+
+    for (const post of samplePosts) {
+      await db.insert(posts).values(post);
+    }
   }
 }
 

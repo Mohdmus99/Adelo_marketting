@@ -11,6 +11,7 @@ import LandingPage from "@/pages/LandingPage";
 import AuthPage from "@/pages/AuthPage";
 import Dashboard from "@/pages/Dashboard";
 import Studio from "@/pages/Studio";
+import ContentCalendar from "@/pages/ContentCalendar";
 import NotFound from "@/pages/not-found";
 
 function ProtectedRoute({ component: Component }: { component: React.ComponentType }) {
@@ -40,6 +41,9 @@ function Router() {
       {/* Protected Routes */}
       <Route path="/app">
         <ProtectedRoute component={Dashboard} />
+      </Route>
+      <Route path="/app/calendar">
+        <ProtectedRoute component={ContentCalendar} />
       </Route>
       <Route path="/app/studio">
         <ProtectedRoute component={Studio} />

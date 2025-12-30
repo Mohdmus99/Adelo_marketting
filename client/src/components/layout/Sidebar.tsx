@@ -1,70 +1,82 @@
 import { Link, useLocation } from "wouter";
+import { useAuth } from "@/hooks/use-auth";
 import { 
   LayoutDashboard, 
   Calendar, 
   PenTool, 
-  BarChart3, 
-  Megaphone, 
-  Lightbulb, 
-  Bot, 
-  Settings,
-  LogOut
+  BarChart2, 
+  MessageSquare, 
+  Settings, 
+  LogOut,
+  Sparkles
 } from "lucide-react";
-import { useAuth } from "@/hooks/use-auth";
-import logoImg from "@assets/Adelo.ai_1767125334952.png";
+import { cn } from "@/lib/utils";
 
-const navItems = [
+const sidebarItems = [
   { icon: LayoutDashboard, label: "Dashboard", href: "/app" },
-  { icon: Calendar, label: "Calendar", href: "/app/calendar" },
-  { icon: PenTool, label: "Studio", href: "/app/studio" },
-  { icon: BarChart3, label: "Analytics", href: "/app/analytics" },
-  { icon: Megaphone, label: "Campaigns", href: "/app/campaigns" },
-  { icon: Lightbulb, label: "Strategist", href: "/app/strategist" },
-  { icon: Bot, label: "Sterling", href: "/app/sterling" },
+  { icon: Calendar, label: "Content Calendar", href: "/app/calendar" },
+  { icon: PenTool, label: "Content Studio", href: "/app/studio" },
+  { icon: BarChart2, label: "Analytics", href: "/app/analytics" },
+  { icon: MessageSquare, label: "Sterling AI", href: "/app/sterling" },
   { icon: Settings, label: "Settings", href: "/app/settings" },
 ];
 
 export function Sidebar() {
   const [location] = useLocation();
-  const { logout } = useAuth();
+  const { logoutMutation } = useAuth();
 
   return (
-    <aside className="w-64 h-screen bg-[#0B0C10] border-r border-white/5 flex flex-col fixed left-0 top-0 z-50">
-      <div className="p-6 flex items-center gap-3">
-        <img src={logoImg} alt="Adelo" className="h-8 w-auto" />
+    <aside className="w-64 bg-[#161821] border-r border-white/5 flex flex-col fixed h-screen z-50">
+      <div className="p-8">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary/20">
+            <span className="text-xl font-display font-bold">A</span>
+          </div>
+          <span className="text-xl font-display font-bold text-white tracking-tight">Adelo<span className="text-primary">.ai</span></span>
+        </div>
       </div>
 
-      <nav className="flex-1 px-4 py-6 space-y-1">
-        {navItems.map((item) => {
+      <nav className="flex-1 px-4 space-y-1">
+        {sidebarItems.map((item) => {
           const isActive = location === item.href;
           return (
             <Link key={item.href} href={item.href}>
-              <div
-                className={`
-                  flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer transition-all duration-200 group
-                  ${isActive 
-                    ? "bg-primary/10 text-primary font-medium" 
-                    : "text-gray-400 hover:text-white hover:bg-white/5"}
-                `}
-              >
-                <item.icon 
-                  size={20} 
-                  className={isActive ? "text-primary" : "text-gray-500 group-hover:text-white transition-colors"} 
-                />
-                <span>{item.label}</span>
-              </div>
+              <a className={cn(
+                "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group",
+                isActive 
+                  ? "bg-primary text-white shadow-lg shadow-primary/10" 
+                  : "text-gray-400 hover:text-white hover:bg-white/5"
+              )}>
+                <item.icon size={20} className={cn(isActive ? "text-white" : "text-gray-500 group-hover:text-primary transition-colors")} />
+                <span className="font-medium text-sm">{item.label}</span>
+              </a>
             </Link>
           );
         })}
       </nav>
 
-      <div className="p-4 border-t border-white/5">
-        <button
-          onClick={() => logout()}
-          className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+      <div className="p-4">
+        <div className="bg-gradient-to-br from-primary/10 to-purple-500/10 border border-primary/20 rounded-2xl p-5 relative overflow-hidden group">
+          <div className="relative z-10">
+            <div className="flex items-center gap-2 text-primary mb-2">
+              <Sparkles size={14} />
+              <span className="text-[10px] font-bold uppercase tracking-wider">Pro Insight</span>
+            </div>
+            <p className="text-xs text-gray-400 leading-relaxed mb-4">
+              Unlock Sterling's full potential with advanced analytics.
+            </p>
+            <button className="w-full py-2 bg-white/5 hover:bg-white/10 text-white text-xs font-bold rounded-lg transition-colors border border-white/10">
+              Upgrade Plan
+            </button>
+          </div>
+        </div>
+
+        <button 
+          onClick={() => logoutMutation.mutate()}
+          className="w-full mt-4 flex items-center gap-3 px-4 py-3 text-gray-500 hover:text-red-400 hover:bg-red-500/5 rounded-xl transition-all text-sm font-medium"
         >
-          <LogOut size={20} />
-          <span>Sign Out</span>
+          <LogOut size={18} />
+          Sign Out
         </button>
       </div>
     </aside>
