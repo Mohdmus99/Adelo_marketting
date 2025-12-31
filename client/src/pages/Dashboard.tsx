@@ -1,12 +1,17 @@
 import { AppLayout } from "@/components/layout/AppLayout";
 import { useAnalyticsSummary } from "@/hooks/use-analytics";
 import { useAuth } from "@/hooks/use-auth";
-import { BarChart, Activity, Users, ArrowUpRight, Plus, Sparkles, Target, MousePointer2, Info } from "lucide-react";
+import { BarChart, Activity, Users, ArrowUpRight, Plus, Sparkles, Target, MousePointer2, Info, Loader2 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as ChartTooltip, ResponsiveContainer } from "recharts";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useState } from "react";
+import { useLocation } from "wouter";
 
 const trendData = [
   { day: "Mon", engagement: 420 },
@@ -20,6 +25,33 @@ const trendData = [
 
 export default function Dashboard() {
   const { user } = useAuth();
+  const [, setLocation] = useLocation();
+  const [open, setOpen] = useState(false);
+  const [isCreating, setIsCreating] = useState(false);
+  const [newCampaign, setNewCampaign] = useState({ name: "", platform: "Instagram", objective: "Conversions", budget: "$1,000" });
+  
+  const handleCreateCampaign = () => {
+    setIsCreating(true);
+    setTimeout(() => {
+      const saved = localStorage.getItem("adelo_campaigns");
+      const campaigns = saved ? JSON.parse(saved) : [
+        { id: 1, name: "Winter Collection Launch", platform: "Instagram", objective: "Conversions", status: "active", budget: "$2,500", spend: "$1,240", ctr: "3.2%" },
+        { id: 2, name: "Brand Awareness Q4", platform: "LinkedIn", objective: "Reach", status: "planning", budget: "$1,000", spend: "$0", ctr: "0%" },
+        { id: 3, name: "Holiday Flash Sale", platform: "TikTok", objective: "Traffic", status: "completed", budget: "$3,500", spend: "$3,500", ctr: "4.8%" },
+      ];
+      const campaign = {
+        ...newCampaign,
+        id: Date.now(),
+        status: "active",
+        spend: "$0",
+        ctr: "0%"
+      };
+      localStorage.setItem("adelo_campaigns", JSON.stringify([campaign, ...campaigns]));
+      setIsCreating(false);
+      setOpen(false);
+      setLocation("/app/campaigns");
+    }, 800);
+  };
   
   const stats = [
     { 
@@ -71,9 +103,44 @@ export default function Dashboard() {
             </h1>
             <p className="text-muted-foreground font-medium">Welcome back, {user?.username}. Here's your brand's vital signs today.</p>
           </div>
-          <Button className="bg-primary hover:bg-primary/90 text-white rounded-xl font-bold shadow-lg shadow-primary/20 transition-all flex items-center gap-2 h-11 px-6">
-            <Plus size={18} /> New Campaign
-          </Button>
+          <Dialog open={open} onOpenChange={setOpen}>
+            <DialogTrigger asChild>
+              <Button className="bg-primary hover:bg-primary/90 text-white rounded-xl font-bold shadow-lg shadow-primary/20 transition-all flex items-center gap-2 h-11 px-6">
+                <Plus size={18} /> New Campaign
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-[425px]">
+              <DialogHeader>
+                <DialogTitle>Create New Campaign</DialogTitle>
+              </DialogHeader>
+              <div className="grid gap-4 py-4">
+                <div className="grid gap-2">
+                  <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Campaign Name</label>
+                  <Input value={newCampaign.name} onChange={(e) => setNewCampaign({...newCampaign, name: e.target.value})} placeholder="e.g. Q1 Product Launch" />
+                </div>
+                <div className="grid gap-2">
+                  <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Platform</label>
+                  <Select value={newCampaign.platform} onValueChange={(v) => setNewCampaign({...newCampaign, platform: v})}>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Instagram">Instagram</SelectItem>
+                      <SelectItem value="LinkedIn">LinkedIn</SelectItem>
+                      <SelectItem value="TikTok">TikTok</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="grid gap-2">
+                  <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Budget</label>
+                  <Input value={newCampaign.budget} onChange={(e) => setNewCampaign({...newCampaign, budget: e.target.value})} placeholder="$1,000" />
+                </div>
+              </div>
+              <DialogFooter>
+                <Button className="w-full bg-primary text-white" onClick={handleCreateCampaign} disabled={isCreating || !newCampaign.name}>
+                  {isCreating ? <Loader2 size={16} className="animate-spin" /> : "Create Campaign"}
+                </Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
         </div>
 
         {/* AI Insight Card */}

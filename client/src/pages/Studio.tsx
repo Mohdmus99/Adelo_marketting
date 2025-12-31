@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,7 @@ export default function Studio() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [variations, setVariations] = useState<any[]>([]);
   const [activeTab, setActiveTab] = useState("create");
+  const [drafts, setDrafts] = useState<any[]>([]);
   const [formData, setFormData] = useState({
     platform: "instagram",
     format: "post",
@@ -24,6 +25,24 @@ export default function Studio() {
     topic: "",
     cta: ""
   });
+
+  useEffect(() => {
+    const saved = localStorage.getItem("adelo_drafts");
+    if (saved) setDrafts(JSON.parse(saved));
+  }, []);
+
+  const handleNewDraft = () => {
+    const draft = {
+      id: Date.now(),
+      title: `Draft ${drafts.length + 1}`,
+      content: "",
+      platform: "instagram"
+    };
+    const updated = [draft, ...drafts];
+    setDrafts(updated);
+    localStorage.setItem("adelo_drafts", JSON.stringify(updated));
+    toast({ title: "New Draft Created" });
+  };
 
   const handleGenerate = async () => {
     setIsGenerating(true);
@@ -77,9 +96,23 @@ export default function Studio() {
             <h1 className="text-4xl font-display font-bold text-foreground mb-2">Content Studio</h1>
             <p className="text-muted-foreground font-medium">Craft high-converting, cross-platform content with Sterling's assistance.</p>
           </div>
-          <Button className="bg-primary hover:bg-primary/90 text-white rounded-xl font-bold shadow-lg shadow-primary/20 transition-all h-11 px-6 uppercase text-xs tracking-widest">
-            New Draft
-          </Button>
+          <div className="flex items-center gap-3">
+            {drafts.length > 0 && (
+              <Select defaultValue={drafts[0].id.toString()}>
+                <SelectTrigger className="w-[180px] h-11 bg-white border-border">
+                  <SelectValue placeholder="Select Draft" />
+                </SelectTrigger>
+                <SelectContent>
+                  {drafts.map(d => (
+                    <SelectItem key={d.id} value={d.id.toString()}>{d.title}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
+            <Button onClick={handleNewDraft} className="bg-primary hover:bg-primary/90 text-white rounded-xl font-bold shadow-lg shadow-primary/20 transition-all h-11 px-6 uppercase text-xs tracking-widest">
+              New Draft
+            </Button>
+          </div>
         </div>
 
         {/* AI Insight Card */}

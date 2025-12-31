@@ -1,23 +1,55 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
-import { Megaphone, Target, ArrowUpRight, Clock, Sparkles, Loader2, Rocket, Info } from "lucide-react";
+import { Megaphone, Target, ArrowUpRight, Clock, Sparkles, Loader2, Rocket, Info, Plus } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
 
 export default function Campaigns() {
   const [isBuilding, setIsBuilding] = useState(false);
+  const [isCreating, setIsCreating] = useState(false);
   const [recommendation, setRecommendation] = useState<any>(null);
-  const [campaigns, setCampaigns] = useState([
-    { id: 1, name: "Winter Collection Launch", platform: "Instagram", objective: "Conversions", status: "active", budget: "$2,500", spend: "$1,240", ctr: "3.2%" },
-    { id: 2, name: "Brand Awareness Q4", platform: "LinkedIn", objective: "Reach", status: "planning", budget: "$1,000", spend: "$0", ctr: "0%" },
-    { id: 3, name: "Holiday Flash Sale", platform: "TikTok", objective: "Traffic", status: "completed", budget: "$3,500", spend: "$3,500", ctr: "4.8%" },
-    { id: 4, name: "Newsletter Growth", platform: "Meta", objective: "Leads", status: "active", budget: "$500", spend: "$210", ctr: "2.1%" },
-    { id: 5, name: "New Product Teaser", platform: "YouTube", objective: "Views", status: "planning", budget: "$2,000", spend: "$0", ctr: "0%" },
-  ]);
+  const [campaigns, setCampaigns] = useState<any[]>([]);
+  const [open, setOpen] = useState(false);
+  const [newCampaign, setNewCampaign] = useState({ name: "", platform: "Instagram", objective: "Conversions", budget: "$1,000" });
+
+  useEffect(() => {
+    const saved = localStorage.getItem("adelo_campaigns");
+    if (saved) {
+      setCampaigns(JSON.parse(saved));
+    } else {
+      const initial = [
+        { id: 1, name: "Winter Collection Launch", platform: "Instagram", objective: "Conversions", status: "active", budget: "$2,500", spend: "$1,240", ctr: "3.2%" },
+        { id: 2, name: "Brand Awareness Q4", platform: "LinkedIn", objective: "Reach", status: "planning", budget: "$1,000", spend: "$0", ctr: "0%" },
+        { id: 3, name: "Holiday Flash Sale", platform: "TikTok", objective: "Traffic", status: "completed", budget: "$3,500", spend: "$3,500", ctr: "4.8%" },
+      ];
+      setCampaigns(initial);
+      localStorage.setItem("adelo_campaigns", JSON.stringify(initial));
+    }
+  }, []);
+
+  const handleCreateCampaign = () => {
+    setIsCreating(true);
+    setTimeout(() => {
+      const campaign = {
+        ...newCampaign,
+        id: Date.now(),
+        status: "active",
+        spend: "$0",
+        ctr: "0%"
+      };
+      const updated = [campaign, ...campaigns];
+      setCampaigns(updated);
+      localStorage.setItem("adelo_campaigns", JSON.stringify(updated));
+      setIsCreating(false);
+      setOpen(false);
+      setNewCampaign({ name: "", platform: "Instagram", objective: "Conversions", budget: "$1,000" });
+    }, 800);
+  };
 
   const handleGeneratePlan = () => {
     setIsBuilding(true);
@@ -36,7 +68,9 @@ export default function Campaigns() {
   };
 
   const handleLaunch = () => {
-    setCampaigns(prev => prev.map(c => c.id === 2 ? {...c, status: "active"} : c));
+    const updated = campaigns.map(c => c.id === 2 ? {...c, status: "active"} : c);
+    setCampaigns(updated);
+    localStorage.setItem("adelo_campaigns", JSON.stringify(updated));
     setRecommendation(null);
   };
 
@@ -48,9 +82,44 @@ export default function Campaigns() {
             <h1 className="text-4xl font-display font-bold text-foreground mb-2">Campaign Management</h1>
             <p className="text-muted-foreground font-medium">Strategic paid media optimization and organic campaign scaling.</p>
           </div>
-          <Button className="bg-primary hover:bg-primary/90 text-white rounded-xl font-bold shadow-lg shadow-primary/20 transition-all h-11 px-6 uppercase text-xs tracking-widest">
-            New Campaign
-          </Button>
+          <Dialog open={open} onOpenChange={setOpen}>
+            <DialogTrigger asChild>
+              <Button className="bg-primary hover:bg-primary/90 text-white rounded-xl font-bold shadow-lg shadow-primary/20 transition-all h-11 px-6 uppercase text-xs tracking-widest">
+                New Campaign
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-[425px]">
+              <DialogHeader>
+                <DialogTitle>Create New Campaign</DialogTitle>
+              </DialogHeader>
+              <div className="grid gap-4 py-4">
+                <div className="grid gap-2">
+                  <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Campaign Name</label>
+                  <Input value={newCampaign.name} onChange={(e) => setNewCampaign({...newCampaign, name: e.target.value})} placeholder="e.g. Q1 Product Launch" />
+                </div>
+                <div className="grid gap-2">
+                  <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Platform</label>
+                  <Select value={newCampaign.platform} onValueChange={(v) => setNewCampaign({...newCampaign, platform: v})}>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Instagram">Instagram</SelectItem>
+                      <SelectItem value="LinkedIn">LinkedIn</SelectItem>
+                      <SelectItem value="TikTok">TikTok</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="grid gap-2">
+                  <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Budget</label>
+                  <Input value={newCampaign.budget} onChange={(e) => setNewCampaign({...newCampaign, budget: e.target.value})} placeholder="$1,000" />
+                </div>
+              </div>
+              <DialogFooter>
+                <Button className="w-full bg-primary text-white" onClick={handleCreateCampaign} disabled={isCreating || !newCampaign.name}>
+                  {isCreating ? <Loader2 size={16} className="animate-spin" /> : "Create Campaign"}
+                </Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
         </div>
 
         {/* AI Insight Card */}

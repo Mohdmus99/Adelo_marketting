@@ -1,23 +1,58 @@
 import { AppLayout } from "@/components/layout/AppLayout";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Post } from "@shared/schema";
-import { Calendar as CalendarIcon, List, LayoutGrid, ChevronLeft, ChevronRight, Plus, Sparkles, Instagram, Linkedin, Video, LogOut } from "lucide-react";
-import { useState } from "react";
+import { Calendar as CalendarIcon, List, LayoutGrid, ChevronLeft, ChevronRight, Plus, Sparkles, Instagram, Linkedin, Video, LogOut, Loader2 } from "lucide-react";
+import { useState, useEffect } from "react";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isSameDay, addMonths, subMonths } from "date-fns";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 
 export default function ContentCalendar() {
+  const queryClient = useQueryClient();
   const [currentDate, setCurrentDate] = useState(new Date());
   const [view, setView] = useState<"month" | "list">("month");
   const [selectedPost, setSelectedPost] = useState<Post | null>(null);
+  const [open, setOpen] = useState(false);
+  const [isCreating, setIsCreating] = useState(false);
+  const [newPost, setNewPost] = useState({ content: "", platform: "instagram", status: "scheduled" });
 
-  const { data: posts, isLoading } = useQuery<Post[]>({
+  const { data: serverPosts } = useQuery<Post[]>({
     queryKey: ["/api/posts"],
   });
+
+  const [localPosts, setLocalPosts] = useState<any[]>([]);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("adelo_posts");
+    if (saved) setLocalPosts(JSON.parse(saved));
+  }, []);
+
+  const posts = [...(serverPosts || []), ...localPosts];
+
+  const handleCreatePost = () => {
+    setIsCreating(true);
+    setTimeout(() => {
+      const post = {
+        id: Date.now(),
+        ...newPost,
+        scheduledDate: new Date(Date.now() + 86400000).toISOString(),
+        aiOptimized: true
+      };
+      const updated = [post, ...localPosts];
+      setLocalPosts(updated);
+      localStorage.setItem("adelo_posts", JSON.stringify(updated));
+      setIsCreating(false);
+      setOpen(false);
+      setNewPost({ content: "", platform: "instagram", status: "scheduled" });
+    }, 800);
+  };
 
   const monthStart = startOfMonth(currentDate);
   const monthEnd = endOfMonth(monthStart);
@@ -60,9 +95,40 @@ export default function ContentCalendar() {
                 <List className="w-4 h-4 mr-2" /> List
               </Button>
             </div>
-            <Button className="bg-primary hover:bg-primary/90 text-white rounded-xl gap-2 h-11 px-6 shadow-lg shadow-primary/20 font-bold uppercase text-xs tracking-widest">
-              <Plus className="w-4 h-4" /> New Post
-            </Button>
+            <Dialog open={open} onOpenChange={setOpen}>
+              <DialogTrigger asChild>
+                <Button className="bg-primary hover:bg-primary/90 text-white rounded-xl gap-2 h-11 px-6 shadow-lg shadow-primary/20 font-bold uppercase text-xs tracking-widest">
+                  <Plus className="w-4 h-4" /> New Post
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-[425px]">
+                <DialogHeader>
+                  <DialogTitle>Schedule New Post</DialogTitle>
+                </DialogHeader>
+                <div className="grid gap-4 py-4">
+                  <div className="grid gap-2">
+                    <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Platform</label>
+                    <Select value={newPost.platform} onValueChange={(v) => setNewPost({...newPost, platform: v})}>
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="instagram">Instagram</SelectItem>
+                        <SelectItem value="linkedin">LinkedIn</SelectItem>
+                        <SelectItem value="tiktok">TikTok</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="grid gap-2">
+                    <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Caption</label>
+                    <Textarea value={newPost.content} onChange={(e) => setNewPost({...newPost, content: e.target.value})} placeholder="What's on your mind?" className="min-h-[100px]" />
+                  </div>
+                </div>
+                <DialogFooter>
+                  <Button className="w-full bg-primary text-white" onClick={handleCreatePost} disabled={isCreating || !newPost.content}>
+                    {isCreating ? <Loader2 size={16} className="animate-spin" /> : "Schedule Post"}
+                  </Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
           </div>
         </div>
 
