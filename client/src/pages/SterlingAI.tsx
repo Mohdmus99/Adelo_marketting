@@ -27,10 +27,28 @@ export default function SterlingAI() {
   return (
     <AppLayout>
       <div className="max-w-5xl mx-auto h-[calc(100vh-10rem)] flex flex-col gap-6">
-        <div>
-          <h1 className="text-3xl font-display font-bold text-foreground">Sterling AI</h1>
-          <p className="text-muted-foreground">Your personal AI marketing strategist, available 24/7.</p>
+        <div className="flex items-start justify-between">
+          <div>
+            <h1 className="text-4xl font-display font-bold text-foreground mb-2">Sterling AI</h1>
+            <p className="text-muted-foreground font-medium">Your personal, 24/7 AI marketing strategist and brand partner.</p>
+          </div>
+          <Button variant="outline" className="border-border hover:bg-secondary text-foreground font-bold rounded-xl h-11 px-6 uppercase text-xs tracking-widest">
+            Clear History
+          </Button>
         </div>
+
+        {/* consistent Sterling insight card - specialized for chat */}
+        <Card className="bg-gradient-to-r from-primary/5 via-purple-500/5 to-transparent border-primary/20 shadow-sm relative overflow-hidden">
+          <CardContent className="p-4 flex items-center gap-4">
+            <div className="p-2 bg-primary/10 rounded-lg text-primary flex-shrink-0">
+              <Sparkles size={18} />
+            </div>
+            <p className="text-xs text-muted-foreground font-medium">
+              <span className="text-primary font-bold uppercase tracking-widest mr-2">Pro Tip:</span> 
+              Ask Sterling to 'Analyze my last 3 campaigns' for a deep-dive performance audit.
+            </p>
+          </CardContent>
+        </Card>
 
         <Card className="flex-1 flex flex-col bg-card border-border shadow-sm overflow-hidden">
           <div className="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar">

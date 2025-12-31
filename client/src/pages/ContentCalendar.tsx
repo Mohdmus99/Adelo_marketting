@@ -34,19 +34,19 @@ export default function ContentCalendar() {
 
   return (
     <AppLayout>
-      <div className="max-w-[1600px] mx-auto h-full flex flex-col gap-6">
+      <div className="max-w-[1600px] mx-auto h-full flex flex-col gap-6 pb-12">
         {/* Header */}
-        <div className="flex items-center justify-between">
+        <div className="flex items-start justify-between">
           <div>
-            <h1 className="text-3xl font-display font-bold text-foreground">Content Calendar</h1>
-            <p className="text-muted-foreground">Plan, schedule, and manage your brand presence.</p>
+            <h1 className="text-4xl font-display font-bold text-foreground mb-2">Content Calendar</h1>
+            <p className="text-muted-foreground font-medium">Plan, schedule, and orchestrate your brand presence across the globe.</p>
           </div>
           <div className="flex items-center gap-3">
-            <div className="bg-secondary border border-border rounded-xl p-1 flex items-center">
+            <div className="bg-secondary border border-border rounded-xl p-1 flex items-center h-11">
               <Button
                 variant="ghost"
                 size="sm"
-                className={cn("rounded-lg h-8 px-3", view === "month" && "bg-white text-foreground shadow-sm")}
+                className={cn("rounded-lg h-9 px-4 font-bold text-xs uppercase tracking-widest", view === "month" && "bg-white text-foreground shadow-sm")}
                 onClick={() => setView("month")}
               >
                 <LayoutGrid className="w-4 h-4 mr-2" /> Month
@@ -54,32 +54,38 @@ export default function ContentCalendar() {
               <Button
                 variant="ghost"
                 size="sm"
-                className={cn("rounded-lg h-8 px-3", view === "list" && "bg-white text-foreground shadow-sm")}
+                className={cn("rounded-lg h-9 px-4 font-bold text-xs uppercase tracking-widest", view === "list" && "bg-white text-foreground shadow-sm")}
                 onClick={() => setView("list")}
               >
                 <List className="w-4 h-4 mr-2" /> List
               </Button>
             </div>
-            <Button className="bg-primary hover:bg-primary/90 text-white rounded-xl gap-2 h-10 px-5 shadow-lg shadow-primary/20">
+            <Button className="bg-primary hover:bg-primary/90 text-white rounded-xl gap-2 h-11 px-6 shadow-lg shadow-primary/20 font-bold uppercase text-xs tracking-widest">
               <Plus className="w-4 h-4" /> New Post
             </Button>
           </div>
         </div>
 
         {/* AI Recommendation Bar */}
-        <div className="bg-gradient-to-r from-primary/10 via-purple-500/5 to-transparent border border-primary/20 rounded-2xl p-4 flex items-center justify-between shadow-sm">
-          <div className="flex items-center gap-3">
-            <div className="p-2 bg-primary/20 rounded-lg text-primary">
-              <Sparkles size={18} />
+        <Card className="bg-gradient-to-r from-primary/5 via-purple-500/5 to-transparent border-primary/20 shadow-sm relative overflow-hidden">
+          <CardContent className="p-6 flex items-start gap-4">
+            <div className="p-3 bg-primary/10 rounded-xl text-primary flex-shrink-0">
+              <Sparkles size={24} />
             </div>
-            <p className="text-sm text-foreground/80">
-              <span className="font-bold text-foreground">Sterling's Tip:</span> High engagement expected for educational reels on Tuesday. Consider repurposing your "Product Demo" video.
-            </p>
-          </div>
-          <Button variant="ghost" size="sm" className="text-primary hover:text-white hover:bg-primary/10">
-            Apply Suggestion
-          </Button>
-        </div>
+            <div>
+              <div className="flex items-center gap-2 text-primary mb-1">
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em]">Sterling's Scheduling Tip</span>
+              </div>
+              <h3 className="text-lg font-bold text-foreground mb-2">Optimize Your Content Mix</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed font-medium max-w-3xl">
+                High engagement is expected for educational reels this coming Tuesday. Consider repurposing your "Product Demo" video into a high-impact short-form clip to maximize reach.
+              </p>
+              <button className="mt-4 text-primary font-bold hover:underline transition-all text-xs uppercase tracking-widest">
+                Apply recommendation →
+              </button>
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Main Calendar Area */}
         <div className="flex-1 flex gap-6 overflow-hidden min-h-0">
