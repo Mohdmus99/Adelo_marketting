@@ -1,13 +1,13 @@
 import { AppLayout } from "@/components/layout/AppLayout";
 import { useQuery } from "@tanstack/react-query";
 import { Post } from "@shared/schema";
-import { Calendar as CalendarIcon, List, LayoutGrid, ChevronLeft, ChevronRight, Plus, Sparkles, Instagram, Linkedin, Video } from "lucide-react";
+import { Calendar as CalendarIcon, List, LayoutGrid, ChevronLeft, ChevronRight, Plus, Sparkles, Instagram, Linkedin, Video, LogOut } from "lucide-react";
 import { useState } from "react";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isSameDay, addMonths, subMonths } from "date-fns";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 export default function ContentCalendar() {
@@ -125,60 +125,107 @@ export default function ContentCalendar() {
 
             {/* Calendar Grid */}
             <div className="flex-1 overflow-y-auto custom-scrollbar">
-              <div className="grid grid-cols-7 border-b border-border bg-muted/30">
-                {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => (
-                  <div key={day} className="p-3 text-center text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
-                    {day}
+              {view === "month" ? (
+                <>
+                  <div className="grid grid-cols-7 border-b border-border bg-muted/30">
+                    {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => (
+                      <div key={day} className="p-3 text-center text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
+                        {day}
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-              <div className="grid grid-cols-7 min-h-full">
-                {/* Pad days from previous month if needed would go here */}
-                {days.map((day, i) => {
-                  const dayPosts = posts?.filter(p => p.scheduledDate && isSameDay(new Date(p.scheduledDate), day)) || [];
-                  return (
-                    <div 
-                      key={day.toString()} 
-                      className={cn(
-                        "min-h-[140px] p-2 border-r border-b border-border transition-colors hover:bg-muted/30 cursor-pointer group",
-                        !isSameMonth(day, currentDate) && "bg-muted/10 opacity-40",
-                        isSameDay(day, new Date()) && "bg-primary/5"
-                      )}
-                    >
-                      <div className="flex items-center justify-between mb-2">
-                        <span className={cn(
-                          "text-sm font-semibold",
-                          isSameDay(day, new Date()) ? "text-primary" : "text-muted-foreground"
-                        )}>
-                          {format(day, "d")}
-                        </span>
-                        <Plus className="w-3 h-3 text-muted-foreground/40 opacity-0 group-hover:opacity-100 transition-opacity" />
-                      </div>
-                      <div className="space-y-1">
-                        {dayPosts.map((post) => (
-                          <motion.div
-                            layoutId={`post-${post.id}`}
-                            key={post.id}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setSelectedPost(post);
-                            }}
-                            className={cn(
-                              "p-1.5 rounded-lg text-[10px] font-semibold flex items-center gap-1.5 border truncate shadow-sm",
-                              post.status === "published" 
-                                ? "bg-green-50 border-green-100 text-green-700" 
-                                : "bg-primary/5 border-primary/10 text-primary"
-                            )}
+                  <div className="grid grid-cols-7 min-h-full">
+                    {days.map((day, i) => {
+                      const dayPosts = posts?.filter(p => p.scheduledDate && isSameDay(new Date(p.scheduledDate), day)) || [];
+                      return (
+                        <div 
+                          key={day.toString()} 
+                          className={cn(
+                            "min-h-[140px] p-2 border-r border-b border-border transition-colors hover:bg-muted/30 cursor-pointer group",
+                            !isSameMonth(day, currentDate) && "bg-muted/10 opacity-40",
+                            isSameDay(day, new Date()) && "bg-primary/5"
+                          )}
+                        >
+                          <div className="flex items-center justify-between mb-2">
+                            <span className={cn(
+                              "text-sm font-semibold",
+                              isSameDay(day, new Date()) ? "text-primary" : "text-muted-foreground"
+                            )}>
+                              {format(day, "d")}
+                            </span>
+                            <Plus className="w-3 h-3 text-muted-foreground/40 opacity-0 group-hover:opacity-100 transition-opacity" />
+                          </div>
+                          <div className="space-y-1">
+                            {dayPosts.map((post) => (
+                              <motion.div
+                                layoutId={`post-${post.id}`}
+                                key={post.id}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setSelectedPost(post);
+                                }}
+                                className={cn(
+                                  "p-1.5 rounded-lg text-[10px] font-semibold flex items-center gap-1.5 border truncate shadow-sm",
+                                  post.status === "published" 
+                                    ? "bg-green-50 border-green-100 text-green-700" 
+                                    : post.status === "scheduled"
+                                    ? "bg-blue-50 border-blue-100 text-blue-700"
+                                    : "bg-primary/5 border-primary/10 text-primary"
+                                )}
+                              >
+                                {getPlatformIcon(post.platform)}
+                                <span className="truncate">{post.content.substring(0, 20)}...</span>
+                              </motion.div>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </>
+              ) : (
+                <div className="p-6">
+                  <div className="border border-border rounded-xl overflow-hidden">
+                    <table className="w-full text-left text-sm">
+                      <thead className="bg-muted/30 border-b border-border">
+                        <tr>
+                          <th className="p-4 font-bold text-[10px] uppercase tracking-wider text-muted-foreground">Date</th>
+                          <th className="p-4 font-bold text-[10px] uppercase tracking-wider text-muted-foreground">Platform</th>
+                          <th className="p-4 font-bold text-[10px] uppercase tracking-wider text-muted-foreground">Status</th>
+                          <th className="p-4 font-bold text-[10px] uppercase tracking-wider text-muted-foreground">Caption</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-border">
+                        {posts?.sort((a, b) => new Date(b.scheduledDate || "").getTime() - new Date(a.scheduledDate || "").getTime()).map((post) => (
+                          <tr 
+                            key={post.id} 
+                            className="hover:bg-muted/30 cursor-pointer transition-colors"
+                            onClick={() => setSelectedPost(post)}
                           >
-                            {getPlatformIcon(post.platform)}
-                            <span className="truncate">{post.content.substring(0, 20)}...</span>
-                          </motion.div>
+                            <td className="p-4 font-medium">
+                              {post.scheduledDate ? format(new Date(post.scheduledDate), "MMM d, yyyy") : "Unscheduled"}
+                            </td>
+                            <td className="p-4">
+                              <div className="flex items-center gap-2">
+                                {getPlatformIcon(post.platform)}
+                                <span className="capitalize">{post.platform}</span>
+                              </div>
+                            </td>
+                            <td className="p-4">
+                              <Badge variant={post.status === "published" ? "default" : "secondary"} className="text-[9px] font-bold uppercase tracking-widest">
+                                {post.status}
+                              </Badge>
+                            </td>
+                            <td className="p-4 max-w-md truncate text-muted-foreground">
+                              {post.content}
+                            </td>
+                          </tr>
                         ))}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
             </div>
           </Card>
 

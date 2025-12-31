@@ -9,6 +9,7 @@ import { Loader2 } from "lucide-react";
 // Pages
 import LandingPage from "@/pages/LandingPage";
 import AuthPage from "@/pages/AuthPage";
+import Onboarding from "@/pages/Onboarding";
 import Dashboard from "@/pages/Dashboard";
 import Studio from "@/pages/Studio";
 import ContentCalendar from "@/pages/ContentCalendar";
@@ -23,7 +24,7 @@ function ProtectedRoute({ component: Component }: { component: React.ComponentTy
 
   if (isLoading) {
     return (
-      <div className="h-screen w-screen flex items-center justify-center bg-[#0E0F13] text-primary">
+      <div className="h-screen w-screen flex items-center justify-center bg-white text-primary">
         <Loader2 className="w-8 h-8 animate-spin" />
       </div>
     );
@@ -41,6 +42,7 @@ function Router() {
     <Switch>
       <Route path="/" component={LandingPage} />
       <Route path="/auth" component={AuthPage} />
+      <Route path="/onboarding" component={Onboarding} />
       
       {/* Protected Routes */}
       <Route path="/app">

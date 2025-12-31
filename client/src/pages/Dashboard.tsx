@@ -43,6 +43,20 @@ export default function Dashboard() {
       icon: MousePointer2,
       info: "The number of times people clicked your links. Use clear calls-to-action like 'Link in bio'."
     },
+    { 
+      label: "Conversion Rate", 
+      value: "3.2%", 
+      change: "+0.5%", 
+      icon: Target,
+      info: "Percentage of visitors who took the desired action."
+    },
+    { 
+      label: "Ad Spend", 
+      value: "$2,450", 
+      change: "+15%", 
+      icon: Sparkles,
+      info: "Total advertising expenditure for the current period."
+    },
   ];
 
   return (
@@ -85,10 +99,10 @@ export default function Dashboard() {
 
         {/* Stats Grid */}
         <TooltipProvider>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {stats.map((stat, i) => (
               <Card key={i} className="shadow-sm border-border hover:border-primary/20 transition-all">
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 p-4">
                   <div className="flex items-center gap-2">
                     <CardTitle className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">{stat.label}</CardTitle>
                     <Tooltip>
@@ -100,19 +114,51 @@ export default function Dashboard() {
                       </TooltipContent>
                     </Tooltip>
                   </div>
-                  <stat.icon size={16} className="text-primary" />
+                  <stat.icon size={14} className="text-primary" />
                 </CardHeader>
-                <CardContent>
-                  <div className="text-3xl font-bold text-foreground mb-1">{stat.value}</div>
-                  <div className="inline-flex items-center gap-1 text-green-600 text-xs font-bold">
-                    <ArrowUpRight size={12} />
-                    {stat.change} <span className="text-muted-foreground font-medium ml-1">vs last week</span>
+                <CardContent className="p-4 pt-0">
+                  <div className="text-2xl font-bold text-foreground mb-1">{stat.value}</div>
+                  <div className="inline-flex items-center gap-1 text-green-600 text-[10px] font-bold">
+                    <ArrowUpRight size={10} />
+                    {stat.change}
                   </div>
                 </CardContent>
               </Card>
             ))}
           </div>
         </TooltipProvider>
+
+        {/* Performance Summary */}
+        <Card className="border-border shadow-sm">
+          <CardHeader>
+            <CardTitle className="text-lg">Performance Summary</CardTitle>
+            <CardDescription>A bird's eye view of your brand's growth trajectory.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-muted-foreground font-medium">Growth Goal Progress</span>
+                  <span className="font-bold">78%</span>
+                </div>
+                <div className="h-2 bg-secondary rounded-full overflow-hidden">
+                  <div className="h-full bg-primary" style={{ width: '78%' }} />
+                </div>
+                <p className="text-xs text-muted-foreground leading-relaxed">You are on track to reach your monthly follower goal. Keep the current posting frequency!</p>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="p-4 bg-muted/30 rounded-xl border border-border">
+                  <p className="text-[10px] font-bold text-muted-foreground uppercase mb-1">Top Platform</p>
+                  <p className="text-sm font-bold">Instagram</p>
+                </div>
+                <div className="p-4 bg-muted/30 rounded-xl border border-border">
+                  <p className="text-[10px] font-bold text-muted-foreground uppercase mb-1">Best Time</p>
+                  <p className="text-sm font-bold">9:00 AM</p>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Chart Overview */}

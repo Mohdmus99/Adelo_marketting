@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Sparkles, Copy, Calendar, Loader2, Instagram, Linkedin, Video } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Sparkles, Copy, Calendar, Loader2, Instagram, Linkedin, Video, Upload, FileSearch, RefreshCw, Image as ImageIcon, Film } from "lucide-react";
 import { useCreatePost } from "@/hooks/use-posts";
 import { useToast } from "@/hooks/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
@@ -15,6 +16,7 @@ export default function Studio() {
   const createPost = useCreatePost();
   const [isGenerating, setIsGenerating] = useState(false);
   const [variations, setVariations] = useState<any[]>([]);
+  const [activeTab, setActiveTab] = useState("create");
   const [formData, setFormData] = useState({
     platform: "instagram",
     format: "post",
@@ -101,132 +103,182 @@ export default function Studio() {
           </CardContent>
         </Card>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Form Side */}
-          <Card className="lg:col-span-4 border-border shadow-sm sticky top-24">
-            <CardHeader>
-              <CardTitle className="text-lg">Create New</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="space-y-2">
-                <label className="text-[10px] font-bold text-muted-foreground uppercase">Platform</label>
-                <Select value={formData.platform} onValueChange={(v) => setFormData({...formData, platform: v})}>
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="instagram">Instagram</SelectItem>
-                    <SelectItem value="linkedin">LinkedIn</SelectItem>
-                    <SelectItem value="tiktok">TikTok</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8">
+          <TabsList className="bg-secondary/50 p-1 rounded-2xl h-12 w-fit">
+            <TabsTrigger value="create" className="rounded-xl h-10 px-6 font-bold uppercase text-[10px] tracking-widest">
+              <Sparkles size={14} className="mr-2" /> Create with AI
+            </TabsTrigger>
+            <TabsTrigger value="upload" className="rounded-xl h-10 px-6 font-bold uppercase text-[10px] tracking-widest">
+              <Upload size={14} className="mr-2" /> Upload & Analyze
+            </TabsTrigger>
+            <TabsTrigger value="repurpose" className="rounded-xl h-10 px-6 font-bold uppercase text-[10px] tracking-widest">
+              <RefreshCw size={14} className="mr-2" /> Repurpose
+            </TabsTrigger>
+          </TabsList>
 
-              <div className="space-y-2">
-                <label className="text-[10px] font-bold text-muted-foreground uppercase">Format</label>
-                <Select value={formData.format} onValueChange={(v) => setFormData({...formData, format: v})}>
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="post">Standard Post</SelectItem>
-                    <SelectItem value="reel">Reel / Video</SelectItem>
-                    <SelectItem value="story">Story</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-[10px] font-bold text-muted-foreground uppercase">Tone</label>
-                <Select value={formData.tone} onValueChange={(v) => setFormData({...formData, tone: v})}>
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="professional">Professional</SelectItem>
-                    <SelectItem value="bold">Bold & Witty</SelectItem>
-                    <SelectItem value="friendly">Friendly</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-[10px] font-bold text-muted-foreground uppercase">Topic</label>
-                <Input 
-                  placeholder="e.g. Benefits of automation" 
-                  value={formData.topic}
-                  onChange={e => setFormData({...formData, topic: e.target.value})}
-                />
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-[10px] font-bold text-muted-foreground uppercase">Call to Action</label>
-                <Input 
-                  placeholder="e.g. Sign up for free trial" 
-                  value={formData.cta}
-                  onChange={e => setFormData({...formData, cta: e.target.value})}
-                />
-              </div>
-
-              <Button 
-                className="w-full bg-primary hover:bg-primary/90 text-white rounded-xl h-11"
-                disabled={isGenerating || !formData.topic}
-                onClick={handleGenerate}
-              >
-                {isGenerating ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
-                Generate Variations
-              </Button>
-            </CardContent>
-          </Card>
-
-          {/* Variations Side */}
-          <div className="lg:col-span-8 space-y-6">
-            <AnimatePresence mode="wait">
-              {variations.length > 0 ? (
-                <div className="grid grid-cols-1 gap-6">
-                  {variations.map((v, i) => (
-                    <motion.div
-                      key={v.id}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: i * 0.1 }}
-                    >
-                      <Card className="border-border shadow-sm hover:border-primary/20 transition-all">
-                        <CardHeader className="flex flex-row items-center justify-between">
-                          <CardTitle className="text-sm font-bold text-primary uppercase tracking-wider">{v.title}</CardTitle>
-                          <div className="flex gap-2">
-                            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleCopy(v.caption)}>
-                              <Copy size={14} />
-                            </Button>
-                            <Button 
-                              variant="outline" 
-                              size="sm" 
-                              className="h-8 border-primary/20 text-primary hover:bg-primary/5 rounded-lg"
-                              onClick={() => handleAddToCalendar(v)}
-                            >
-                              <Calendar size={14} className="mr-2" /> Add to Calendar
-                            </Button>
-                          </div>
-                        </CardHeader>
-                        <CardContent>
-                          <p className="text-foreground leading-relaxed whitespace-pre-wrap">{v.caption}</p>
-                        </CardContent>
-                      </Card>
-                    </motion.div>
-                  ))}
-                </div>
-              ) : (
-                <div className="h-[400px] border-2 border-dashed border-border rounded-3xl flex flex-col items-center justify-center text-center p-12 bg-muted/10">
-                  <div className="p-4 bg-primary/5 rounded-2xl text-primary/40 mb-4">
-                    <Sparkles size={48} />
+          <TabsContent value="create">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              {/* Form Side */}
+              <Card className="lg:col-span-4 border-border shadow-sm sticky top-24">
+                <CardHeader>
+                  <CardTitle className="text-lg">Generation Parameters</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Platform</label>
+                    <Select value={formData.platform} onValueChange={(v) => setFormData({...formData, platform: v})}>
+                      <SelectTrigger className="h-11 rounded-xl">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="instagram">Instagram</SelectItem>
+                        <SelectItem value="linkedin">LinkedIn</SelectItem>
+                        <SelectItem value="tiktok">TikTok</SelectItem>
+                      </SelectContent>
+                    </Select>
                   </div>
-                  <h3 className="text-xl font-bold text-foreground/40">Sterling is ready to help</h3>
-                  <p className="text-muted-foreground/60 max-w-xs mx-auto mt-2">Fill out the form on the left to generate high-performing content variations.</p>
+
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Format</label>
+                    <Select value={formData.format} onValueChange={(v) => setFormData({...formData, format: v})}>
+                      <SelectTrigger className="h-11 rounded-xl">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="post">Standard Post</SelectItem>
+                        <SelectItem value="reel">Reel / Video</SelectItem>
+                        <SelectItem value="story">Story</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Tone</label>
+                    <Select value={formData.tone} onValueChange={(v) => setFormData({...formData, tone: v})}>
+                      <SelectTrigger className="h-11 rounded-xl">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="professional">Professional</SelectItem>
+                        <SelectItem value="bold">Bold & Witty</SelectItem>
+                        <SelectItem value="friendly">Friendly</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Topic</label>
+                    <Input 
+                      className="h-11 rounded-xl"
+                      placeholder="e.g. Benefits of automation" 
+                      value={formData.topic}
+                      onChange={e => setFormData({...formData, topic: e.target.value})}
+                    />
+                  </div>
+
+                  <div className="space-y-2 text-muted-foreground/50 border-2 border-dashed border-border rounded-xl p-6 text-center hover:border-primary/30 transition-all cursor-pointer">
+                    <ImageIcon className="mx-auto mb-2 opacity-20" size={32} />
+                    <p className="text-[10px] font-bold uppercase tracking-widest">AI Image Generation Placeholder</p>
+                  </div>
+
+                  <Button 
+                    className="w-full bg-primary hover:bg-primary/90 text-white rounded-xl h-12 shadow-lg shadow-primary/20 mt-4 font-bold uppercase text-xs tracking-widest"
+                    disabled={isGenerating || !formData.topic}
+                    onClick={handleGenerate}
+                  >
+                    {isGenerating ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
+                    Generate Variations
+                  </Button>
+                </CardContent>
+              </Card>
+
+              {/* Variations Side */}
+              <div className="lg:col-span-8 space-y-6">
+                <AnimatePresence mode="wait">
+                  {variations.length > 0 ? (
+                    <div className="grid grid-cols-1 gap-6">
+                      {variations.map((v, i) => (
+                        <motion.div
+                          key={v.id}
+                          initial={{ opacity: 0, y: 20 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: i * 0.1 }}
+                        >
+                          <Card className="border-border shadow-sm hover:border-primary/20 transition-all group overflow-hidden">
+                            <CardHeader className="flex flex-row items-center justify-between border-b border-border/50 bg-muted/10">
+                              <CardTitle className="text-[10px] font-bold text-primary uppercase tracking-widest">{v.title}</CardTitle>
+                              <div className="flex gap-2">
+                                <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-primary/10 hover:text-primary transition-colors" onClick={() => handleCopy(v.caption)}>
+                                  <Copy size={14} />
+                                </Button>
+                                <Button 
+                                  variant="outline" 
+                                  size="sm" 
+                                  className="h-8 border-primary/20 text-primary hover:bg-primary/5 rounded-lg font-bold uppercase text-[10px] tracking-widest"
+                                  onClick={() => handleAddToCalendar(v)}
+                                >
+                                  <Calendar size={14} className="mr-2" /> Add to Calendar
+                                </Button>
+                              </div>
+                            </CardHeader>
+                            <CardContent className="pt-6">
+                              <p className="text-foreground leading-relaxed whitespace-pre-wrap font-medium">{v.caption}</p>
+                            </CardContent>
+                          </Card>
+                        </motion.div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="h-[500px] border-2 border-dashed border-border rounded-[2.5rem] flex flex-col items-center justify-center text-center p-12 bg-muted/10">
+                      <div className="p-6 bg-primary/5 rounded-[2rem] text-primary/20 mb-6 shadow-inner">
+                        <Sparkles size={64} />
+                      </div>
+                      <h3 className="text-2xl font-bold text-foreground/40 mb-2 font-display">Sterling is ready to help</h3>
+                      <p className="text-muted-foreground/60 max-w-sm mx-auto font-medium leading-relaxed italic">Fill out the form on the left to generate high-performing content variations tailored to your brand voice.</p>
+                    </div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="upload">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <Card className="lg:col-span-12 border-2 border-dashed border-border p-20 text-center hover:border-primary/30 transition-all cursor-pointer group bg-muted/5 rounded-[3rem]">
+                <div className="p-8 bg-primary/5 rounded-[2.5rem] w-fit mx-auto mb-8 group-hover:scale-110 transition-all shadow-sm">
+                  <Upload size={48} className="text-primary/40" />
                 </div>
-              )}
-            </AnimatePresence>
-          </div>
-        </div>
+                <h3 className="text-2xl font-bold mb-4 font-display">Upload Assets for Analysis</h3>
+                <p className="text-muted-foreground max-w-md mx-auto font-medium leading-relaxed">
+                  Drop your raw videos, images, or documents here. Sterling will analyze them to extract hooks, identify trends, and provide optimization tips.
+                </p>
+                <div className="mt-12 flex items-center justify-center gap-6 opacity-40">
+                  <div className="flex items-center gap-2 font-bold text-[10px] uppercase tracking-widest"><ImageIcon size={16} /> Image</div>
+                  <div className="flex items-center gap-2 font-bold text-[10px] uppercase tracking-widest"><Film size={16} /> Video</div>
+                  <div className="flex items-center gap-2 font-bold text-[10px] uppercase tracking-widest"><FileSearch size={16} /> Document</div>
+                </div>
+              </Card>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="repurpose">
+             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <Card className="lg:col-span-12 p-12 text-center bg-muted/10 rounded-[3rem] border-border shadow-sm">
+                <div className="p-6 bg-primary/10 rounded-[2rem] w-fit mx-auto mb-6 text-primary">
+                  <RefreshCw size={40} />
+                </div>
+                <h3 className="text-2xl font-bold mb-4 font-display">Content Repurposing Engine</h3>
+                <p className="text-muted-foreground max-w-xl mx-auto font-medium leading-relaxed mb-12">
+                  Paste a link to your existing YouTube video, blog post, or newsletter. Sterling will slice it into high-engagement clips, carousel slides, and short-form scripts.
+                </p>
+                <div className="max-w-2xl mx-auto flex gap-4">
+                  <Input className="h-14 rounded-2xl bg-white border-border px-6 font-medium shadow-sm" placeholder="Paste link here (YouTube, Medium, etc.)..." />
+                  <Button className="h-14 rounded-2xl px-10 bg-primary hover:bg-primary/90 text-white font-bold uppercase text-xs tracking-[0.2em] shadow-lg shadow-primary/20">Analyze</Button>
+                </div>
+              </Card>
+            </div>
+          </TabsContent>
+        </Tabs>
       </div>
     </AppLayout>
   );
