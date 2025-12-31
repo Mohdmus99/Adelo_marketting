@@ -46,27 +46,37 @@ export default function Studio() {
 
   const handleGenerate = async () => {
     setIsGenerating(true);
-    // Mocking 3 variations
+    // Mocking 3 variations based on tone
     setTimeout(() => {
+      const tonePrefix = formData.tone === "professional" ? "[Authored Tone: Professional] " : formData.tone === "bold" ? "[Authored Tone: Bold & Witty] " : "[Authored Tone: Friendly] ";
       setVariations([
         {
           id: 1,
-          title: "Educational Hook",
-          caption: "Did you know that 80% of brands fail to maintain consistency? Here is how Adelo helps you stay on track. #MarketingTips #Consistency"
+          title: "Variation A: The Authority Hook",
+          caption: tonePrefix + "Consistency is the foundation of growth. Here is how Adelo's Sterling AI manages your brand voice at scale. #Marketing #AI"
         },
         {
           id: 2,
-          title: "Direct Benefit",
-          caption: "Stop wasting hours on social media scheduling. Adelo's AI Sterling does the heavy lifting for you. Try it today! #SaaS #AI"
+          title: "Variation B: Direct Value",
+          caption: tonePrefix + "Stop manually scheduling posts. Sterling handles the complexity while you focus on high-level strategy. #Efficiency #Growth"
         },
         {
           id: 3,
-          title: "Social Proof",
-          caption: "Join 10,000+ businesses scaling their presence with Adelo. Your brand deserves to be extraordinary. #Growth #Success"
+          title: "Variation C: The Repurposed Angle",
+          caption: tonePrefix + "We've analyzed your best performing content to generate this high-impact variation. Ready for your audience? #Strategy #Brand"
         }
       ]);
       setIsGenerating(false);
     }, 1500);
+  };
+
+  const handleAIAction = (action: "hook" | "cta" | "optimize") => {
+    const actions = {
+      hook: " [AI Hook: Why is everyone talking about Adelo? Here's the truth.]",
+      cta: " [AI CTA: Claim your free audit today by clicking the link!]",
+      optimize: " [AI Optimized for " + formData.platform + " algorithm]"
+    };
+    setFormData(prev => ({ ...prev, topic: prev.topic + actions[action] }));
   };
 
   const handleAddToCalendar = async (variant: any) => {
@@ -200,13 +210,24 @@ export default function Studio() {
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Topic</label>
+                    <div className="flex items-center justify-between">
+                      <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Topic</label>
+                      <div className="flex gap-1">
+                        <Button variant="ghost" size="sm" className="h-6 text-[9px] px-2 text-primary" onClick={() => handleAIAction("hook")}>
+                          <Sparkles size={10} className="mr-1" /> Hook
+                        </Button>
+                        <Button variant="ghost" size="sm" className="h-6 text-[9px] px-2 text-primary" onClick={() => handleAIAction("cta")}>
+                          <Sparkles size={10} className="mr-1" /> CTA
+                        </Button>
+                      </div>
+                    </div>
                     <Input 
                       className="h-11 rounded-xl"
                       placeholder="e.g. Benefits of automation" 
                       value={formData.topic}
                       onChange={e => setFormData({...formData, topic: e.target.value})}
                     />
+                    <p className="text-[10px] text-muted-foreground italic">Sterling: Writing for 'Professional' tone.</p>
                   </div>
 
                   <div className="space-y-2 text-muted-foreground/50 border-2 border-dashed border-border rounded-xl p-6 text-center hover:border-primary/30 transition-all cursor-pointer">

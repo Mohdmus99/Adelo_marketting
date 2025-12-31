@@ -119,7 +119,10 @@ export default function Dashboard() {
                   <Input value={newCampaign.name} onChange={(e) => setNewCampaign({...newCampaign, name: e.target.value})} placeholder="e.g. Q1 Product Launch" />
                 </div>
                 <div className="grid gap-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Platform</label>
+                  <div className="flex items-center justify-between">
+                    <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Platform</label>
+                    <span className="text-[9px] text-primary font-bold">Sterling: LinkedIn has +25% Reach</span>
+                  </div>
                   <Select value={newCampaign.platform} onValueChange={(v) => setNewCampaign({...newCampaign, platform: v})}>
                     <SelectTrigger><SelectValue /></SelectTrigger>
                     <SelectContent>
@@ -130,7 +133,10 @@ export default function Dashboard() {
                   </Select>
                 </div>
                 <div className="grid gap-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Budget</label>
+                  <div className="flex items-center justify-between">
+                    <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Budget</label>
+                    <span className="text-[9px] text-primary font-bold">Sterling: $1,500 recommended</span>
+                  </div>
                   <Input value={newCampaign.budget} onChange={(e) => setNewCampaign({...newCampaign, budget: e.target.value})} placeholder="$1,000" />
                 </div>
               </div>

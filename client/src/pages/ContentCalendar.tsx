@@ -1,7 +1,7 @@
 import { AppLayout } from "@/components/layout/AppLayout";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Post } from "@shared/schema";
-import { Calendar as CalendarIcon, List, LayoutGrid, ChevronLeft, ChevronRight, Plus, Sparkles, Instagram, Linkedin, Video, LogOut, Loader2 } from "lucide-react";
+import { Calendar as CalendarIcon, List, LayoutGrid, ChevronLeft, ChevronRight, Plus, Sparkles, Instagram, Linkedin, Video, LogOut, Loader2, Info } from "lucide-react";
 import { useState, useEffect } from "react";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isSameDay, addMonths, subMonths } from "date-fns";
 import { motion, AnimatePresence } from "framer-motion";
@@ -13,6 +13,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, Dialog
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 export default function ContentCalendar() {
   const queryClient = useQueryClient();
@@ -52,6 +53,15 @@ export default function ContentCalendar() {
       setOpen(false);
       setNewPost({ content: "", platform: "instagram", status: "scheduled" });
     }, 800);
+  };
+
+  const handleAIAction = (action: "hook" | "cta" | "optimize") => {
+    const actions = {
+      hook: " [AI Hook: Stop scrolling! If you want to scale your brand, you need to see this.]",
+      cta: " [AI CTA: Click the link in our bio to book your free strategy call today!]",
+      optimize: " [AI Optimized for " + newPost.platform + "]"
+    };
+    setNewPost(prev => ({ ...prev, content: prev.content + actions[action] }));
   };
 
   const monthStart = startOfMonth(currentDate);
@@ -107,7 +117,19 @@ export default function ContentCalendar() {
                 </DialogHeader>
                 <div className="grid gap-4 py-4">
                   <div className="grid gap-2">
-                    <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Platform</label>
+                    <div className="flex items-center justify-between">
+                      <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Platform</label>
+                      <TooltipProvider>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <Info size={12} className="text-primary cursor-help" />
+                          </TooltipTrigger>
+                          <TooltipContent className="max-w-[200px] p-2 text-[10px]">
+                            Sterling: Instagram is currently your highest-engagement channel.
+                          </TooltipContent>
+                        </Tooltip>
+                      </TooltipProvider>
+                    </div>
                     <Select value={newPost.platform} onValueChange={(v) => setNewPost({...newPost, platform: v})}>
                       <SelectTrigger><SelectValue /></SelectTrigger>
                       <SelectContent>
@@ -118,8 +140,19 @@ export default function ContentCalendar() {
                     </Select>
                   </div>
                   <div className="grid gap-2">
-                    <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Caption</label>
+                    <div className="flex items-center justify-between">
+                      <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Caption</label>
+                      <div className="flex gap-1">
+                        <Button variant="ghost" size="sm" className="h-6 text-[9px] px-2 text-primary" onClick={() => handleAIAction("hook")}>
+                          <Sparkles size={10} className="mr-1" /> Fix Hook
+                        </Button>
+                        <Button variant="ghost" size="sm" className="h-6 text-[9px] px-2 text-primary" onClick={() => handleAIAction("cta")}>
+                          <Sparkles size={10} className="mr-1" /> Buff CTA
+                        </Button>
+                      </div>
+                    </div>
                     <Textarea value={newPost.content} onChange={(e) => setNewPost({...newPost, content: e.target.value})} placeholder="What's on your mind?" className="min-h-[100px]" />
+                    <p className="text-[10px] text-muted-foreground italic">Sterling: Your brand tone is 'Professional'. I'll ensure this stays on-brand.</p>
                   </div>
                 </div>
                 <DialogFooter>
