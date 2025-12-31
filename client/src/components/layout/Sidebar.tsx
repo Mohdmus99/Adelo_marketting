@@ -1,5 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
+import logoImg from "@assets/Adelo.ai_1767125334952.png";
 import { 
   LayoutDashboard, 
   Calendar, 
@@ -32,12 +33,7 @@ export function Sidebar() {
   return (
     <aside className="w-64 bg-card border-r border-border flex flex-col fixed h-screen z-50 shadow-sm">
       <div className="p-8">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary/20">
-            <span className="text-xl font-display font-bold">A</span>
-          </div>
-          <span className="text-xl font-display font-bold text-foreground tracking-tight">Adelo<span className="text-primary">.ai</span></span>
-        </div>
+        <img src={logoImg} alt="Adelo" className="h-8 w-auto" />
       </div>
 
       <nav className="flex-1 px-4 space-y-1">

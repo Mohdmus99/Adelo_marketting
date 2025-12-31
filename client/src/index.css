@@ -53,11 +53,11 @@
 
 @layer utilities {
   .glass-panel {
-    @apply bg-card/80 backdrop-blur-xl border border-white/5 shadow-xl;
+    @apply bg-white/80 backdrop-blur-xl border border-black/5 shadow-xl;
   }
   
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-white to-white/60;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/60;
   }
 
   .text-gradient-primary {

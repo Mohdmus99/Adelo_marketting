@@ -1,25 +1,25 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Zap, BarChart, Users } from "lucide-react";
+import { ArrowRight, CheckCircle2, Zap, BarChart, Users, Sparkles } from "lucide-react";
 import logoImg from "@assets/Adelo.ai_1767125334952.png";
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-[#0E0F13] text-white selection:bg-primary/30">
+    <div className="min-h-screen bg-white text-foreground selection:bg-primary/30">
       {/* Navigation */}
-      <nav className="fixed w-full z-50 bg-[#0E0F13]/80 backdrop-blur-md border-b border-white/5">
+      <nav className="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-border">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <img src={logoImg} alt="Adelo" className="h-8 w-auto" />
+          <img src={logoImg} alt="Adelo" className="h-10 w-auto" />
           <div className="hidden md:flex items-center gap-8">
-            <a href="#features" className="text-gray-400 hover:text-white transition-colors">Features</a>
-            <a href="#pricing" className="text-gray-400 hover:text-white transition-colors">Pricing</a>
+            <a href="#features" className="text-muted-foreground hover:text-primary transition-colors font-medium">Features</a>
+            <a href="#pricing" className="text-muted-foreground hover:text-primary transition-colors font-medium">Pricing</a>
             <Link href="/auth">
-              <button className="px-6 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all font-medium text-sm">
+              <button className="px-6 py-2.5 rounded-full bg-secondary hover:bg-secondary/80 border border-border transition-all font-semibold text-sm">
                 Sign In
               </button>
             </Link>
             <Link href="/auth?tab=register">
-              <button className="px-6 py-2.5 rounded-full bg-primary hover:bg-primary/90 text-white font-medium text-sm shadow-lg shadow-primary/25 transition-all">
+              <button className="px-6 py-2.5 rounded-full bg-primary hover:bg-primary/90 text-white font-bold text-sm shadow-lg shadow-primary/25 transition-all">
                 Get Started
               </button>
             </Link>
@@ -28,8 +28,8 @@ export default function LandingPage() {
       </nav>
 
       {/* Hero Section */}
-      <section className="pt-40 pb-32 px-6 relative overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] bg-primary/10 blur-[120px] rounded-full -z-10 opacity-50" />
+      <section className="pt-48 pb-32 px-6 relative overflow-hidden">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] bg-primary/10 blur-[120px] rounded-full -z-10 opacity-60" />
         
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
@@ -37,37 +37,50 @@ export default function LandingPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-primary text-sm font-medium mb-6">
-              AI-Native Marketing Platform
+            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/5 border border-primary/20 text-primary text-xs font-bold uppercase tracking-widest mb-8">
+              AI-Native Marketing Command Center
             </span>
-            <h1 className="text-6xl md:text-7xl font-display font-bold leading-tight mb-8">
-              Make your brand <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-400 to-primary">extraordinary.</span>
+            <h1 className="text-6xl md:text-8xl font-display font-bold leading-[1.1] mb-8 tracking-tight">
+              Scale your brand <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-500 to-primary">effortlessly.</span>
             </h1>
-            <p className="text-xl text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
-              Adelo is your intelligent marketing partner. Create, schedule, and analyze content across all channels with the power of Sterling AI.
+            <p className="text-xl text-muted-foreground mb-12 max-w-2xl mx-auto leading-relaxed font-medium">
+              Adelo is the intelligent engine for modern marketing. Create, schedule, and optimize your entire presence with Sterling AI.
             </p>
             
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
               <Link href="/auth?tab=register">
-                <button className="px-8 py-4 rounded-full bg-primary hover:bg-primary/90 text-white font-semibold text-lg shadow-xl shadow-primary/25 hover:shadow-2xl hover:shadow-primary/30 transition-all flex items-center gap-2">
-                  Start Free Trial <ArrowRight size={20} />
+                <button className="px-10 py-5 rounded-full bg-primary hover:bg-primary/90 text-white font-bold text-lg shadow-2xl shadow-primary/30 hover:scale-[1.02] transition-all flex items-center gap-3">
+                  Start Your 14-Day Free Trial <ArrowRight size={22} />
                 </button>
               </Link>
-              <button className="px-8 py-4 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white font-medium text-lg transition-all">
-                Watch Demo
+              <button className="px-10 py-5 rounded-full bg-white hover:bg-secondary border border-border text-foreground font-bold text-lg shadow-sm hover:shadow-md transition-all">
+                View Live Demo
               </button>
             </div>
           </motion.div>
         </div>
       </section>
 
+      {/* Social Proof / Logos */}
+      <section className="py-12 border-y border-border bg-secondary/30">
+        <div className="max-w-7xl mx-auto px-6">
+          <p className="text-center text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em] mb-8">Trusted by 10,000+ scaling businesses</p>
+          <div className="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-50 grayscale hover:grayscale-0 transition-all">
+             <div className="text-2xl font-bold font-display">FORBES</div>
+             <div className="text-2xl font-bold font-display">TECHCRUNCH</div>
+             <div className="text-2xl font-bold font-display">WIRED</div>
+             <div className="text-2xl font-bold font-display">THE VERGE</div>
+          </div>
+        </div>
+      </section>
+
       {/* Features Grid */}
-      <section id="features" className="py-24 px-6 bg-[#0B0C10]">
+      <section id="features" className="py-32 px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">Complete Command Center</h2>
-            <p className="text-gray-400 text-lg">Everything you need to scale your brand presence.</p>
+          <div className="text-center max-w-3xl mx-auto mb-20">
+            <h2 className="text-4xl md:text-6xl font-display font-bold mb-6">Built for the future of marketing.</h2>
+            <p className="text-muted-foreground text-lg font-medium">No more manual scheduling or guessing. Let Sterling AI handle the heavy lifting while you focus on growth.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -75,20 +88,20 @@ export default function LandingPage() {
               { 
                 icon: Zap, 
                 title: "Content Studio", 
-                desc: "Create stunning posts with AI assistance in seconds.",
-                color: "from-blue-500/20 to-blue-600/5"
+                desc: "High-converting variations for every platform in one click. Optimized by AI for maximum reach.",
+                color: "bg-blue-50 text-blue-600"
               },
               { 
                 icon: Users, 
-                title: "Audience Intelligence", 
-                desc: "Deep insights into who's watching and what they want.",
-                color: "from-purple-500/20 to-purple-600/5"
+                title: "Audience Intel", 
+                desc: "Real-time behavioral mapping. Know exactly what your audience craves before you post.",
+                color: "bg-purple-50 text-purple-600"
               },
               { 
                 icon: BarChart, 
-                title: "Predictive Analytics", 
-                desc: "Know which posts will perform before you hit publish.",
-                color: "from-pink-500/20 to-pink-600/5"
+                title: "Sterling Analytics", 
+                desc: "Predictive performance scoring. Stop posting into the void and start seeing real ROI.",
+                color: "bg-pink-50 text-pink-600"
               }
             ].map((feature, i) => (
               <motion.div
@@ -97,15 +110,36 @@ export default function LandingPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className={`p-8 rounded-3xl border border-white/5 bg-gradient-to-b ${feature.color} hover:border-white/10 transition-colors`}
+                className="p-10 rounded-[2.5rem] border border-border bg-white hover:border-primary/20 hover:shadow-2xl hover:shadow-primary/5 transition-all group"
               >
-                <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center mb-6">
-                  <feature.icon className="text-white" size={24} />
+                <div className={`w-14 h-14 rounded-2xl ${feature.color} flex items-center justify-center mb-8 group-hover:scale-110 transition-transform`}>
+                  <feature.icon size={28} />
                 </div>
-                <h3 className="text-xl font-bold mb-3">{feature.title}</h3>
-                <p className="text-gray-400 leading-relaxed">{feature.desc}</p>
+                <h3 className="text-2xl font-bold mb-4">{feature.title}</h3>
+                <p className="text-muted-foreground leading-relaxed font-medium">{feature.desc}</p>
               </motion.div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonial Section */}
+      <section className="py-32 px-6 bg-secondary/20">
+        <div className="max-w-5xl mx-auto text-center">
+          <div className="mb-12 flex justify-center gap-1">
+            {[1,2,3,4,5].map(s => <Sparkles key={s} size={20} className="text-primary" />)}
+          </div>
+          <h3 className="text-3xl md:text-5xl font-display font-bold mb-10 leading-tight">
+            "Adelo has completely transformed our workflow. We've seen a 3x increase in engagement while spending 70% less time on content creation."
+          </h3>
+          <div className="flex items-center justify-center gap-4">
+            <div className="w-16 h-16 rounded-full bg-muted shadow-lg overflow-hidden border-2 border-white">
+              <div className="w-full h-full bg-gradient-to-tr from-primary to-purple-500" />
+            </div>
+            <div className="text-left">
+              <p className="font-bold text-lg">Sarah Jenkins</p>
+              <p className="text-muted-foreground font-medium uppercase text-xs tracking-widest">Founder, Luminance Media</p>
+            </div>
           </div>
         </div>
       </section>
@@ -115,7 +149,7 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">Simple, Transparent Pricing</h2>
-            <p className="text-gray-400 text-lg">Choose the plan that fits your growth stage.</p>
+            <p className="text-muted-foreground text-lg">Choose the plan that fits your growth stage.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
@@ -126,26 +160,26 @@ export default function LandingPage() {
             ].map((plan, i) => (
               <div 
                 key={i} 
-                className={`p-8 rounded-3xl border ${plan.active ? 'border-primary bg-primary/5 relative' : 'border-white/10 bg-white/5'} flex flex-col`}
+                className={`p-8 rounded-3xl border ${plan.active ? 'border-primary bg-primary/5 relative' : 'border-border bg-white'} flex flex-col shadow-sm`}
               >
                 {plan.active && (
-                  <span className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-primary text-white text-xs font-bold uppercase tracking-wide">
+                  <span className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-primary text-white text-[10px] font-bold uppercase tracking-widest">
                     Most Popular
                   </span>
                 )}
                 <h3 className="text-xl font-bold mb-2">{plan.name}</h3>
-                <div className="text-4xl font-display font-bold mb-6">{plan.price}<span className="text-lg text-gray-500 font-normal">/mo</span></div>
+                <div className="text-4xl font-display font-bold mb-6">{plan.price}<span className="text-lg text-muted-foreground font-normal">/mo</span></div>
                 
                 <div className="space-y-4 mb-8 flex-1">
                   {plan.features.map((f, j) => (
-                    <div key={j} className="flex items-center gap-3 text-gray-300">
+                    <div key={j} className="flex items-center gap-3 text-muted-foreground font-medium">
                       <CheckCircle2 size={18} className="text-primary" />
                       <span>{f}</span>
                     </div>
                   ))}
                 </div>
 
-                <button className={`w-full py-3 rounded-xl font-medium transition-all ${plan.active ? 'bg-primary text-white hover:bg-primary/90' : 'bg-white/10 text-white hover:bg-white/20'}`}>
+                <button className={`w-full py-4 rounded-xl font-bold transition-all ${plan.active ? 'bg-primary text-white hover:bg-primary/90 shadow-lg shadow-primary/20' : 'bg-secondary text-foreground hover:bg-secondary/80'}`}>
                   Choose {plan.name}
                 </button>
               </div>
@@ -155,11 +189,42 @@ export default function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 px-6 border-t border-white/5 bg-[#0B0C10]">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-          <img src={logoImg} alt="Adelo" className="h-6 w-auto opacity-50" />
-          <div className="text-gray-500 text-sm">
-            © 2024 Adelo Inc. All rights reserved.
+      <footer className="py-24 px-6 border-t border-border bg-secondary/20">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-start gap-12 mb-16">
+            <div className="max-w-xs">
+              <img src={logoImg} alt="Adelo" className="h-8 w-auto mb-6" />
+              <p className="text-muted-foreground font-medium leading-relaxed">
+                The AI-native marketing platform for extraordinary brands.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-12">
+              <div>
+                <h4 className="font-bold mb-4 uppercase text-[10px] tracking-widest text-primary">Product</h4>
+                <ul className="space-y-2 text-sm text-muted-foreground font-medium">
+                  <li><a href="#" className="hover:text-primary transition-colors">Features</a></li>
+                  <li><a href="#" className="hover:text-primary transition-colors">Pricing</a></li>
+                  <li><a href="#" className="hover:text-primary transition-colors">Studio</a></li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-bold mb-4 uppercase text-[10px] tracking-widest text-primary">Company</h4>
+                <ul className="space-y-2 text-sm text-muted-foreground font-medium">
+                  <li><a href="#" className="hover:text-primary transition-colors">About</a></li>
+                  <li><a href="#" className="hover:text-primary transition-colors">Blog</a></li>
+                  <li><a href="#" className="hover:text-primary transition-colors">Privacy</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div className="pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
+            <div className="text-muted-foreground text-xs font-medium">
+              © 2025 Adelo Inc. All rights reserved.
+            </div>
+            <div className="flex gap-6">
+              <div className="text-muted-foreground hover:text-primary cursor-pointer transition-colors"><Users size={20} /></div>
+              <div className="text-muted-foreground hover:text-primary cursor-pointer transition-colors"><BarChart size={20} /></div>
+            </div>
           </div>
         </div>
       </footer>

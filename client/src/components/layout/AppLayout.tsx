@@ -8,6 +8,8 @@ interface AppLayoutProps {
   children: ReactNode;
 }
 
+import logoImg from "@assets/Adelo.ai_1767125334952.png";
+
 export function AppLayout({ children }: AppLayoutProps) {
   const { user } = useAuth();
 
