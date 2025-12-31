@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/use-auth";
 import { Loader2 } from "lucide-react";
+import { SharedStateProvider } from "@/hooks/use-shared-state";
 
 // Pages
 import LandingPage from "@/pages/LandingPage";
@@ -73,13 +74,19 @@ function Router() {
   );
 }
 
+import { SharedStateProvider } from "@/hooks/use-shared-state";
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-      </TooltipProvider>
+      <AuthProvider>
+        <SharedStateProvider>
+          <TooltipProvider>
+            <Toaster />
+            <Router />
+          </TooltipProvider>
+        </SharedStateProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

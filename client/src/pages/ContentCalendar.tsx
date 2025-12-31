@@ -14,8 +14,10 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { useSharedState, triggerSharedUpdate } from "@/hooks/use-shared-state";
 
 export default function ContentCalendar() {
+  const { posts } = useSharedState();
   const queryClient = useQueryClient();
   const [currentDate, setCurrentDate] = useState(new Date());
   const [view, setView] = useState<"month" | "list">("month");
@@ -24,31 +26,19 @@ export default function ContentCalendar() {
   const [isCreating, setIsCreating] = useState(false);
   const [newPost, setNewPost] = useState({ content: "", platform: "instagram", status: "scheduled" });
 
-  const { data: serverPosts } = useQuery<Post[]>({
-    queryKey: ["/api/posts"],
-  });
-
-  const [localPosts, setLocalPosts] = useState<any[]>([]);
-
-  useEffect(() => {
-    const saved = localStorage.getItem("adelo_posts");
-    if (saved) setLocalPosts(JSON.parse(saved));
-  }, []);
-
-  const posts = [...(serverPosts || []), ...localPosts];
-
   const handleCreatePost = () => {
     setIsCreating(true);
     setTimeout(() => {
+      const saved = localStorage.getItem("adelo_posts");
+      const localPosts = saved ? JSON.parse(saved) : [];
       const post = {
         id: Date.now(),
         ...newPost,
         scheduledDate: new Date(Date.now() + 86400000).toISOString(),
         aiOptimized: true
       };
-      const updated = [post, ...localPosts];
-      setLocalPosts(updated);
-      localStorage.setItem("adelo_posts", JSON.stringify(updated));
+      localStorage.setItem("adelo_posts", JSON.stringify([post, ...localPosts]));
+      triggerSharedUpdate();
       setIsCreating(false);
       setOpen(false);
       setNewPost({ content: "", platform: "instagram", status: "scheduled" });

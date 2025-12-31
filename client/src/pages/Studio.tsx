@@ -1,23 +1,21 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Sparkles, Copy, Calendar, Loader2, Instagram, Linkedin, Video, Upload, FileSearch, RefreshCw, Image as ImageIcon, Film } from "lucide-react";
-import { useCreatePost } from "@/hooks/use-posts";
 import { useToast } from "@/hooks/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
+import { useSharedState, triggerSharedUpdate } from "@/hooks/use-shared-state";
 
 export default function Studio() {
   const { toast } = useToast();
-  const createPost = useCreatePost();
+  const { drafts } = useSharedState();
   const [isGenerating, setIsGenerating] = useState(false);
   const [variations, setVariations] = useState<any[]>([]);
   const [activeTab, setActiveTab] = useState("create");
-  const [drafts, setDrafts] = useState<any[]>([]);
   const [formData, setFormData] = useState({
     platform: "instagram",
     format: "post",
@@ -25,11 +23,6 @@ export default function Studio() {
     topic: "",
     cta: ""
   });
-
-  useEffect(() => {
-    const saved = localStorage.getItem("adelo_drafts");
-    if (saved) setDrafts(JSON.parse(saved));
-  }, []);
 
   const handleNewDraft = () => {
     const draft = {
@@ -39,8 +32,8 @@ export default function Studio() {
       platform: "instagram"
     };
     const updated = [draft, ...drafts];
-    setDrafts(updated);
     localStorage.setItem("adelo_drafts", JSON.stringify(updated));
+    triggerSharedUpdate();
     toast({ title: "New Draft Created" });
   };
 
@@ -80,13 +73,18 @@ export default function Studio() {
   };
 
   const handleAddToCalendar = async (variant: any) => {
-    await createPost.mutateAsync({
+    const savedPosts = localStorage.getItem("adelo_posts");
+    const posts = savedPosts ? JSON.parse(savedPosts) : [];
+    const newPost = {
+      id: Date.now(),
       platform: formData.platform,
       content: variant.caption,
       status: "scheduled",
-      scheduledDate: new Date(Date.now() + 86400000), // Tomorrow
+      scheduledDate: new Date(Date.now() + 86400000).toISOString(),
       aiOptimized: true
-    });
+    };
+    localStorage.setItem("adelo_posts", JSON.stringify([newPost, ...posts]));
+    triggerSharedUpdate();
     toast({
       title: "Added to Calendar",
       description: "Post scheduled for tomorrow morning."

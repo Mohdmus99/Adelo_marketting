@@ -1,7 +1,7 @@
 import { AppLayout } from "@/components/layout/AppLayout";
 import { useAnalyticsSummary } from "@/hooks/use-analytics";
 import { useAuth } from "@/hooks/use-auth";
-import { BarChart, Activity, Users, ArrowUpRight, Plus, Sparkles, Target, MousePointer2, Info, Loader2 } from "lucide-react";
+import { BarChart, Activity, Users, ArrowUpRight, Plus, Sparkles, Target, MousePointer2, Info, Loader2, Calendar } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
@@ -12,6 +12,8 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useState } from "react";
 import { useLocation } from "wouter";
+import { useSharedState, triggerSharedUpdate } from "@/hooks/use-shared-state";
+import { format } from "date-fns";
 
 const trendData = [
   { day: "Mon", engagement: 420 },
@@ -25,20 +27,22 @@ const trendData = [
 
 export default function Dashboard() {
   const { user } = useAuth();
+  const { posts } = useSharedState();
   const [, setLocation] = useLocation();
   const [open, setOpen] = useState(false);
   const [isCreating, setIsCreating] = useState(false);
   const [newCampaign, setNewCampaign] = useState({ name: "", platform: "Instagram", objective: "Conversions", budget: "$1,000" });
   
+  const upcomingPosts = posts
+    .filter(p => p.status === "scheduled")
+    .sort((a, b) => new Date(a.scheduledDate).getTime() - new Date(b.scheduledDate).getTime())
+    .slice(0, 3);
+
   const handleCreateCampaign = () => {
     setIsCreating(true);
     setTimeout(() => {
       const saved = localStorage.getItem("adelo_campaigns");
-      const campaigns = saved ? JSON.parse(saved) : [
-        { id: 1, name: "Winter Collection Launch", platform: "Instagram", objective: "Conversions", status: "active", budget: "$2,500", spend: "$1,240", ctr: "3.2%" },
-        { id: 2, name: "Brand Awareness Q4", platform: "LinkedIn", objective: "Reach", status: "planning", budget: "$1,000", spend: "$0", ctr: "0%" },
-        { id: 3, name: "Holiday Flash Sale", platform: "TikTok", objective: "Traffic", status: "completed", budget: "$3,500", spend: "$3,500", ctr: "4.8%" },
-      ];
+      const campaigns = saved ? JSON.parse(saved) : [];
       const campaign = {
         ...newCampaign,
         id: Date.now(),
@@ -47,6 +51,7 @@ export default function Dashboard() {
         ctr: "0%"
       };
       localStorage.setItem("adelo_campaigns", JSON.stringify([campaign, ...campaigns]));
+      triggerSharedUpdate();
       setIsCreating(false);
       setOpen(false);
       setLocation("/app/campaigns");
@@ -255,27 +260,37 @@ export default function Dashboard() {
             </CardContent>
           </Card>
 
-          {/* Recent Activity */}
+          {/* Recent Activity / Upcoming */}
           <Card className="lg:col-span-4 border-border shadow-sm">
             <CardHeader>
-              <CardTitle className="text-lg">Recent Activity</CardTitle>
-              <CardDescription>Latest updates from your team.</CardDescription>
+              <CardTitle className="text-lg">Upcoming Content</CardTitle>
+              <CardDescription>Scheduled posts for this week.</CardDescription>
             </CardHeader>
             <CardContent className="p-0">
               <div className="divide-y divide-border">
-                {[1, 2, 3].map((_, i) => (
-                  <div key={i} className="flex flex-col gap-1 p-4 hover:bg-muted/30 transition-colors">
-                    <div className="flex items-center justify-between">
-                      <h4 className="text-foreground font-bold text-xs truncate">Q4 Strategic Goals</h4>
-                      <span className="text-[8px] px-2 py-0.5 bg-primary/10 text-primary rounded-full font-bold uppercase tracking-widest">Scheduled</span>
+                {upcomingPosts.length > 0 ? (
+                  upcomingPosts.map((post) => (
+                    <div key={post.id} className="flex flex-col gap-1 p-4 hover:bg-muted/30 transition-colors">
+                      <div className="flex items-center justify-between">
+                        <h4 className="text-foreground font-bold text-xs truncate">{post.content.substring(0, 30)}...</h4>
+                        <span className="text-[8px] px-2 py-0.5 bg-primary/10 text-primary rounded-full font-bold uppercase tracking-widest">Scheduled</span>
+                      </div>
+                      <p className="text-muted-foreground text-[10px] font-medium capitalize">{post.platform} • {format(new Date(post.scheduledDate), "MMM dd 'at' h:mm a")}</p>
                     </div>
-                    <p className="text-muted-foreground text-[10px] font-medium">LinkedIn • Jan 02 at 9:42 AM</p>
+                  ))
+                ) : (
+                  <div className="p-8 text-center text-muted-foreground text-xs italic">
+                    No posts scheduled yet.
                   </div>
-                ))}
+                )}
               </div>
               <div className="p-4 pt-0">
-                <Button variant="ghost" className="w-full text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-primary">
-                  View All Activity
+                <Button 
+                  onClick={() => setLocation("/app/calendar")}
+                  variant="ghost" 
+                  className="w-full text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-primary"
+                >
+                  View Calendar
                 </Button>
               </div>
             </CardContent>
