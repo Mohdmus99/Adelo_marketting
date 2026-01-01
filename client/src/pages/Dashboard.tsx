@@ -14,6 +14,8 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import { useSharedState, triggerSharedUpdate } from "@/hooks/use-shared-state";
 import { format } from "date-fns";
+import { SiLinkedin, SiInstagram } from "react-icons/si";
+import { cn } from "@/lib/utils";
 
 const trendData = [
   { day: "Mon", engagement: 420 },
@@ -24,10 +26,6 @@ const trendData = [
   { day: "Sat", engagement: 710 },
   { day: "Sun", engagement: 680 },
 ];
-
-import { useSharedState, triggerSharedUpdate } from "@/hooks/use-shared-state";
-import { format } from "date-fns";
-import { SiLinkedin, SiInstagram } from "react-icons/si";
 
 export default function Dashboard() {
   const { user } = useAuth();
