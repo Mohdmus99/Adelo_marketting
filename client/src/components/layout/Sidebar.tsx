@@ -28,7 +28,7 @@ const sidebarItems = [
 
 export function Sidebar() {
   const [location] = useLocation();
-  const { logoutMutation } = useAuth();
+  const { logout } = useAuth();
 
   return (
     <aside className="w-64 bg-card border-r border-border flex flex-col fixed h-screen z-50 shadow-sm">
@@ -72,7 +72,7 @@ export function Sidebar() {
         </div>
 
         <button 
-          onClick={() => logoutMutation.mutate()}
+          onClick={() => logout()}
           className="w-full mt-4 flex items-center gap-3 px-4 py-3 text-muted-foreground hover:text-red-500 hover:bg-red-500/5 rounded-xl transition-all text-sm font-semibold"
         >
           <LogOut size={18} />

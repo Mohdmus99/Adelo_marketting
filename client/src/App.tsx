@@ -18,6 +18,7 @@ import Analytics from "@/pages/Analytics";
 import Campaigns from "@/pages/Campaigns";
 import Strategist from "@/pages/Strategist";
 import SterlingAI from "@/pages/SterlingAI";
+import Settings from "@/pages/Settings";
 import NotFound from "@/pages/not-found";
 
 function ProtectedRoute({ component: Component }: { component: React.ComponentType }) {
@@ -66,6 +67,9 @@ function Router() {
       </Route>
       <Route path="/app/sterling">
         <ProtectedRoute component={SterlingAI} />
+      </Route>
+      <Route path="/app/settings">
+        <ProtectedRoute component={Settings} />
       </Route>
       
       {/* Catch-all */}
