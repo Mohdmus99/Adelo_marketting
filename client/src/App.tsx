@@ -74,19 +74,15 @@ function Router() {
   );
 }
 
-import { SharedStateProvider } from "@/hooks/use-shared-state";
-
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <SharedStateProvider>
-          <TooltipProvider>
-            <Toaster />
-            <Router />
-          </TooltipProvider>
-        </SharedStateProvider>
-      </AuthProvider>
+      <SharedStateProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Router />
+        </TooltipProvider>
+      </SharedStateProvider>
     </QueryClientProvider>
   );
 }
