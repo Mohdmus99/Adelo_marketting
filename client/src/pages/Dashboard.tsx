@@ -25,14 +25,22 @@ const trendData = [
   { day: "Sun", engagement: 680 },
 ];
 
+import { useSharedState, triggerSharedUpdate } from "@/hooks/use-shared-state";
+import { format } from "date-fns";
+import { SiLinkedin, SiInstagram } from "react-icons/si";
+
 export default function Dashboard() {
   const { user } = useAuth();
-  const { posts } = useSharedState();
+  const { posts, settings } = useSharedState();
   const [, setLocation] = useLocation();
   const [open, setOpen] = useState(false);
   const [isCreating, setIsCreating] = useState(false);
   const [newCampaign, setNewCampaign] = useState({ name: "", platform: "Instagram", objective: "Conversions", budget: "$1,000" });
   
+  const connectedProfiles = settings?.connectedAccounts 
+    ? Object.entries(settings.connectedAccounts).filter(([_, data]: any) => data.connected).map(([key]) => key)
+    : [];
+
   const upcomingPosts = posts
     .filter(p => p.status === "scheduled")
     .sort((a, b) => new Date(a.scheduledDate).getTime() - new Date(b.scheduledDate).getTime())
@@ -207,36 +215,76 @@ export default function Dashboard() {
         </TooltipProvider>
 
         {/* Performance Summary */}
-        <Card className="border-border shadow-sm">
-          <CardHeader>
-            <CardTitle className="text-lg">Performance Summary</CardTitle>
-            <CardDescription>A bird's eye view of your brand's growth trajectory.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="space-y-4">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-muted-foreground font-medium">Growth Goal Progress</span>
-                  <span className="font-bold">78%</span>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Card className="border-border shadow-sm">
+            <CardHeader>
+              <CardTitle className="text-lg">Performance Summary</CardTitle>
+              <CardDescription>A bird's eye view of your brand's growth trajectory.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 gap-8">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="text-muted-foreground font-medium">Growth Goal Progress</span>
+                    <span className="font-bold">78%</span>
+                  </div>
+                  <div className="h-2 bg-secondary rounded-full overflow-hidden">
+                    <div className="h-full bg-primary" style={{ width: '78%' }} />
+                  </div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">You are on track to reach your monthly follower goal. Keep the current posting frequency!</p>
                 </div>
-                <div className="h-2 bg-secondary rounded-full overflow-hidden">
-                  <div className="h-full bg-primary" style={{ width: '78%' }} />
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="p-4 bg-muted/30 rounded-xl border border-border">
+                    <p className="text-[10px] font-bold text-muted-foreground uppercase mb-1">Top Platform</p>
+                    <p className="text-sm font-bold">Instagram</p>
+                  </div>
+                  <div className="p-4 bg-muted/30 rounded-xl border border-border">
+                    <p className="text-[10px] font-bold text-muted-foreground uppercase mb-1">Best Time</p>
+                    <p className="text-sm font-bold">9:00 AM</p>
+                  </div>
                 </div>
-                <p className="text-xs text-muted-foreground leading-relaxed">You are on track to reach your monthly follower goal. Keep the current posting frequency!</p>
               </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="p-4 bg-muted/30 rounded-xl border border-border">
-                  <p className="text-[10px] font-bold text-muted-foreground uppercase mb-1">Top Platform</p>
-                  <p className="text-sm font-bold">Instagram</p>
-                </div>
-                <div className="p-4 bg-muted/30 rounded-xl border border-border">
-                  <p className="text-[10px] font-bold text-muted-foreground uppercase mb-1">Best Time</p>
-                  <p className="text-sm font-bold">9:00 AM</p>
-                </div>
+            </CardContent>
+          </Card>
+
+          {/* Connected Profiles Card */}
+          <Card className="border-border shadow-sm">
+            <CardHeader>
+              <CardTitle className="text-lg">Connected Profiles</CardTitle>
+              <CardDescription>Active platform connections for publishing.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 gap-3">
+                {connectedProfiles.length > 0 ? (
+                  connectedProfiles.map((platform) => (
+                    <div key={platform} className="flex items-center justify-between p-3 bg-muted/30 rounded-xl border border-border">
+                      <div className="flex items-center gap-3">
+                        <div className={cn(
+                          "w-8 h-8 rounded-lg flex items-center justify-center text-white",
+                          platform === "linkedin" ? "bg-[#0077B5]" : "bg-[#ee2a7b]"
+                        )}>
+                          {platform === "linkedin" ? <SiLinkedin size={14} /> : <SiInstagram size={14} />}
+                        </div>
+                        <div>
+                          <p className="text-xs font-bold capitalize">{platform}</p>
+                          <p className="text-[10px] text-muted-foreground">Active</p>
+                        </div>
+                      </div>
+                      <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                    </div>
+                  ))
+                ) : (
+                  <div className="text-center py-6">
+                    <p className="text-xs text-muted-foreground italic mb-3">No profiles connected yet.</p>
+                    <Button variant="outline" onClick={() => setLocation("/app/settings")} className="text-[10px] font-bold uppercase tracking-widest h-8">
+                      Manage Connections
+                    </Button>
+                  </div>
+                )}
               </div>
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Chart Overview */}

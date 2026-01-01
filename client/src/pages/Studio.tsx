@@ -12,12 +12,19 @@ import { useSharedState, triggerSharedUpdate } from "@/hooks/use-shared-state";
 
 export default function Studio() {
   const { toast } = useToast();
-  const { drafts } = useSharedState();
+  const { drafts, settings } = useSharedState();
   const [isGenerating, setIsGenerating] = useState(false);
   const [variations, setVariations] = useState<any[]>([]);
   const [activeTab, setActiveTab] = useState("create");
+
+  const connectedPlatforms = settings?.connectedAccounts 
+    ? Object.entries(settings.connectedAccounts)
+        .filter(([_, data]: any) => data.connected)
+        .map(([key]) => key)
+    : [];
+
   const [formData, setFormData] = useState({
-    platform: "instagram",
+    platform: connectedPlatforms[0] || "instagram",
     format: "post",
     tone: "professional",
     topic: "",
