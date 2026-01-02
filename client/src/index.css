@@ -73,6 +73,13 @@
     filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.3));
   }
 
+  .font-sterling-selected {
+    @apply text-white brightness-200 !important;
+    background: none !important;
+    -webkit-text-fill-color: white !important;
+    filter: none !important;
+  }
+
   .sterling-star-glow {
     filter: drop-shadow(0 0 12px hsl(var(--primary) / 0.8));
     animation: sterling-twinkle 2s ease-in-out infinite;

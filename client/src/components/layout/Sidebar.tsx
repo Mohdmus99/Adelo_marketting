@@ -54,7 +54,7 @@ export function Sidebar() {
                   <item.icon size={20} className={cn(isActive ? "text-white" : "text-muted-foreground group-hover:text-primary transition-colors")} />
                 )}
                 <span className="font-semibold text-sm">
-                  {item.label === "Sterling AI" ? <SterlingText className={cn(isActive && "text-white brightness-200")} /> : item.label}
+                  {item.label === "Sterling AI" ? <SterlingText isSelected={isActive} /> : item.label}
                 </span>
               </div>
             </Link>

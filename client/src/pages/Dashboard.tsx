@@ -15,7 +15,7 @@ import { useLocation } from "wouter";
 import { useSharedState, triggerSharedUpdate } from "@/hooks/use-shared-state";
 import { format } from "date-fns";
 import { SiLinkedin, SiInstagram } from "react-icons/si";
-import { SterlingLogo, SterlingText } from "@/components/sterling/SterlingBrand";
+import { SterlingLogo, SterlingText, SterlingIntelligenceBox } from "@/components/sterling/SterlingBrand";
 import { cn } from "@/lib/utils";
 
 const trendData = [
@@ -208,12 +208,12 @@ export default function Dashboard() {
                 <div className="absolute inset-0 bg-primary/20 rounded-full blur-3xl animate-pulse" />
                 <div className="relative bg-slate-900/50 backdrop-blur-2xl p-8 rounded-[40px] border border-white/10 shadow-2xl w-full max-w-md">
                   <div className="flex items-center gap-4 mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center shadow-lg">
-                      <SterlingLogo size={24} />
+                    <div className="w-12 h-12 rounded-2xl flex items-center justify-center">
+                      <SterlingLogo size={32} />
                     </div>
                     <div>
-                      <h4 className="font-bold text-lg"><SterlingText /> Analysis</h4>
-                      <p className="text-xs text-slate-500 font-medium uppercase tracking-widest">System Operational</p>
+                      <h4 className="font-bold text-lg"><SterlingText /></h4>
+                      <p className="text-xs text-slate-500 font-medium uppercase tracking-widest">Your Analysis</p>
                     </div>
                   </div>
                   
@@ -255,27 +255,13 @@ export default function Dashboard() {
           </div>
         </section>
 
-        {/* AI Insight Card */}
-        <Card className="bg-gradient-to-r from-primary/5 via-purple-500/5 to-transparent border-primary/20 shadow-sm relative overflow-hidden">
-          <CardContent className="p-6 flex items-start gap-4">
-            <div className="p-3 bg-primary/10 rounded-xl text-primary flex-shrink-0">
-              <Sparkles size={24} />
-            </div>
-            <div>
-              <div className="flex items-center gap-2 text-primary mb-1">
-                <SterlingLogo size={12} className="inline-block" />
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em]"><SterlingText>Intelligence</SterlingText></span>
-              </div>
-              <h3 className="text-lg font-bold text-foreground mb-2">Drive More Engagement on LinkedIn</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed font-medium max-w-3xl">
-                Your engagement on LinkedIn has spiked by 25% this week. Capitalize on this momentum by scheduling a follow-up post about "Remote Work Culture" for Tuesday at 10 AM EST.
-              </p>
-              <button className="mt-4 text-primary font-bold hover:underline transition-all text-xs uppercase tracking-widest">
-                Generate this post now →
-              </button>
-            </div>
-          </CardContent>
-        </Card>
+        {/* AI Insight Section */}
+        <SterlingIntelligenceBox 
+          title="Drive More Engagement on LinkedIn"
+          description="Your engagement on LinkedIn has spiked by 25% this week. Capitalize on this momentum by scheduling a follow-up post about 'Remote Work Culture' for Tuesday at 10 AM EST."
+          actionText="Generate this post now"
+          onAction={() => console.log("Generate post")}
+        />
 
         {/* Stats Grid */}
         <TooltipProvider>

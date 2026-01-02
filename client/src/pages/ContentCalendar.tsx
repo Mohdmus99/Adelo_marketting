@@ -1,30 +1,31 @@
 import { AppLayout } from "@/components/layout/AppLayout";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Post } from "@shared/schema";
-import { Calendar as CalendarIcon, List, LayoutGrid, ChevronLeft, ChevronRight, Plus, Sparkles, Instagram, Linkedin, Video, LogOut, Loader2, Info } from "lucide-react";
 import { useState, useEffect } from "react";
+import { Calendar as CalendarIcon, List, LayoutGrid, ChevronLeft, ChevronRight, Plus, Sparkles, Instagram, Linkedin, Video, LogOut, Loader2, Info } from "lucide-react";
+import { SterlingLogo, SterlingText, SterlingIntelligenceBox } from "@/components/sterling/SterlingBrand";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isSameDay, addMonths, subMonths } from "date-fns";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useSharedState, triggerSharedUpdate } from "@/hooks/use-shared-state";
+import { cn } from "@/lib/utils";
 
 export default function ContentCalendar() {
-  const { posts } = useSharedState();
-  const queryClient = useQueryClient();
   const [currentDate, setCurrentDate] = useState(new Date());
   const [view, setView] = useState<"month" | "list">("month");
   const [selectedPost, setSelectedPost] = useState<Post | null>(null);
   const [open, setOpen] = useState(false);
   const [isCreating, setIsCreating] = useState(false);
   const [newPost, setNewPost] = useState({ content: "", platform: "instagram", status: "scheduled" });
+  const { posts } = useSharedState();
+  const queryClient = useQueryClient();
 
   const handleCreatePost = () => {
     setIsCreating(true);
@@ -156,25 +157,12 @@ export default function ContentCalendar() {
         </div>
 
         {/* AI Recommendation Bar */}
-        <Card className="bg-gradient-to-r from-primary/5 via-purple-500/5 to-transparent border-primary/20 shadow-sm relative overflow-hidden">
-          <CardContent className="p-6 flex items-start gap-4">
-            <div className="p-3 bg-primary/10 rounded-xl text-primary flex-shrink-0">
-              <Sparkles size={24} />
-            </div>
-            <div>
-              <div className="flex items-center gap-2 text-primary mb-1">
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em]">Sterling's Scheduling Tip</span>
-              </div>
-              <h3 className="text-lg font-bold text-foreground mb-2">Optimize Your Content Mix</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed font-medium max-w-3xl">
-                High engagement is expected for educational reels this coming Tuesday. Consider repurposing your "Product Demo" video into a high-impact short-form clip to maximize reach.
-              </p>
-              <button className="mt-4 text-primary font-bold hover:underline transition-all text-xs uppercase tracking-widest">
-                Apply recommendation →
-              </button>
-            </div>
-          </CardContent>
-        </Card>
+        <SterlingIntelligenceBox 
+          title="Optimize Your Content Mix"
+          description="High engagement is expected for educational reels this coming Tuesday. Consider repurposing your 'Product Demo' video into a high-impact short-form clip to maximize reach."
+          actionText="Apply recommendation"
+          onAction={() => console.log("Apply recommendation")}
+        />
 
         {/* Main Calendar Area */}
         <div className="flex-1 flex gap-6 overflow-hidden min-h-0">
@@ -254,12 +242,14 @@ export default function ContentCalendar() {
                                   setSelectedPost(post);
                                 }}
                                 className={cn(
-                                  "p-1.5 rounded-lg text-[10px] font-semibold flex items-center gap-1.5 border truncate shadow-sm",
-                                  post.status === "published" 
-                                    ? "bg-green-50 border-green-100 text-green-700" 
-                                    : post.status === "scheduled"
-                                    ? "bg-blue-50 border-blue-100 text-blue-700"
-                                    : "bg-primary/5 border-primary/10 text-primary"
+                                  "p-1.5 rounded-lg text-[10px] font-semibold flex items-center gap-1.5 border truncate shadow-sm transition-colors",
+                                  post.platform.toLowerCase() === "linkedin"
+                                    ? "bg-blue-600 border-blue-700 text-white"
+                                    : post.platform.toLowerCase() === "instagram"
+                                    ? "bg-[#ee2a7b] border-[#d6246d] text-white"
+                                    : post.status === "published" 
+                                    ? "bg-green-500 border-green-600 text-white" 
+                                    : "bg-primary border-primary/80 text-white"
                                 )}
                               >
                                 {getPlatformIcon(post.platform)}
