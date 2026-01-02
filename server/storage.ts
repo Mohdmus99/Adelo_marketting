@@ -31,7 +31,7 @@ export interface IStorage {
 
   // Sterling
   getMessages(userId: number): Promise<SterlingMessage[]>;
-  createMessage(message: InsertSterlingMessage & { userId: number }): Promise<SterlingMessage>;
+  createSterlingMessage(message: InsertSterlingMessage & { userId: number }): Promise<SterlingMessage>;
 
   sessionStore: any;
   seedSampleData(userId: number): Promise<void>;
@@ -91,7 +91,7 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(sterlingMessages).where(eq(sterlingMessages.userId, userId)).orderBy(sterlingMessages.createdAt);
   }
 
-  async createMessage(message: InsertSterlingMessage & { userId: number }): Promise<SterlingMessage> {
+  async createSterlingMessage(message: InsertSterlingMessage & { userId: number }): Promise<SterlingMessage> {
     const [newMessage] = await db.insert(sterlingMessages).values(message).returning();
     return newMessage;
   }
