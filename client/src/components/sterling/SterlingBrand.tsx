@@ -96,7 +96,7 @@ export function SterlingIntelligenceBox({
         </div>
         <div className="space-y-2">
           <div className="flex items-center gap-2 text-primary">
-            <span className="text-[10px] font-bold uppercase tracking-[0.3em]"><SterlingText>Intelligence</SterlingText></span>
+            <SterlingLogo size={12} />
           </div>
           <h3 className="text-lg font-bold text-white">{title}</h3>
           <p className="text-sm text-slate-400 leading-relaxed font-medium">

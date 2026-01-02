@@ -66,7 +66,7 @@
 
   .font-sterling {
     font-family: 'Outfit', sans-serif;
-    @apply font-bold tracking-tight italic;
+    @apply font-bold tracking-tight;
     background: linear-gradient(135deg, hsl(var(--primary)) 0%, #8b5cf6 50%, #d946ef 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;

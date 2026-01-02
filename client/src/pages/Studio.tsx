@@ -1,14 +1,12 @@
 import { useState } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Sparkles, Copy, Calendar, Loader2, Instagram, Linkedin, Video, Upload, FileSearch, RefreshCw, Image as ImageIcon, Film } from "lucide-react";
+import { SterlingLogo, SterlingText, SterlingIntelligenceBox } from "@/components/sterling/SterlingBrand";
 import { useToast } from "@/hooks/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSharedState, triggerSharedUpdate } from "@/hooks/use-shared-state";
+import { cn } from "@/lib/utils";
+import { Sparkles, Copy, Calendar, Loader2, Instagram, Linkedin, Video, Upload, FileSearch, RefreshCw, Image as ImageIcon, Film } from "lucide-react";
 
 export default function Studio() {
   const { toast } = useToast();
@@ -131,25 +129,12 @@ export default function Studio() {
         </div>
 
         {/* AI Insight Card */}
-        <Card className="bg-gradient-to-r from-primary/5 via-purple-500/5 to-transparent border-primary/20 shadow-sm relative overflow-hidden">
-          <CardContent className="p-6 flex items-start gap-4">
-            <div className="p-3 bg-primary/10 rounded-xl text-primary flex-shrink-0">
-              <Sparkles size={24} />
-            </div>
-            <div>
-              <div className="flex items-center gap-2 text-primary mb-1">
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em]">Sterling's Creative Insight</span>
-              </div>
-              <h3 className="text-lg font-bold text-foreground mb-2">Optimization Opportunity</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed font-medium max-w-3xl">
-                I've noticed your audience engages 40% more with educational carousels than static images. Try generating a 5-slide 'Authority Hook' variation for your next LinkedIn post to boost conversion.
-              </p>
-              <button className="mt-4 text-primary font-bold hover:underline transition-all text-xs uppercase tracking-widest">
-                Create carousel variation →
-              </button>
-            </div>
-          </CardContent>
-        </Card>
+        <SterlingIntelligenceBox 
+          title="Optimization Opportunity"
+          description="I've noticed your audience engages 40% more with educational carousels than static images. Try generating a 5-slide 'Authority Hook' variation for your next LinkedIn post to boost conversion."
+          actionText="Create carousel variation"
+          onAction={() => console.log("Create carousel")}
+        />
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8">
           <TabsList className="bg-secondary/50 p-1 rounded-2xl h-12 w-fit">
@@ -232,7 +217,7 @@ export default function Studio() {
                       value={formData.topic}
                       onChange={e => setFormData({...formData, topic: e.target.value})}
                     />
-                    <p className="text-[10px] text-muted-foreground italic">Sterling: Writing for 'Professional' tone.</p>
+                    <p className="text-[10px] text-muted-foreground italic"><SterlingText />: Writing for 'Professional' tone.</p>
                   </div>
 
                   <div className="space-y-2 text-muted-foreground/50 border-2 border-dashed border-border rounded-xl p-6 text-center hover:border-primary/30 transition-all cursor-pointer">
@@ -289,10 +274,10 @@ export default function Studio() {
                     </div>
                   ) : (
                     <div className="h-[500px] border-2 border-dashed border-border rounded-[2.5rem] flex flex-col items-center justify-center text-center p-12 bg-muted/10">
-                      <div className="p-6 bg-primary/5 rounded-[2rem] text-primary/20 mb-6 shadow-inner">
-                        <Sparkles size={64} />
+                      <div className="p-6 bg-primary/5 rounded-[2rem] text-primary mb-6 shadow-inner">
+                        <SterlingLogo size={64} />
                       </div>
-                      <h3 className="text-2xl font-bold text-foreground/40 mb-2 font-display">Sterling is ready to help</h3>
+                      <h3 className="text-2xl font-bold text-foreground/40 mb-2 font-display"><SterlingText /> is ready to help</h3>
                       <p className="text-muted-foreground/60 max-w-sm mx-auto font-medium leading-relaxed italic">Fill out the form on the left to generate high-performing content variations tailored to your brand voice.</p>
                     </div>
                   )}

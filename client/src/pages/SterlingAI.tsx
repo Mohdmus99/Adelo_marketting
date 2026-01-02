@@ -1,6 +1,7 @@
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { MessageSquare, Send, Bot, User, Sparkles, Paperclip } from "lucide-react";
+import { MessageSquare, Send, User, Sparkles, Paperclip } from "lucide-react";
+import { SterlingLogo, SterlingText } from "@/components/sterling/SterlingBrand";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
@@ -55,10 +56,10 @@ export default function SterlingAI() {
             {history?.length === 0 && (
               <div className="h-full flex flex-col items-center justify-center text-center space-y-4">
                 <div className="p-4 bg-primary/10 rounded-2xl text-primary">
-                  <Bot size={48} />
+                  <SterlingLogo size={48} />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold">Hello, I'm Sterling</h3>
+                  <h3 className="text-xl font-bold">Hello, I'm <SterlingText /></h3>
                   <p className="text-muted-foreground max-w-sm mx-auto">Ask me anything about your marketing strategy, content ideas, or campaign performance.</p>
                 </div>
               </div>
@@ -69,7 +70,7 @@ export default function SterlingAI() {
                   <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
                     msg.role === 'user' ? 'bg-secondary text-muted-foreground' : 'bg-primary text-white shadow-md'
                   }`}>
-                    {msg.role === 'user' ? <User size={16} /> : <Bot size={16} />}
+                    {msg.role === 'user' ? <User size={16} /> : <SterlingLogo size={16} />}
                   </div>
                   <div className={`p-4 rounded-2xl text-sm leading-relaxed ${
                     msg.role === 'user' 
@@ -85,7 +86,7 @@ export default function SterlingAI() {
               <div className="flex justify-start">
                 <div className="flex gap-3">
                   <div className="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center animate-pulse">
-                    <Bot size={16} />
+                    <SterlingLogo size={16} />
                   </div>
                   <div className="p-4 rounded-2xl bg-muted/50 border border-border flex gap-1">
                     <div className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce [animation-delay:-0.3s]" />

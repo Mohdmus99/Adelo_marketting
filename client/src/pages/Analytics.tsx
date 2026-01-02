@@ -74,14 +74,15 @@ export default function Analytics() {
         </div>
 
         {/* AI Insight Bar */}
-        <Card className="bg-gradient-to-r from-primary/5 via-purple-500/5 to-transparent border-primary/20 shadow-sm relative overflow-hidden">
+        <Card className="bg-gradient-to-r from-primary/10 via-purple-500/10 to-transparent border-primary/30 shadow-md relative overflow-hidden">
           <CardContent className="p-6 flex items-start gap-4">
-            <div className="p-3 bg-primary/10 rounded-xl text-primary flex-shrink-0">
+            <div className="p-3 bg-primary/20 rounded-xl text-primary flex-shrink-0 shadow-sm">
               <Sparkles size={24} />
             </div>
             <div>
               <div className="flex items-center gap-2 text-primary mb-1">
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em]">Sterling's Daily Insight</span>
+                <SterlingLogo size={16} />
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em]"><SterlingText /> Daily Insight</span>
               </div>
               <h3 className="text-lg font-bold text-foreground mb-2">High ROI on Video Content</h3>
               <div className="space-y-2 text-sm text-muted-foreground leading-relaxed font-medium max-w-3xl">

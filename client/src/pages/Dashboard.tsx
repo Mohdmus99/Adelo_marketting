@@ -170,7 +170,7 @@ export default function Dashboard() {
             <div className="space-y-6">
               <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm">
                 <SterlingLogo size={20} />
-                <span className="text-xs font-bold uppercase tracking-[0.3em] text-primary-foreground/80">The Core Engine</span>
+                <span className="text-xs font-bold uppercase tracking-[0.3em] text-primary-foreground/80">System Operational</span>
               </div>
               
               <h2 className="text-5xl font-display font-bold leading-tight">
