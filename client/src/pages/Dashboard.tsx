@@ -15,6 +15,7 @@ import { useLocation } from "wouter";
 import { useSharedState, triggerSharedUpdate } from "@/hooks/use-shared-state";
 import { format } from "date-fns";
 import { SiLinkedin, SiInstagram } from "react-icons/si";
+import { SterlingLogo, SterlingText } from "@/components/sterling/SterlingBrand";
 import { cn } from "@/lib/utils";
 
 const trendData = [
@@ -160,6 +161,100 @@ export default function Dashboard() {
           </Dialog>
         </div>
 
+        {/* Sterling Core Section */}
+        <section className="relative overflow-hidden rounded-3xl bg-slate-950 p-8 text-white shadow-2xl border border-white/10">
+          <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-primary/20 rounded-full blur-[100px]" />
+          <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-purple-500/20 rounded-full blur-[100px]" />
+          
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm">
+                <SterlingLogo size={20} />
+                <span className="text-xs font-bold uppercase tracking-[0.3em] text-primary-foreground/80">The Core Engine</span>
+              </div>
+              
+              <h2 className="text-5xl font-display font-bold leading-tight">
+                Meet <SterlingText />, Your Intelligence Partner
+              </h2>
+              
+              <p className="text-lg text-slate-400 leading-relaxed max-w-xl">
+                More than an assistant, <SterlingText /> is the central nervous system of your marketing strategy. 
+                Analyzing trends, generating creative, and optimizing performance in real-time.
+              </p>
+              
+              <div className="flex flex-wrap gap-4 pt-4">
+                <Button 
+                  onClick={() => setLocation("/app/sterling")}
+                  className="bg-primary hover:bg-primary/90 text-white rounded-xl h-12 px-8 font-bold text-base shadow-lg shadow-primary/20 transition-all hover-elevate"
+                >
+                  Consult <SterlingText />
+                </Button>
+                <Button 
+                  variant="outline"
+                  className="bg-white/5 border-white/10 hover:bg-white/10 text-white rounded-xl h-12 px-8 font-bold text-base transition-all"
+                >
+                  View Strategy
+                </Button>
+              </div>
+            </div>
+            
+            <div className="relative flex justify-center lg:justify-end">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1 }}
+                className="relative"
+              >
+                <div className="absolute inset-0 bg-primary/20 rounded-full blur-3xl animate-pulse" />
+                <div className="relative bg-slate-900/50 backdrop-blur-2xl p-8 rounded-[40px] border border-white/10 shadow-2xl w-full max-w-md">
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center shadow-lg">
+                      <SterlingLogo size={24} />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-lg"><SterlingText /> Analysis</h4>
+                      <p className="text-xs text-slate-500 font-medium uppercase tracking-widest">System Operational</p>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    {[
+                      { label: "Market Resonance", value: "94%" },
+                      { label: "Content Velocity", value: "88%" },
+                      { label: "Conversion Optimization", value: "92%" }
+                    ].map((m, i) => (
+                      <div key={i} className="space-y-2">
+                        <div className="flex justify-between text-xs font-bold">
+                          <span className="text-slate-400 uppercase tracking-wider">{m.label}</span>
+                          <span className="text-primary">{m.value}</span>
+                        </div>
+                        <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
+                          <motion.div 
+                            initial={{ width: 0 }}
+                            animate={{ width: m.value }}
+                            transition={{ duration: 1.5, delay: i * 0.2 }}
+                            className="h-full bg-gradient-to-r from-primary to-purple-500" 
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  <div className="mt-8 pt-6 border-t border-white/5">
+                    <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-widest">
+                      <Sparkles size={14} />
+                      Next Optimized Step
+                    </div>
+                    <p className="mt-2 text-sm text-slate-400 font-medium italic">
+                      "LinkedIn post ready for high-conversion window tomorrow at 10 AM."
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
         {/* AI Insight Card */}
         <Card className="bg-gradient-to-r from-primary/5 via-purple-500/5 to-transparent border-primary/20 shadow-sm relative overflow-hidden">
           <CardContent className="p-6 flex items-start gap-4">
@@ -168,7 +263,8 @@ export default function Dashboard() {
             </div>
             <div>
               <div className="flex items-center gap-2 text-primary mb-1">
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em]">Sterling's Intelligence</span>
+                <SterlingLogo size={12} className="inline-block" />
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em]"><SterlingText>Intelligence</SterlingText></span>
               </div>
               <h3 className="text-lg font-bold text-foreground mb-2">Drive More Engagement on LinkedIn</h3>
               <p className="text-sm text-muted-foreground leading-relaxed font-medium max-w-3xl">

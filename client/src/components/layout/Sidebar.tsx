@@ -14,6 +14,7 @@ import {
   Lightbulb
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { SterlingLogo, SterlingText } from "../sterling/SterlingBrand";
 
 const sidebarItems = [
   { icon: LayoutDashboard, label: "Dashboard", href: "/app" },
@@ -47,8 +48,14 @@ export function Sidebar() {
                   ? "bg-primary text-white shadow-lg shadow-primary/10" 
                   : "text-muted-foreground hover:text-primary hover:bg-primary/5"
               )}>
-                <item.icon size={20} className={cn(isActive ? "text-white" : "text-muted-foreground group-hover:text-primary transition-colors")} />
-                <span className="font-semibold text-sm">{item.label}</span>
+                {item.label === "Sterling AI" ? (
+                  <SterlingLogo size={20} className={isActive ? "text-white" : "text-primary"} />
+                ) : (
+                  <item.icon size={20} className={cn(isActive ? "text-white" : "text-muted-foreground group-hover:text-primary transition-colors")} />
+                )}
+                <span className="font-semibold text-sm">
+                  {item.label === "Sterling AI" ? <SterlingText className={cn(isActive && "text-white brightness-200")} /> : item.label}
+                </span>
               </div>
             </Link>
           );

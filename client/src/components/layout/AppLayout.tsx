@@ -3,6 +3,7 @@ import { Sidebar } from "./Sidebar";
 import { Bell, Search, User } from "lucide-react";
 import { SterlingDock } from "../sterling/SterlingDock";
 import { useAuth } from "@/hooks/use-auth";
+import { SterlingLogo, SterlingText } from "../sterling/SterlingBrand";
 
 interface AppLayoutProps {
   children: ReactNode;
@@ -35,7 +36,10 @@ export function AppLayout({ children }: AppLayoutProps) {
             </button>
             <div className="flex items-center gap-3 pl-6 border-l border-border">
               <div className="text-right hidden sm:block">
-                <p className="text-sm font-semibold text-foreground">{user?.username || "User"}</p>
+                <p className="text-sm font-semibold text-foreground flex items-center justify-end gap-1">
+                  {user?.username || "User"}
+                  <SterlingLogo size={12} />
+                </p>
                 <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">{user?.businessName || "Pro Plan"}</p>
               </div>
               <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-primary to-purple-500 flex items-center justify-center text-white font-bold shadow-md">
