@@ -237,7 +237,7 @@ export default function Dashboard() {
                   
                   <div className="mt-8 pt-6 border-t border-white/5">
                     <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-widest">
-                      <Sparkles size={14} />
+                      <SterlingLogo size={14} />
                       Next Optimized Step
                     </div>
                     <p className="mt-2 text-sm text-slate-400 font-medium italic">

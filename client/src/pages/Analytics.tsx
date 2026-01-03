@@ -4,6 +4,7 @@ import { BarChart2, TrendingUp, Users, Target, MousePointer2, DollarSign, PieCha
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as ChartTooltip, ResponsiveContainer, PieChart as RePie, Pie, Cell } from "recharts";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
+import { SterlingLogo, SterlingText } from "@/components/sterling/SterlingBrand";
 
 const trendData = [
   { day: "Mon", impressions: 4200, clicks: 840 },

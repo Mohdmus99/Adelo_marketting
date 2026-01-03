@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Zap, BarChart, Users, Sparkles } from "lucide-react";
+import { SterlingLogo, SterlingText } from "@/components/sterling/SterlingBrand";
 import logoImg from "@assets/Adelo.ai_1767125334952.png";
 
 export default function LandingPage() {
@@ -136,6 +137,81 @@ export default function LandingPage() {
             <div className="text-left">
               <p className="font-bold text-lg">Sarah Jenkins</p>
               <p className="text-muted-foreground font-medium uppercase text-xs tracking-widest">Founder, Luminance Media</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sterling Intelligence Section */}
+      <section className="py-32 px-6 bg-slate-950 text-white relative overflow-hidden">
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] -z-0" />
+        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-[120px] -z-0" />
+        
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <div className="flex items-center gap-3 mb-8">
+                <SterlingLogo size={40} />
+                <h2 className="text-4xl md:text-6xl font-display font-bold"><SterlingText /></h2>
+              </div>
+              <p className="text-xl text-slate-400 mb-10 leading-relaxed font-medium">
+                The core engine of your marketing strategy. Sterling doesn't just assist; it anticipates. Experience the first truly proactive marketing intelligence.
+              </p>
+              
+              <div className="space-y-6">
+                {[
+                  { title: "Predictive Analytics", desc: "Identify trends before they go viral." },
+                  { title: "Voice Consistency", desc: "Maintain your brand's unique tone across all channels." },
+                  { title: "Automated Strategy", desc: " Sterling generates actionable next steps, not just data." }
+                ].map((item, i) => (
+                  <div key={i} className="flex gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                    <CheckCircle2 className="text-primary mt-1 shrink-0" size={20} />
+                    <div>
+                      <h4 className="font-bold text-white mb-1">{item.title}</h4>
+                      <p className="text-sm text-slate-500">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-slate-900/50 backdrop-blur-xl rounded-[3rem] border border-white/10 p-8 shadow-2xl">
+              <div className="flex items-center gap-3 mb-8 border-b border-white/5 pb-6">
+                <SterlingLogo size={24} />
+                <span className="text-xs font-bold uppercase tracking-widest text-slate-400">Interactive Preview</span>
+              </div>
+              
+              <div className="space-y-4">
+                <p className="text-sm text-slate-400 font-medium italic">Try a preset command:</p>
+                <div className="grid grid-cols-1 gap-3">
+                  {[
+                    "Optimize my LinkedIn engagement",
+                    "Generate a viral hook for Instagram",
+                    "Analyze my audience sentiment"
+                  ].map((cmd, i) => (
+                    <button 
+                      key={i}
+                      className="text-left p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-primary/50 transition-all text-sm font-bold group flex justify-between items-center"
+                    >
+                      {cmd}
+                      <Sparkles size={14} className="text-primary opacity-0 group-hover:opacity-100 transition-all" />
+                    </button>
+                  ))}
+                </div>
+                
+                <div className="mt-8 p-6 rounded-2xl bg-primary/5 border border-primary/20 relative overflow-hidden group">
+                  <motion.div 
+                    animate={{ opacity: [0.5, 1, 0.5] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                    className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-widest mb-2"
+                  >
+                    <Sparkles size={14} /> Sterling is typing...
+                  </motion.div>
+                  <p className="text-slate-300 text-sm font-medium leading-relaxed">
+                    Based on your recent performance, your audience responds best to educational threads. I recommend drafting a 3-part series on industry trends for Tuesday at 9 AM.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
