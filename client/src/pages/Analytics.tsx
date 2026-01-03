@@ -58,35 +58,35 @@ export default function Analytics() {
       value: "48.2K", 
       change: "+14.2%", 
       icon: Users,
-      info: "The total number of times your content was displayed on screen."
+      info: "Impressions measure how often your content is shown. Your 48.2K impressions are 14.2% above average. To improve, focus on high-engagement hooks in your first 3 lines."
     },
     { 
       title: "Total Clicks", 
       value: "9,640", 
       change: "+8.4%", 
       icon: MousePointer2,
-      info: "The total number of clicks on your content and links."
+      info: "Total Clicks show direct interest. With 9,640 clicks (+8.4%), your CTAs are working. Try A/B testing 'Learn More' vs 'Get Started' to boost this further."
     },
     { 
       title: "Avg. CTR", 
       value: "20.0%", 
       change: "+2.1%", 
       icon: Target,
-      info: "Click-Through Rate: The percentage of people who clicked."
+      info: "CTR (20.0%) indicates relevance. This is a strong metric for your profile. To maintain growth, ensure your visuals match your brand tone consistently."
     },
     { 
       title: "Est. ROI", 
       value: "324%", 
       change: "+18.5%", 
       icon: DollarSign,
-      info: "Estimated return on investment for current campaigns."
+      info: "ROI of 324% demonstrates campaign efficiency. Your current strategy is highly profitable. Consider scaling your top-performing video ad set."
     },
     { 
       title: "Conversions", 
       value: "412", 
       change: "+12.8%", 
       icon: TrendingUp,
-      info: "Users who completed a desired action."
+      info: "Conversions (412) are your ultimate goal. Your 12.8% growth shows strong funnel performance. Optimize your landing page load speed to reduce bounce rate."
     },
   ];
 
@@ -227,7 +227,6 @@ export default function Analytics() {
                     <div className="text-xl font-bold">{stat.value}</div>
                     <p className="text-[10px] text-green-600 font-bold mt-1 flex items-center gap-1">
                       {stat.change} <span className="text-muted-foreground font-medium">vs LW</span>
-                      <Badge variant="outline" className="ml-auto text-[8px] py-0 px-1 bg-green-500/10 text-green-600 border-green-500/20">active</Badge>
                     </p>
                   </CardContent>
                 </Card>

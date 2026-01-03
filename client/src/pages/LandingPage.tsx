@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, CheckCircle2, Zap, BarChart, Users, Sparkles, ChevronRight } from "lucide-react";
 import { SterlingLogo, SterlingText } from "@/components/sterling/SterlingBrand";
 import sterlingStarImg from "@/assets/sterling-star.png";
-import logoImg from "@assets/Adelo.ai_(2)_(1)_1767125334956.png";
+import logoImg from "@assets/Adelo_white_1767479001273.pdf";
 
 export default function LandingPage() {
   const [interactiveResponse, setInteractiveResponse] = useState("");
@@ -16,7 +16,7 @@ export default function LandingPage() {
       <nav className="fixed w-full z-50 bg-[#0A0C14]/80 backdrop-blur-md border-b border-white/5">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img src={logoImg} alt="Adelo" className="h-12 w-auto" />
+            <img src={logoImg} alt="Adelo" className="h-16 w-auto" />
           </div>
           <div className="hidden md:flex items-center gap-8">
             <a href="#features" className="text-slate-400 hover:text-primary transition-colors font-medium text-sm uppercase tracking-widest">Features</a>
@@ -290,7 +290,7 @@ export default function LandingPage() {
           <div className="flex flex-col md:flex-row justify-between items-start gap-12 mb-16">
             <div className="max-w-xs">
               <div className="flex items-center gap-3 mb-6">
-                <img src={logoImg} alt="Adelo" className="h-12 w-auto" />
+                <img src={logoImg} alt="Adelo" className="h-16 w-auto" />
               </div>
               <p className="text-slate-500 font-medium leading-relaxed">
                 The AI-native marketing platform for extraordinary brands.

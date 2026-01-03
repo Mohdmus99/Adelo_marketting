@@ -325,11 +325,11 @@ export default function SterlingAI() {
             </div>
           </div>
 
-          {/* Messages */}
-          <div 
-            ref={messagesContainerRef}
-            className="flex-1 overflow-y-auto p-6 space-y-6 relative z-10 scrollbar-hide"
-          >
+          <div className="flex-1 overflow-hidden relative flex flex-col">
+            <div 
+              ref={messagesContainerRef}
+              className="absolute inset-0 overflow-y-auto p-6 space-y-6 z-10 scrollbar-hide"
+            >
             {messages.length === 0 && !isStreaming && !chatMutation.isPending && (
               <div className="h-full flex flex-col items-center justify-center text-center space-y-8 px-8">
                 <div className="w-24 h-24 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center shadow-[0_0_30px_rgba(99,102,241,0.3)]">
@@ -405,8 +405,9 @@ export default function SterlingAI() {
                 </div>
               </div>
             )}
-            <div ref={messagesEndRef} />
+            <div ref={messagesEndRef} className="h-px w-full" />
           </div>
+        </div>
 
           {/* Input Area */}
           <div className="p-6 bg-[#0A0C14] border-t border-white/10 relative z-10">
