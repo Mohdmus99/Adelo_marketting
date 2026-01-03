@@ -9,7 +9,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { SterlingLogo, SterlingText } from "../sterling/SterlingBrand";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, ArrowRight, CheckCircle2, Layout, Target, Heart, Zap } from "lucide-react";
+import { Sparkles, ArrowRight, CheckCircle2, Layout, Target, Heart, Zap, X } from "lucide-react";
 
 export function OnboardingModal() {
   const { user } = useAuth();
@@ -283,26 +283,47 @@ export function OnboardingModal() {
 
 export function OnboardingReminder() {
   const { user } = useAuth();
-  if (!user || user.onboardingCompleted) return null;
+  const [dismissed, setDismissed] = useState(false);
+
+  useEffect(() => {
+    const wasDismissed = localStorage.getItem("adelo_onboarding_banner_dismissed");
+    if (wasDismissed) setDismissed(true);
+  }, []);
+
+  if (!user || user.onboardingCompleted || dismissed) return null;
+
+  const handleDismiss = () => {
+    localStorage.setItem("adelo_onboarding_banner_dismissed", "true");
+    setDismissed(true);
+  };
 
   return (
     <motion.div 
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -20 }}
       className="bg-primary text-white py-2 px-8 flex items-center justify-center gap-4 text-xs font-bold uppercase tracking-widest sticky top-0 z-50 shadow-lg"
     >
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 flex-1 justify-center">
         <SterlingLogo size={14} />
         <span>Complete onboarding to personalize your strategy</span>
+        <button 
+          className="bg-white/20 hover:bg-white/30 px-3 py-1 rounded-md transition-colors ml-2"
+          onClick={() => {
+            localStorage.removeItem("adelo_onboarding_skipped");
+            window.location.reload();
+          }}
+          data-testid="button-start-onboarding"
+        >
+          Start Now
+        </button>
       </div>
       <button 
-        className="bg-white/20 hover:bg-white/30 px-3 py-1 rounded-md transition-colors"
-        onClick={() => {
-          localStorage.removeItem("adelo_onboarding_skipped");
-          window.location.reload();
-        }}
+        onClick={handleDismiss}
+        className="hover:bg-white/20 p-1 rounded transition-colors"
+        data-testid="button-dismiss-banner"
       >
-        Start Now
+        <X size={16} />
       </button>
     </motion.div>
   );
