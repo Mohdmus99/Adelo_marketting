@@ -7,7 +7,6 @@ import { apiRequest } from "@/lib/queryClient";
 import { cn } from "@/lib/utils";
 import ReactMarkdown from "react-markdown";
 import { useToast } from "@/hooks/use-toast";
-import sterlingStarImg from "@/assets/sterling-star.png";
 import { PageTransition } from "@/components/PageTransition";
 import { SterlingLogo } from "@/components/sterling/SterlingBrand";
 
@@ -290,21 +289,6 @@ export default function SterlingAI() {
 
           {/* Main Chat Area */}
           <div className="flex-1 flex flex-col bg-slate-950 min-w-0">
-            {/* Header */}
-            <div className="h-14 px-6 border-b border-white/10 flex items-center gap-3 shrink-0 bg-slate-950">
-              <div className="w-8 h-8 flex items-center justify-center">
-                <img 
-                  src={sterlingStarImg} 
-                  alt="Sterling" 
-                  className="w-6 h-6 object-contain" 
-                  data-testid="img-sterling-logo" 
-                />
-              </div>
-              <h1 className="text-lg font-display font-bold text-white" data-testid="text-sterling-title">
-                Sterling
-              </h1>
-            </div>
-
             {/* Messages Area */}
             <div className="flex-1 overflow-y-auto p-6">
               {messages.length === 0 && !isStreaming && !chatMutation.isPending ? (
