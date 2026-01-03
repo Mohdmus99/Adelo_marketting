@@ -45,11 +45,6 @@ export default function LandingPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8">
-              <Sparkles size={14} className="text-primary" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-foreground/80">AI-Native Marketing Command Center</span>
-            </div>
-
             <h1 className="text-6xl md:text-8xl font-display font-bold leading-[1.1] mb-8 tracking-tight pt-4">
               Marketing Intelligence <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-400 to-primary">Reimagined.</span>
