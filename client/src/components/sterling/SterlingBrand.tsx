@@ -38,8 +38,8 @@ export function SterlingLogo({ className, size = 24 }: SterlingLogoProps) {
       </motion.div>
       <motion.div
         animate={{
-          opacity: [0.8, 1, 0.8],
-          scale: [0.9, 1.1, 0.9],
+          opacity: [1, 0.6, 1],
+          scale: [1, 1.2, 1],
         }}
         transition={{
           duration: 2,
@@ -50,8 +50,8 @@ export function SterlingLogo({ className, size = 24 }: SterlingLogoProps) {
         className="absolute"
       >
         <svg
-          width={size * 0.6}
-          height={size * 0.6}
+          width={size * 0.7}
+          height={size * 0.7}
           viewBox="0 0 24 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
