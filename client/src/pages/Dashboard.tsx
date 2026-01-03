@@ -120,14 +120,9 @@ export default function Dashboard() {
             <SterlingLogo size={120} />
           </div>
           <div className="relative z-10">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                <Sparkles size={20} className="text-primary" />
-              </div>
-              <h1 className="text-3xl font-display font-bold">Welcome back, {user?.username}</h1>
-            </div>
+            <h1 className="text-3xl font-display font-bold mb-4">Welcome back, {user?.username}</h1>
             <p className="text-muted-foreground font-medium text-lg max-w-2xl mb-8">
-              There is an issue with your brand plan schedules. Please contact support for assistance.
+              Sterling has analyzed your latest metrics. Your brand is gaining significant traction this week—let's keep the momentum going.
             </p>
             <div className="flex flex-wrap gap-3">
               <Button variant="outline" className="rounded-xl font-bold px-6 h-11 border-border hover:bg-secondary flex items-center gap-2">
