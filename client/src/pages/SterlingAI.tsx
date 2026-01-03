@@ -9,6 +9,7 @@ import ReactMarkdown from "react-markdown";
 import { useToast } from "@/hooks/use-toast";
 import sterlingStarImg from "@/assets/sterling-star.png";
 import { PageTransition } from "@/components/PageTransition";
+import { SterlingLogo } from "@/components/sterling/SterlingBrand";
 
 interface Message {
   role: "user" | "assistant";
@@ -308,10 +309,10 @@ export default function SterlingAI() {
             <div className="flex-1 overflow-y-auto p-6">
               {messages.length === 0 && !isStreaming && !chatMutation.isPending ? (
                 <div className="h-full flex flex-col items-center justify-center text-center px-4">
-                  <div className="w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center mb-6">
-                    <img src={sterlingStarImg} alt="Sterling" className="w-12 h-12 object-contain" />
+                  <div className="mb-8">
+                    <SterlingLogo size={80} />
                   </div>
-                  <h2 className="text-2xl font-display font-bold text-white mb-3">How can I help you grow today?</h2>
+                  <h2 className="text-3xl font-display font-bold text-white mb-3">How can I help you grow today?</h2>
                   <p className="text-slate-400 text-sm mb-8 max-w-md">
                     I'm Sterling, your AI marketing strategist. Ask me about campaigns, content ideas, or growth strategies.
                   </p>
