@@ -4,6 +4,7 @@ import { BarChart, Activity, Users, ArrowUpRight, Plus, Sparkles, Target, MouseP
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { motion } from "framer-motion";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as ChartTooltip, ResponsiveContainer, AreaChart, Area } from "recharts";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
@@ -72,26 +73,6 @@ export default function Dashboard() {
     .filter(p => p.status === "scheduled")
     .sort((a, b) => new Date(a.scheduledDate).getTime() - new Date(b.scheduledDate).getTime())
     .slice(0, 3);
-
-  const handleCreateCampaign = () => {
-    setIsCreating(true);
-    setTimeout(() => {
-      const saved = localStorage.getItem("adelo_campaigns");
-      const campaigns = saved ? JSON.parse(saved) : [];
-      const campaign = {
-        ...newCampaign,
-        id: Date.now(),
-        status: "active",
-        spend: "$0",
-        ctr: "0%"
-      };
-      localStorage.setItem("adelo_campaigns", JSON.stringify([campaign, ...campaigns]));
-      triggerSharedUpdate();
-      setIsCreating(false);
-      setOpen(false);
-      setLocation("/app/campaigns");
-    }, 800);
-  };
   
   const stats = [
     { 
