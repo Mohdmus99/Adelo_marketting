@@ -96,7 +96,7 @@ export function SterlingIntelligenceBox({
         </div>
         <div className="space-y-2">
           <h3 className="text-lg font-bold text-white">{title}</h3>
-          <p className="text-sm text-slate-400 leading-relaxed font-medium">
+          <p className="text-sm text-slate-100 leading-relaxed font-medium">
             {description}
           </p>
           {actionText && (

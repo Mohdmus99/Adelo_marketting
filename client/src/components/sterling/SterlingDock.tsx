@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Bot, X, Send } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSterlingChat, useSterlingHistory } from "@/hooks/use-sterling";
+import ReactMarkdown from "react-markdown";
 
 export function SterlingDock() {
   const [isOpen, setIsOpen] = useState(false);
@@ -53,13 +54,13 @@ export function SterlingDock() {
                   className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
                 >
                   <div
-                    className={`max-w-[80%] p-3 rounded-2xl text-sm ${
+                    className={`max-w-[80%] p-3 rounded-2xl text-sm prose prose-sm prose-invert ${
                       msg.role === "user"
                         ? "bg-primary text-white rounded-br-none"
                         : "bg-white/5 text-gray-200 rounded-bl-none"
                     }`}
                   >
-                    {msg.content}
+                    <ReactMarkdown>{msg.content}</ReactMarkdown>
                   </div>
                 </div>
               ))}

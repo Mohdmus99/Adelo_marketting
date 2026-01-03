@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Lightbulb, Sparkles, Send, Target, Zap, Loader2, Calendar, TrendingUp, Users, CheckCircle2, MessageSquare, Plus } from "lucide-react";
@@ -7,15 +7,22 @@ import { useToast } from "@/hooks/use-toast";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
 import { SterlingLogo, SterlingText, SterlingIntelligenceBox } from "@/components/sterling/SterlingBrand";
+import { useAuth } from "@/hooks/use-auth";
 
 export default function Strategist() {
   const { user } = useAuth();
   const { toast } = useToast();
   const [isGenerating, setIsGenerating] = useState(false);
-  const [plan, setPlan] = useState<any[]>([
-    { title: `${user?.brandTone?.[0] || 'Educational'} Authority`, description: `Share 3 industry secrets about ${user?.industry || 'your niche'} that your audience probably doesn't know.`, icon: Lightbulb, status: "active", metric: "+12% Reach" },
-    { title: "Personal Connection", description: "Show the face behind the brand. People buy from people.", icon: Target, status: "optimizing", metric: "92% Accuracy" },
-  ]);
+  const [plan, setPlan] = useState<any[]>([]);
+
+  useEffect(() => {
+    if (user) {
+      setPlan([
+        { title: `${user?.brandTone?.[0] || 'Educational'} Authority`, description: `Share 3 industry secrets about ${user?.industry || 'your niche'} that your audience probably doesn't know.`, icon: Lightbulb, status: "active", metric: "+12% Reach" },
+        { title: "Personal Connection", description: "Show the face behind the brand. People buy from people.", icon: Target, status: "optimizing", metric: "92% Accuracy" },
+      ]);
+    }
+  }, [user]);
 
   const handleGeneratePlan = () => {
     setIsGenerating(true);

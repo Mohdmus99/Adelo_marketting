@@ -119,7 +119,7 @@ export default function Dashboard() {
             <h1 className="text-4xl font-display font-bold text-foreground mb-2">
               Dashboard Overview
             </h1>
-            <p className="text-muted-foreground font-medium">Welcome back, {user?.username}. Here's your brand's vital signs today.</p>
+            <p className="text-muted-foreground font-medium">Welcome back, {user?.username}. Sterling is optimizing your journey for {user?.goals?.[0] || 'growth'} in the {user?.industry || 'marketing'} space.</p>
           </div>
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>

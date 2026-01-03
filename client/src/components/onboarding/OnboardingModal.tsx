@@ -17,6 +17,7 @@ export function OnboardingModal() {
   const [step, setStep] = useState(1);
   const [data, setData] = useState({
     industry: user?.industry || "",
+    website: "",
     primaryGoal: "",
     platforms: [] as string[],
     brandVoice: ""
@@ -102,6 +103,15 @@ export function OnboardingModal() {
                         placeholder="e.g. Real Estate, SaaS, Fitness" 
                         value={data.industry}
                         onChange={(e) => setData({ ...data, industry: e.target.value })}
+                        className="rounded-xl h-12 border-slate-200 dark:border-slate-800"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Business Website (Optional)</Label>
+                      <Input 
+                        placeholder="https://yourbrand.com" 
+                        value={data.website}
+                        onChange={(e) => setData({ ...data, website: e.target.value })}
                         className="rounded-xl h-12 border-slate-200 dark:border-slate-800"
                       />
                     </div>
