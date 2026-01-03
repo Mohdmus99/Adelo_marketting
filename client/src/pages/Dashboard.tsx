@@ -1,11 +1,9 @@
 import { AppLayout } from "@/components/layout/AppLayout";
-import { useAnalyticsSummary } from "@/hooks/use-analytics";
 import { useAuth } from "@/hooks/use-auth";
 import { BarChart, Activity, Users, ArrowUpRight, Plus, Sparkles, Target, MousePointer2, Info, Loader2, Calendar, Heart, FileText } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { motion, AnimatePresence } from "framer-motion";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as ChartTooltip, ResponsiveContainer, AreaChart, Area } from "recharts";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
@@ -19,6 +17,7 @@ import { SiLinkedin, SiInstagram } from "react-icons/si";
 import { SterlingLogo, SterlingText, SterlingIntelligenceBox } from "@/components/sterling/SterlingBrand";
 import { cn } from "@/lib/utils";
 import { AITooltip } from "@/components/sterling/AITooltip";
+import { PageTransition } from "@/components/PageTransition";
 
 const trendData = [
   { day: "Mon", engagement: 420, insight: "Your morning posts on LinkedIn are driving 20% higher engagement." },
@@ -134,12 +133,8 @@ export default function Dashboard() {
 
   return (
     <AppLayout>
-      <motion.div 
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="max-w-7xl mx-auto space-y-8 pb-12"
-      >
+      <PageTransition>
+        <div className="max-w-7xl mx-auto space-y-8 pb-12">
         
         {/* Welcome Section */}
         <div className="bg-white dark:bg-card border border-border rounded-[2.5rem] p-10 shadow-sm relative overflow-hidden mb-8">
@@ -564,7 +559,8 @@ export default function Dashboard() {
           </Card>
         </div>
 
-      </motion.div>
+        </div>
+      </PageTransition>
     </AppLayout>
   );
 }

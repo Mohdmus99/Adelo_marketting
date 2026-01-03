@@ -8,8 +8,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { useSharedState, triggerSharedUpdate } from "@/hooks/use-shared-state";
 import { useState } from "react";
-import { Instagram, Linkedin, User, Palette, Link as LinkIcon, Check, Loader2, Upload } from "lucide-react";
+import { User, Palette, Link as LinkIcon, Check, Loader2 } from "lucide-react";
 import { SiLinkedin, SiInstagram } from "react-icons/si";
+import { PageTransition } from "@/components/PageTransition";
 
 export default function Settings() {
   const { settings } = useSharedState();
@@ -50,7 +51,8 @@ export default function Settings() {
 
   return (
     <AppLayout>
-      <div className="max-w-4xl mx-auto space-y-8 pb-12">
+      <PageTransition>
+        <div className="max-w-4xl mx-auto space-y-8 pb-12">
         <div>
           <h1 className="text-4xl font-display font-bold text-foreground mb-2">Settings</h1>
           <p className="text-muted-foreground font-medium">Manage your personal profile, brand kit, and account connections.</p>
@@ -190,7 +192,8 @@ export default function Settings() {
             </div>
           </CardContent>
         </Card>
-      </div>
+        </div>
+      </PageTransition>
     </AppLayout>
   );
 }

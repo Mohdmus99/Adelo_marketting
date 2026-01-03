@@ -1,11 +1,11 @@
 import { AppLayout } from "@/components/layout/AppLayout";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { Post } from "@shared/schema";
-import { useState, useEffect } from "react";
-import { Calendar as CalendarIcon, List, LayoutGrid, ChevronLeft, ChevronRight, Plus, Sparkles, Instagram, Linkedin, Video, LogOut, Loader2, Info, FileText } from "lucide-react";
+import { useState } from "react";
+import { Calendar as CalendarIcon, List, ChevronLeft, ChevronRight, Plus, Sparkles, Instagram, Linkedin, Video, Loader2, Info, FileText } from "lucide-react";
 import { SterlingLogo, SterlingText, SterlingIntelligenceBox } from "@/components/sterling/SterlingBrand";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isSameDay, addMonths, subMonths } from "date-fns";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -16,6 +16,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useSharedState, triggerSharedUpdate } from "@/hooks/use-shared-state";
 import { cn } from "@/lib/utils";
+import { PageTransition } from "@/components/PageTransition";
 
 export default function ContentCalendar() {
   const [currentDate, setCurrentDate] = useState(new Date());
@@ -71,7 +72,8 @@ export default function ContentCalendar() {
 
   return (
     <AppLayout>
-      <div className="max-w-[1600px] mx-auto h-full flex flex-col gap-6 pb-12">
+      <PageTransition>
+        <div className="max-w-[1600px] mx-auto h-full flex flex-col gap-6 pb-12">
         {/* Header */}
         <div className="flex items-start justify-between">
           <div>
@@ -420,7 +422,8 @@ export default function ContentCalendar() {
             </DialogContent>
           </Dialog>
         </div>
-      </div>
+        </div>
+      </PageTransition>
     </AppLayout>
   );
 }

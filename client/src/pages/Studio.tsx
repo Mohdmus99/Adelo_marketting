@@ -1,9 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { SterlingLogo, SterlingText, SterlingIntelligenceBox } from "@/components/sterling/SterlingBrand";
 import { useToast } from "@/hooks/use-toast";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import { useSharedState, triggerSharedUpdate } from "@/hooks/use-shared-state";
 import { cn } from "@/lib/utils";
 import { Sparkles, Copy, Calendar, Loader2, Instagram, Linkedin, Video, Upload, FileSearch, RefreshCw, Image as ImageIcon, Film } from "lucide-react";
@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PageTransition } from "@/components/PageTransition";
 
 export default function Studio() {
   const { toast } = useToast();
@@ -107,7 +108,8 @@ export default function Studio() {
 
   return (
     <AppLayout>
-      <div className="max-w-7xl mx-auto space-y-8 pb-12">
+      <PageTransition>
+        <div className="max-w-7xl mx-auto space-y-8 pb-12">
         <div className="flex items-start justify-between">
           <div>
             <h1 className="text-4xl font-display font-bold text-foreground mb-2">Content Studio</h1>
@@ -327,7 +329,8 @@ export default function Studio() {
             </div>
           </TabsContent>
         </Tabs>
-      </div>
+        </div>
+      </PageTransition>
     </AppLayout>
   );
 }

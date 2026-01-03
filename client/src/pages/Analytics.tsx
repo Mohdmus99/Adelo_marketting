@@ -8,11 +8,11 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { Button } from "@/components/ui/button";
 import { SterlingLogo, SterlingText, SterlingIntelligenceBox } from "@/components/sterling/SterlingBrand";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { AITooltip } from "@/components/sterling/AITooltip";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { PageTransition } from "@/components/PageTransition";
 
 const trendData = [
   { day: "Mon", impressions: 4200, clicks: 840, conversion: 2.1, insight: "Steady start. Your morning posts on LinkedIn are performing above average." },
@@ -92,12 +92,8 @@ export default function Analytics() {
 
   return (
     <AppLayout>
-      <motion.div 
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="max-w-7xl mx-auto space-y-8 pb-12"
-      >
+      <PageTransition>
+        <div className="max-w-7xl mx-auto space-y-8 pb-12">
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
             <h1 className="text-4xl font-display font-bold text-foreground mb-2">Analytics Intelligence</h1>
@@ -684,7 +680,8 @@ export default function Analytics() {
             </Card>
           </TabsContent>
         </Tabs>
-      </motion.div>
+        </div>
+      </PageTransition>
     </AppLayout>
   );
 }

@@ -6,9 +6,10 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { Megaphone, Target, ArrowUpRight, Clock, Sparkles, Loader2, Rocket, Info, Plus } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
 import { SterlingLogo, SterlingText, SterlingIntelligenceBox } from "@/components/sterling/SterlingBrand";
+import { PageTransition } from "@/components/PageTransition";
 
 export default function Campaigns() {
   const [isBuilding, setIsBuilding] = useState(false);
@@ -77,12 +78,8 @@ export default function Campaigns() {
 
   return (
     <AppLayout>
-      <motion.div 
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="max-w-7xl mx-auto space-y-8 pb-12"
-      >
+      <PageTransition>
+        <div className="max-w-7xl mx-auto space-y-8 pb-12">
         <div className="flex items-start justify-between">
           <div>
             <h1 className="text-4xl font-display font-bold text-foreground mb-2">Campaign Management</h1>
@@ -271,7 +268,8 @@ export default function Campaigns() {
             </table>
           </div>
         </Card>
-      </motion.div>
+        </div>
+      </PageTransition>
     </AppLayout>
   );
 }
