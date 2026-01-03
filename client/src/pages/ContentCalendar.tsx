@@ -2,7 +2,7 @@ import { AppLayout } from "@/components/layout/AppLayout";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Post } from "@shared/schema";
 import { useState, useEffect } from "react";
-import { Calendar as CalendarIcon, List, LayoutGrid, ChevronLeft, ChevronRight, Plus, Sparkles, Instagram, Linkedin, Video, LogOut, Loader2, Info } from "lucide-react";
+import { Calendar as CalendarIcon, List, LayoutGrid, ChevronLeft, ChevronRight, Plus, Sparkles, Instagram, Linkedin, Video, LogOut, Loader2, Info, FileText } from "lucide-react";
 import { SterlingLogo, SterlingText, SterlingIntelligenceBox } from "@/components/sterling/SterlingBrand";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isSameDay, addMonths, subMonths } from "date-fns";
 import { motion, AnimatePresence } from "framer-motion";
@@ -21,6 +21,7 @@ export default function ContentCalendar() {
   const [currentDate, setCurrentDate] = useState(new Date());
   const [view, setView] = useState<"month" | "list">("month");
   const [selectedPost, setSelectedPost] = useState<Post | null>(null);
+  const [editorOpen, setEditorOpen] = useState(false);
   const [open, setOpen] = useState(false);
   const [isCreating, setIsCreating] = useState(false);
   const [newPost, setNewPost] = useState({ content: "", platform: "instagram", status: "scheduled" });
@@ -240,6 +241,7 @@ export default function ContentCalendar() {
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   setSelectedPost(post);
+                                  setEditorOpen(true);
                                 }}
                                 className={cn(
                                   "p-1.5 rounded-lg text-[10px] font-semibold flex items-center gap-1.5 border truncate shadow-sm transition-colors",
@@ -279,7 +281,10 @@ export default function ContentCalendar() {
                           <tr 
                             key={post.id} 
                             className="hover:bg-muted/30 cursor-pointer transition-colors"
-                            onClick={() => setSelectedPost(post)}
+                            onClick={() => {
+                              setSelectedPost(post);
+                              setEditorOpen(true);
+                            }}
                           >
                             <td className="p-4 font-medium">
                               {post.scheduledDate ? format(new Date(post.scheduledDate), "MMM d, yyyy") : "Unscheduled"}
@@ -308,69 +313,112 @@ export default function ContentCalendar() {
             </div>
           </Card>
 
-          {/* Side Detail Panel */}
-          <AnimatePresence>
-            {selectedPost && (
-              <motion.div
-                initial={{ x: 400, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                exit={{ x: 400, opacity: 0 }}
-                className="w-96 bg-card border-l border-border p-6 overflow-y-auto shadow-2xl"
-              >
-                <div className="flex items-center justify-between mb-8">
-                  <h3 className="text-lg font-bold text-foreground">Post Details</h3>
-                  <Button 
-                    variant="ghost" 
-                    size="icon" 
-                    className="h-8 w-8 hover:bg-muted"
-                    onClick={() => setSelectedPost(null)}
-                  >
-                    <ChevronRight className="w-5 h-5 text-muted-foreground" />
-                  </Button>
-                </div>
-
-                <div className="space-y-6">
-                  <div>
-                    <label className="text-[10px] font-bold text-muted-foreground uppercase mb-2 block tracking-wider">Platform</label>
-                    <div className="flex items-center gap-2 p-3 bg-muted/50 rounded-xl border border-border">
-                      {getPlatformIcon(selectedPost.platform)}
-                      <span className="text-sm text-foreground font-medium capitalize">{selectedPost.platform}</span>
+          {/* Side Detail Panel (Modal Editor) */}
+          <Dialog open={editorOpen} onOpenChange={setEditorOpen}>
+            <DialogContent className="max-w-4xl p-0 overflow-hidden border-none rounded-[2rem] bg-slate-50 dark:bg-black">
+              {selectedPost && (
+                <div className="flex flex-col lg:flex-row h-[80vh]">
+                  {/* Left Side: AI Assistant */}
+                  <div className="w-full lg:w-80 bg-white dark:bg-card border-r border-border p-6 flex flex-col gap-6">
+                    <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-widest">
+                      <SterlingLogo size={16} />
+                      AI Assistant
+                    </div>
+                    <div className="p-4 bg-primary/5 rounded-2xl border border-primary/10">
+                      <p className="text-xs font-medium text-muted-foreground leading-relaxed">
+                        I am going to help you by providing several options to change the image in your design. This way, you can choose the one that best fits your vision. Let's get started!
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      {[1, 2, 3, 4].map((i) => (
+                        <div key={i} className="aspect-square bg-muted rounded-xl border border-border overflow-hidden group cursor-pointer hover:border-primary/50 transition-all">
+                          <div className="w-full h-full flex items-center justify-center opacity-20 group-hover:opacity-40">
+                            <Sparkles size={24} />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="mt-auto pt-6 border-t border-border">
+                      <Button variant="outline" className="w-full rounded-xl text-xs font-bold uppercase tracking-widest h-10 mb-2">Try Again</Button>
+                      <Button variant="ghost" className="w-full rounded-xl text-xs font-bold uppercase tracking-widest h-10">Edit in Designer</Button>
                     </div>
                   </div>
 
-                  <div>
-                    <label className="text-[10px] font-bold text-muted-foreground uppercase mb-2 block tracking-wider">Caption</label>
-                    <textarea 
-                      className="w-full p-4 bg-muted/30 rounded-xl border border-border text-sm text-foreground leading-relaxed min-h-[160px] focus:ring-1 focus:ring-primary focus:border-primary transition-all resize-none"
-                      defaultValue={selectedPost.content}
-                    />
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <Button className="flex-1 bg-primary hover:bg-primary/90 text-white rounded-xl h-11">Save Changes</Button>
-                    <Button variant="outline" className="border-border hover:bg-red-50 hover:text-red-600 rounded-xl text-red-500 h-11 px-4">
-                      <LogOut className="w-4 h-4" />
-                    </Button>
-                  </div>
-
-                  <div className="pt-6 border-t border-border">
-                    <div className="bg-primary/5 border border-primary/10 rounded-2xl p-4">
-                      <div className="flex items-center gap-2 text-primary mb-2">
-                        <Sparkles size={14} />
-                        <span className="text-[10px] font-bold uppercase tracking-wider">Sterling's Feedback</span>
+                  {/* Center: Preview */}
+                  <div className="flex-1 p-8 flex flex-col items-center justify-center bg-slate-100 dark:bg-slate-900/50">
+                    <Card className="w-full max-w-md aspect-[4/5] bg-white dark:bg-card border-border shadow-2xl rounded-[2rem] p-8 flex flex-col">
+                      <div className="flex items-center gap-3 mb-6">
+                        <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                          <SterlingLogo size={16} />
+                        </div>
+                        <div>
+                          <p className="text-xs font-bold">adelo</p>
+                          <p className="text-[10px] text-muted-foreground uppercase tracking-widest">Sterling Intelligence</p>
+                        </div>
                       </div>
-                      <p className="text-xs text-muted-foreground leading-relaxed mb-4 font-medium">
-                        This caption is great! To increase reach, try starting with a stronger hook like "The secret to scaling..."
-                      </p>
-                      <Button variant="outline" size="sm" className="w-full border-primary/20 hover:bg-primary/5 text-primary text-[10px] font-bold h-9 uppercase tracking-wider">
-                        Auto-Refine with AI
+                      <div className="flex-1 flex flex-col items-center justify-center text-center space-y-4">
+                        <h3 className="text-4xl font-display font-bold leading-tight">Cut Your Marketing Workload in Half</h3>
+                        <p className="text-sm text-muted-foreground">Are you still doing your marketing the hard way? Here's the truth: Clear marketing strategy isn't just a nice-to-have, it's a game changer.</p>
+                      </div>
+                      <div className="mt-8 flex justify-center">
+                        <SterlingLogo size={48} className="opacity-20" />
+                      </div>
+                    </Card>
+                    <div className="mt-6 flex gap-4">
+                      {["instagram", "facebook", "linkedin", "tiktok"].map((p) => (
+                        <div key={p} className="w-8 h-8 rounded-full bg-white dark:bg-card border border-border flex items-center justify-center text-muted-foreground hover:text-primary cursor-pointer transition-colors shadow-sm">
+                          {p === "instagram" && <Instagram size={14} />}
+                          {p === "linkedin" && <Linkedin size={14} />}
+                          {p === "tiktok" && <Video size={14} />}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Right Side: Editor Controls */}
+                  <div className="w-full lg:w-80 bg-white dark:bg-card border-l border-border p-6 flex flex-col gap-6">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Improve</span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      <Button variant="outline" size="sm" className="rounded-xl h-10 text-[10px] font-bold uppercase tracking-widest border-border hover:bg-secondary">
+                        <Sparkles size={12} className="mr-2" /> Design
+                      </Button>
+                      <Button variant="outline" size="sm" className="rounded-xl h-10 text-[10px] font-bold uppercase tracking-widest border-border hover:bg-secondary">
+                        <Sparkles size={12} className="mr-2" /> Caption
                       </Button>
                     </div>
+
+                    <div className="space-y-4">
+                      <div>
+                        <label className="text-[10px] font-bold text-muted-foreground uppercase mb-2 block tracking-wider">Posting On</label>
+                        <div className="p-3 bg-muted/50 rounded-xl border border-border text-xs font-medium">
+                          {selectedPost.scheduledDate ? format(new Date(selectedPost.scheduledDate), "EEE, MMM dd h:mm a") : "Not scheduled"}
+                        </div>
+                      </div>
+                      <div>
+                        <label className="text-[10px] font-bold text-muted-foreground uppercase mb-2 block tracking-wider">Crosspost</label>
+                        <div className="flex gap-2">
+                          {["instagram", "facebook", "linkedin", "tiktok"].map((p) => (
+                            <div key={p} className="w-8 h-8 rounded-lg bg-muted/50 border border-border flex items-center justify-center opacity-50 grayscale hover:opacity-100 hover:grayscale-0 cursor-pointer transition-all">
+                              {p === "instagram" && <Instagram size={14} />}
+                              {p === "linkedin" && <Linkedin size={14} />}
+                              {p === "tiktok" && <Video size={14} />}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="mt-auto pt-6 border-t border-border flex flex-col gap-2">
+                      <Button className="w-full bg-primary hover:bg-primary/90 text-white rounded-xl h-11 font-bold">Schedule Post</Button>
+                      <Button variant="ghost" className="w-full text-red-500 hover:text-red-600 hover:bg-red-50 rounded-xl h-11 text-xs font-bold uppercase tracking-widest">Delete Draft</Button>
+                    </div>
                   </div>
                 </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+              )}
+            </DialogContent>
+          </Dialog>
         </div>
       </div>
     </AppLayout>
