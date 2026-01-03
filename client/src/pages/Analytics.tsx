@@ -215,7 +215,7 @@ export default function Analytics() {
                           <TooltipTrigger asChild>
                             <Info size={12} className="text-muted-foreground/40 cursor-help" />
                           </TooltipTrigger>
-                          <TooltipContent className="max-w-[200px] p-3 text-xs leading-relaxed">
+                          <TooltipContent className="max-w-[200px] p-3 text-xs leading-relaxed z-[100]">
                             {stat.info}
                           </TooltipContent>
                         </Tooltip>
