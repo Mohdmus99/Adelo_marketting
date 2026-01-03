@@ -238,7 +238,7 @@ export default function SterlingAI() {
 
   return (
     <AppLayout>
-      <div className="flex h-[calc(100vh-6rem)] -m-6 overflow-hidden">
+      <div className="flex h-full -m-6 overflow-hidden">
         {/* Chat Sidebar */}
         <div className="w-72 border-r border-border bg-card flex flex-col">
           <div className="p-4 border-b border-border">
