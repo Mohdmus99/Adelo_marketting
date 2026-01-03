@@ -1,12 +1,13 @@
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { MessageSquare, Send, User, Sparkles, Paperclip } from "lucide-react";
+import { MessageSquare, Send, User, Sparkles, Paperclip, Plus, Megaphone, BarChart2, Lightbulb } from "lucide-react";
 import { SterlingLogo, SterlingText } from "@/components/sterling/SterlingBrand";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 export default function SterlingAI() {
   const [message, setMessage] = useState("");
@@ -42,46 +43,100 @@ export default function SterlingAI() {
     },
   });
 
+  const [selectedChatId, setSelectedChatId] = useState<string>("default");
+
+  const chatHistory = [
+    { id: "default", title: "New Conversation", date: "12/16/2025" },
+    { id: "1", title: "Based on my business pr...", date: "12/16/2025" },
+    { id: "2", title: "Analyze my recent camp...", date: "12/16/2025" },
+    { id: "3", title: "Give me 3 creative ad co...", date: "12/15/2025" },
+  ];
+
+  const presets = [
+    { label: "Suggest a campaign", icon: Megaphone },
+    { label: "Creative ideas", icon: Sparkles },
+    { label: "Analyze performance", icon: BarChart2 },
+    { label: "Marketing strategy", icon: Lightbulb },
+  ];
+
   return (
     <AppLayout>
-      <motion.div 
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="max-w-5xl mx-auto h-[calc(100vh-10rem)] flex flex-col gap-6"
-      >
-        <div className="flex items-start justify-between">
-          <div>
-            <h1 className="text-4xl font-display font-bold text-foreground mb-2">Sterling AI</h1>
-            <p className="text-muted-foreground font-medium">Your personal, 24/7 AI marketing strategist and brand partner.</p>
+      <div className="flex h-[calc(100vh-6rem)] -m-6 overflow-hidden">
+        {/* Chat Sidebar */}
+        <div className="w-64 border-r border-border bg-card flex flex-col">
+          <div className="p-4">
+            <Button className="w-full bg-slate-900 hover:bg-slate-800 text-white rounded-xl h-12 font-bold flex items-center gap-2">
+              <Plus size={18} /> New Conversation
+            </Button>
           </div>
-          <Button variant="outline" className="border-border hover:bg-secondary text-foreground font-bold rounded-xl h-11 px-6 uppercase text-xs tracking-widest">
-            Clear History
-          </Button>
+          <div className="flex-1 overflow-y-auto px-4 space-y-2 py-4">
+            {chatHistory.map((chat) => (
+              <button
+                key={chat.id}
+                onClick={() => setSelectedChatId(chat.id)}
+                className={cn(
+                  "w-full text-left p-3 rounded-xl transition-all group",
+                  selectedChatId === chat.id 
+                    ? "bg-primary/5 border border-primary/20" 
+                    : "hover:bg-secondary border border-transparent"
+                )}
+              >
+                <div className="flex items-start gap-3">
+                  <MessageSquare size={14} className="mt-1 text-muted-foreground" />
+                  <div>
+                    <p className="text-sm font-bold text-foreground truncate max-w-[160px]">{chat.title}</p>
+                    <p className="text-[10px] text-muted-foreground font-medium mt-1">{chat.date}</p>
+                  </div>
+                </div>
+              </button>
+            ))}
+          </div>
         </div>
 
-        <Card className="bg-gradient-to-r from-primary/5 via-purple-500/5 to-transparent border-primary/20 shadow-sm relative overflow-hidden">
-          <CardContent className="p-4 flex items-center gap-4">
-            <div className="p-2 bg-primary/10 rounded-lg text-primary flex-shrink-0">
-              <Sparkles size={18} />
+        {/* Main Chat Area */}
+        <motion.div 
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="flex-1 flex flex-col bg-black relative"
+        >
+          <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent pointer-events-none" />
+          
+          <div className="flex items-center justify-between p-6 border-b border-white/5 relative z-10">
+            <div>
+              <h1 className="text-xl font-display font-bold text-white flex items-center gap-2">
+                <SterlingLogo size={24} /> Sterling AI
+              </h1>
             </div>
-            <p className="text-xs text-muted-foreground font-medium">
-              <span className="text-primary font-bold uppercase tracking-widest mr-2">Pro Tip:</span> 
-              Ask Sterling to 'Analyze my last 3 campaigns' for a deep-dive performance audit.
-            </p>
-          </CardContent>
-        </Card>
+            <Button variant="outline" className="border-white/10 hover:bg-white/5 text-white font-bold rounded-xl h-9 px-4 uppercase text-[10px] tracking-widest">
+              Clear History
+            </Button>
+          </div>
 
-        <Card className="flex-1 flex flex-col bg-card border-border shadow-sm overflow-hidden">
-          <div className="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar">
+          <div className="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar relative z-10">
             {history?.length === 0 && (
-              <div className="h-full flex flex-col items-center justify-center text-center space-y-4">
-                <div className="p-4 bg-primary/10 rounded-2xl text-primary">
-                  <SterlingLogo size={48} />
+              <div className="h-full flex flex-col items-center justify-center text-center space-y-8">
+                <div className="p-6 bg-white/5 rounded-[2rem] text-primary border border-white/10 shadow-2xl">
+                  <SterlingLogo size={64} />
                 </div>
-                <div>
-                  <h3 className="text-xl font-bold">Hello, I'm <SterlingText /></h3>
-                  <p className="text-muted-foreground max-w-sm mx-auto">Ask me anything about your marketing strategy, content ideas, or campaign performance.</p>
+                <div className="max-w-md">
+                  <h3 className="text-2xl font-bold text-white mb-2">How can I help you today?</h3>
+                  <p className="text-slate-400 font-medium leading-relaxed">
+                    Ask me anything about your marketing strategy, creative assets, or performance insights.
+                  </p>
+                </div>
+                
+                <div className="grid grid-cols-2 gap-4 w-full max-w-2xl">
+                  {presets.map((preset, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => setMessage(preset.label)}
+                      className="p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-primary/50 transition-all text-left group"
+                    >
+                      <preset.icon size={20} className="text-primary mb-3" />
+                      <p className="text-sm font-bold text-white">{preset.label}</p>
+                    </button>
+                  ))}
                 </div>
               </div>
             )}
@@ -91,16 +146,16 @@ export default function SterlingAI() {
               
               return (
                 <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                  <div className={`flex gap-3 max-w-[80%] ${msg.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
-                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
-                      msg.role === 'user' ? 'bg-secondary text-muted-foreground' : 'bg-primary text-white shadow-md'
+                  <div className={`flex gap-4 max-w-[85%] ${msg.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
+                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${
+                      msg.role === 'user' ? 'bg-white/10 text-slate-400' : 'bg-primary text-white shadow-lg'
                     }`}>
-                      {msg.role === 'user' ? <User size={16} /> : <SterlingLogo size={16} />}
+                      {msg.role === 'user' ? <User size={20} /> : <SterlingLogo size={20} />}
                     </div>
-                    <div className={`p-4 rounded-2xl text-sm leading-relaxed whitespace-pre-wrap ${
+                    <div className={`p-5 rounded-3xl text-sm leading-relaxed whitespace-pre-wrap ${
                       msg.role === 'user' 
-                        ? 'bg-primary text-white shadow-lg shadow-primary/10' 
-                        : 'bg-muted/50 border border-border text-foreground prose prose-sm dark:prose-invert prose-p:leading-relaxed prose-headings:mb-2 prose-headings:mt-4 first:prose-headings:mt-0'
+                        ? 'bg-primary text-white shadow-xl shadow-primary/20' 
+                        : 'bg-white/5 border border-white/10 text-slate-200 prose prose-invert prose-sm prose-p:leading-relaxed prose-headings:mb-2 prose-headings:mt-4 first:prose-headings:mt-0'
                     }`}>
                       {displayContent}
                     </div>
@@ -110,11 +165,11 @@ export default function SterlingAI() {
             })}
             {chatMutation.isPending && (
               <div className="flex justify-start">
-                <div className="flex gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center animate-pulse">
-                    <SterlingLogo size={16} />
+                <div className="flex gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center animate-pulse">
+                    <SterlingLogo size={20} />
                   </div>
-                  <div className="p-4 rounded-2xl bg-muted/50 border border-border flex gap-1">
+                  <div className="p-5 rounded-3xl bg-white/5 border border-white/10 flex gap-1.5 items-center">
                     <div className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce [animation-delay:-0.3s]" />
                     <div className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce [animation-delay:-0.15s]" />
                     <div className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" />
@@ -124,7 +179,7 @@ export default function SterlingAI() {
             )}
           </div>
 
-          <div className="p-4 bg-card/50 border-t border-border">
+          <div className="p-6 bg-black border-t border-white/5">
             <div className="max-w-4xl mx-auto flex items-end gap-3">
               <div className="flex-1 relative">
                 <textarea
@@ -137,23 +192,26 @@ export default function SterlingAI() {
                     }
                   }}
                   placeholder="Ask Sterling anything..."
-                  className="w-full p-4 pr-12 bg-muted/50 border border-border rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-none text-sm min-h-[56px] max-h-32"
+                  className="w-full p-5 pr-12 bg-white/5 border border-white/10 rounded-[1.5rem] focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-none text-sm text-white min-h-[64px] max-h-48 custom-scrollbar"
                 />
-                <button className="absolute right-4 bottom-4 text-muted-foreground hover:text-primary transition-colors">
+                <button className="absolute right-5 bottom-5 text-slate-500 hover:text-white transition-colors">
                   <Paperclip size={20} />
                 </button>
               </div>
               <Button 
                 onClick={() => message.trim() && chatMutation.mutate(message)}
                 disabled={chatMutation.isPending || !message.trim()}
-                className="h-[56px] w-[56px] rounded-2xl bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/20 flex-shrink-0"
+                className="h-[64px] w-[64px] rounded-[1.5rem] bg-primary hover:bg-primary/90 text-white shadow-2xl shadow-primary/20 flex-shrink-0"
               >
-                <Send size={20} />
+                <Send size={24} />
               </Button>
             </div>
+            <p className="text-center text-[10px] text-slate-600 mt-4 font-medium uppercase tracking-widest">
+              Sterling can make mistakes. Verify important info.
+            </p>
           </div>
-        </Card>
-      </motion.div>
+        </motion.div>
+      </div>
     </AppLayout>
   );
 }

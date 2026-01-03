@@ -1,18 +1,20 @@
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { Sidebar } from "./Sidebar";
-import { Bell, Search, User } from "lucide-react";
+import { Bell, Search, User, ChevronLeft, MessageSquare } from "lucide-react";
 import { SterlingDock } from "../sterling/SterlingDock";
 import { useAuth } from "@/hooks/use-auth";
-import { SterlingLogo } from "../sterling/SterlingBrand";
+import { SterlingLogo, SterlingText } from "../sterling/SterlingBrand";
+import { Button } from "@/components/ui/button";
+import { motion, AnimatePresence } from "framer-motion";
+import logoImg from "@assets/Adelo.ai_1767125334952.png";
 
 interface AppLayoutProps {
   children: ReactNode;
 }
 
-import logoImg from "@assets/Adelo.ai_1767125334952.png";
-
 export function AppLayout({ children }: AppLayoutProps) {
   const { user } = useAuth();
+  const [fabOpen, setFabOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-background text-foreground flex">
@@ -53,7 +55,48 @@ export function AppLayout({ children }: AppLayoutProps) {
           {children}
         </div>
         
-        <SterlingDock />
+        {/* Sterling Floating Action Button */}
+        <div className="fixed bottom-8 right-8 z-50">
+          <AnimatePresence>
+            {fabOpen && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                className="absolute bottom-20 right-0 w-80 bg-white dark:bg-card border border-border rounded-3xl shadow-2xl overflow-hidden"
+              >
+                <div className="p-4 bg-primary text-white flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <SterlingLogo size={20} />
+                    <span className="font-bold">Consult <SterlingText /></span>
+                  </div>
+                  <Button variant="ghost" size="icon" className="text-white hover:bg-white/10 h-8 w-8" onClick={() => setFabOpen(false)}>
+                    <ChevronLeft size={18} />
+                  </Button>
+                </div>
+                <div className="h-96 p-4 overflow-y-auto text-sm space-y-4">
+                  <div className="p-3 bg-secondary rounded-2xl border border-border">
+                    <p className="font-medium italic">"I've analyzed your current campaign. We should shift budget to your highest performing ad set."</p>
+                  </div>
+                </div>
+                <div className="p-4 border-t border-border">
+                  <div className="relative">
+                    <input 
+                      placeholder="Ask Sterling..." 
+                      className="w-full bg-secondary border border-border rounded-xl px-4 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"
+                    />
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+          <Button 
+            onClick={() => setFabOpen(!fabOpen)}
+            className="w-14 h-14 rounded-full bg-primary hover:bg-primary/90 text-white shadow-2xl shadow-primary/40 flex items-center justify-center p-0 hover:scale-110 transition-transform active:scale-95"
+          >
+            <SterlingLogo size={32} />
+          </Button>
+        </div>
       </main>
     </div>
   );

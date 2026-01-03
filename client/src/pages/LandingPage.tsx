@@ -123,7 +123,7 @@ export default function LandingPage() {
                 <div className={`w-14 h-14 rounded-2xl ${feature.color} flex items-center justify-center mb-8 group-hover:scale-110 transition-transform shadow-sm`}>
                   <feature.icon size={28} />
                 </div>
-                <div className="text-[10px] font-bold text-primary uppercase tracking-[0.2em] mb-3">{feature.stat}</div>
+                <div className="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-3">{feature.stat}</div>
                 <h3 className="text-2xl font-bold mb-4">{feature.title}</h3>
                 <p className="text-muted-foreground leading-relaxed font-medium">{feature.desc}</p>
               </motion.div>
@@ -139,9 +139,6 @@ export default function LandingPage() {
             "Adelo has completely transformed our workflow. We've seen a 3x increase in engagement while spending 70% less time on content creation."
           </h3>
           <div className="flex items-center justify-center gap-4">
-            <div className="w-16 h-16 rounded-full bg-muted shadow-lg overflow-hidden border-2 border-white">
-              <div className="w-full h-full bg-gradient-to-tr from-primary to-purple-500" />
-            </div>
             <div className="text-left">
               <p className="font-bold text-lg">Sarah Jenkins</p>
               <p className="text-muted-foreground font-medium uppercase text-xs tracking-widest">Founder, Luminance Media</p>
