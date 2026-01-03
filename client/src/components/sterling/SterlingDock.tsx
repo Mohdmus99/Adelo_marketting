@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Bot, X, Send } from "lucide-react";
+import { Bot, X, Send, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSterlingChat, useSterlingHistory } from "@/hooks/use-sterling";
 import ReactMarkdown from "react-markdown";
@@ -71,11 +71,9 @@ export function SterlingDock() {
                         : "bg-white/5 text-slate-200 rounded-bl-none border border-white/10 backdrop-blur-sm"
                     }`}
                   >
-                    <ReactMarkdown 
-                      className="prose prose-sm prose-invert prose-headings:text-white prose-strong:text-white prose-p:mb-3 last:prose-p:mb-0"
-                    >
-                      {msg.content}
-                    </ReactMarkdown>
+                    <div className="prose prose-sm prose-invert prose-headings:text-white prose-strong:text-white prose-p:mb-3 last:prose-p:mb-0">
+                      <ReactMarkdown>{msg.content}</ReactMarkdown>
+                    </div>
                   </div>
                 </div>
               ))}
