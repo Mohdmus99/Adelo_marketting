@@ -168,12 +168,7 @@ export default function Dashboard() {
           
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
-              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm">
-                <SterlingLogo size={20} />
-                <span className="text-xs font-bold uppercase tracking-[0.3em] text-primary-foreground/80">System Operational</span>
-              </div>
-              
-              <h2 className="text-5xl font-display font-bold leading-tight">
+              <h2 className="text-5xl font-display font-bold leading-tight pt-12">
                 Meet <SterlingText />, Your Intelligence Partner
               </h2>
               
@@ -187,7 +182,7 @@ export default function Dashboard() {
                   onClick={() => setLocation("/app/sterling")}
                   className="bg-primary hover:bg-primary/90 text-white rounded-xl h-12 px-8 font-bold text-base shadow-lg shadow-primary/20 transition-all hover-elevate"
                 >
-                  Consult <SterlingText />
+                  Consult <SterlingText isSelected={true} />
                 </Button>
                 <Button 
                   variant="outline"

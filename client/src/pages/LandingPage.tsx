@@ -126,9 +126,6 @@ export default function LandingPage() {
       {/* Testimonial Section */}
       <section className="py-32 px-6 bg-secondary/20">
         <div className="max-w-5xl mx-auto text-center">
-          <div className="mb-12 flex justify-center gap-1">
-            {[1,2,3,4,5].map(s => <Sparkles key={s} size={20} className="text-primary" />)}
-          </div>
           <h3 className="text-3xl md:text-5xl font-display font-bold mb-10 leading-tight">
             "Adelo has completely transformed our workflow. We've seen a 3x increase in engagement while spending 70% less time on content creation."
           </h3>
