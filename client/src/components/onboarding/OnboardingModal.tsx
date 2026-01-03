@@ -48,6 +48,7 @@ export function OnboardingModal() {
       });
       queryClient.invalidateQueries({ queryKey: ["/api/user"] });
       setOpen(false);
+      localStorage.setItem("adelo_onboarding_skipped", "true");
     } catch (error) {
       console.error("Failed to update onboarding data", error);
     }

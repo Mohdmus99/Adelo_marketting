@@ -38,11 +38,42 @@ export default function AuthPage() {
 
   return (
     <div className="min-h-screen bg-white flex items-center justify-center p-6 relative overflow-hidden selection:bg-primary/30">
-      {/* Background Ambience */}
-      <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-primary/5 rounded-full blur-[100px]" />
-      <div className="absolute bottom-[-20%] left-[-10%] w-[500px] h-[500px] bg-purple-500/5 rounded-full blur-[100px]" />
+      {/* Background Hero Image with Dark Wash */}
+      <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/80 z-10" />
+        <img 
+          src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80" 
+          alt="Marketing Background" 
+          className="w-full h-full object-cover"
+        />
+      </div>
 
-      <div className="w-full max-w-md bg-white border border-border rounded-[2.5rem] p-10 shadow-2xl relative z-10">
+      {/* Hero Content Left */}
+      <div className="hidden lg:flex flex-col justify-center max-w-2xl mr-12 relative z-20 text-white space-y-8">
+        <h1 className="text-7xl font-display font-bold leading-tight">
+          Make your brand <br />
+          <span className="text-primary italic">extraordinary.</span>
+        </h1>
+        <p className="text-xl text-slate-200 leading-relaxed font-medium max-w-lg">
+          The AI marketing platform with taste, power, and speed — turning strategy into content and insights into growth.
+        </p>
+        <div className="flex items-center gap-12 pt-8 border-t border-white/10">
+          <div>
+            <p className="text-3xl font-bold">2.3x</p>
+            <p className="text-xs text-slate-400 font-bold uppercase tracking-widest">Follower Growth</p>
+          </div>
+          <div>
+            <p className="text-3xl font-bold">87%</p>
+            <p className="text-xs text-slate-400 font-bold uppercase tracking-widest">Audience Reach</p>
+          </div>
+          <div>
+            <p className="text-3xl font-bold">99%</p>
+            <p className="text-xs text-slate-400 font-bold uppercase tracking-widest">Lower Costs</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="w-full max-w-md bg-white border border-border rounded-[2.5rem] p-10 shadow-2xl relative z-20">
         <div className="text-center mb-10">
           <img src={logoImg} alt="Adelo" className="h-10 w-auto mx-auto mb-8" />
           <h1 className="text-3xl font-display font-bold text-foreground mb-3 tracking-tight">
