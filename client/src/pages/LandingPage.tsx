@@ -1,10 +1,14 @@
 import { Link } from "wouter";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, CheckCircle2, Zap, BarChart, Users, Sparkles } from "lucide-react";
 import { SterlingLogo, SterlingText } from "@/components/sterling/SterlingBrand";
 import logoImg from "@assets/Adelo.ai_1767125334952.png";
 
 export default function LandingPage() {
+  const [interactiveResponse, setInteractiveResponse] = useState("");
+  const [typing, setTyping] = useState(false);
+  
   return (
     <div className="min-h-screen bg-white text-foreground selection:bg-primary/30">
       {/* Navigation */}
@@ -178,37 +182,57 @@ export default function LandingPage() {
             <div className="bg-slate-900/50 backdrop-blur-xl rounded-[3rem] border border-white/10 p-8 shadow-2xl">
               <div className="flex items-center gap-3 mb-8 border-b border-white/5 pb-6">
                 <SterlingLogo size={24} />
-                <span className="text-xs font-bold uppercase tracking-widest text-slate-400">Interactive Preview</span>
+                <span className="text-xs font-bold uppercase tracking-widest text-slate-400">Sterling Interface</span>
               </div>
               
               <div className="space-y-4">
                 <p className="text-sm text-slate-400 font-medium italic">Try a preset command:</p>
                 <div className="grid grid-cols-1 gap-3">
                   {[
-                    "Optimize my LinkedIn engagement",
-                    "Generate a viral hook for Instagram",
-                    "Analyze my audience sentiment"
-                  ].map((cmd, i) => (
+                    { cmd: "Optimize my LinkedIn engagement", response: "Your LinkedIn reach is currently peaking on Wednesdays. I recommend shifting your 'Thought Leadership' posts to 9:00 AM EST to capture maximum feed velocity." },
+                    { cmd: "Generate a viral hook for Instagram", response: "For your current audience profile, a 'Contrarian' hook works best. Try: 'Everything you've been told about [Industry] is 40% wrong. Here is the missing piece...'" },
+                    { cmd: "Analyze my audience sentiment", response: "Sentiment is trending 15% more positive this week. Users are specifically responding well to your 'behind-the-scenes' content. Double down on raw, authentic updates." }
+                  ].map((item, i) => (
                     <button 
                       key={i}
+                      onClick={() => {
+                        const targetResponse = item.response;
+                        setTyping(true);
+                        setInteractiveResponse("");
+                        let charIndex = 0;
+                        const interval = setInterval(() => {
+                          if (charIndex < targetResponse.length) {
+                            setInteractiveResponse(prev => prev + targetResponse[charIndex]);
+                            charIndex++;
+                          } else {
+                            setTyping(false);
+                            clearInterval(interval);
+                          }
+                        }, 20);
+                      }}
                       className="text-left p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-primary/50 transition-all text-sm font-bold group flex justify-between items-center"
                     >
-                      {cmd}
+                      {item.cmd}
                       <Sparkles size={14} className="text-primary opacity-0 group-hover:opacity-100 transition-all" />
                     </button>
                   ))}
                 </div>
                 
-                <div className="mt-8 p-6 rounded-2xl bg-primary/5 border border-primary/20 relative overflow-hidden group">
-                  <motion.div 
-                    animate={{ opacity: [0.5, 1, 0.5] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                    className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-widest mb-2"
-                  >
-                    <Sparkles size={14} /> Sterling is typing...
-                  </motion.div>
+                <div className="mt-8 p-6 rounded-2xl bg-primary/5 border border-primary/20 relative overflow-hidden group min-h-[140px]">
+                  <AnimatePresence>
+                    {typing && (
+                      <motion.div 
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-widest mb-2"
+                      >
+                        <Sparkles size={14} className="animate-pulse" /> Sterling is typing...
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                   <p className="text-slate-300 text-sm font-medium leading-relaxed">
-                    Based on your recent performance, your audience responds best to educational threads. I recommend drafting a 3-part series on industry trends for Tuesday at 9 AM.
+                    {interactiveResponse || "Select a command above to see how I can transform your strategy."}
                   </p>
                 </div>
               </div>
