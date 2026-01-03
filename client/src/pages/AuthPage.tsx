@@ -78,7 +78,7 @@ export default function AuthPage() {
 
       <div className="w-full max-w-md bg-white border border-border rounded-[2.5rem] p-10 shadow-2xl relative z-20">
         <div className="text-center mb-10">
-          <img src={logoImg} alt="Adelo" className="h-10 w-auto mx-auto mb-8" />
+          <img src={logoImg} alt="Adelo" className="h-14 w-auto mx-auto mb-8" />
           <h1 className="text-3xl font-display font-bold text-foreground mb-3 tracking-tight">
             {isLogin ? "Welcome Back" : "Create Account"}
           </h1>

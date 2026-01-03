@@ -33,7 +33,7 @@ export default function Onboarding() {
     <div className="min-h-screen bg-white flex flex-col items-center justify-center p-6 selection:bg-primary/10">
       <div className="max-w-xl w-full space-y-8">
         <div className="text-center space-y-4">
-          <img src={adeloLogo} alt="Adelo Logo" className="h-8 mx-auto mb-8" />
+          <img src={adeloLogo} alt="Adelo Logo" className="h-12 mx-auto mb-8" />
           
           <div className="flex justify-between items-center mb-12 relative px-4">
             <div className="absolute top-1/2 left-0 w-full h-0.5 bg-muted -z-10 -translate-y-1/2" />
