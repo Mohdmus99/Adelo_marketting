@@ -42,10 +42,7 @@ export default function LandingPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/5 border border-primary/20 text-primary text-xs font-bold uppercase tracking-widest mb-8">
-              AI-Native Marketing Command Center
-            </span>
-            <h1 className="text-6xl md:text-8xl font-display font-bold leading-[1.1] mb-8 tracking-tight">
+            <h1 className="text-6xl md:text-8xl font-display font-bold leading-[1.1] mb-8 tracking-tight pt-12">
               Scale your brand <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-500 to-primary">effortlessly.</span>
             </h1>
@@ -92,21 +89,24 @@ export default function LandingPage() {
             {[
               { 
                 icon: Zap, 
-                title: "Content Studio", 
-                desc: "High-converting variations for every platform in one click. Optimized by AI for maximum reach.",
-                color: "bg-blue-50 text-blue-600"
+                title: "One-Click Studio", 
+                desc: "Turn a single idea into 30+ optimized posts for Instagram, LinkedIn, and TikTok. Sterling handles the creative heavy lifting.",
+                color: "bg-blue-50 text-blue-600",
+                stat: "3x Productivity"
               },
               { 
                 icon: Users, 
-                title: "Audience Intel", 
-                desc: "Real-time behavioral mapping. Know exactly what your audience craves before you post.",
-                color: "bg-purple-50 text-purple-600"
+                title: "Predictive Audience", 
+                desc: "Know which content will go viral before you post. Adelo's behavioral mapping predicts engagement with 92% accuracy.",
+                color: "bg-purple-50 text-purple-600",
+                stat: "92% Accuracy"
               },
               { 
                 icon: BarChart, 
-                title: "Sterling Analytics", 
-                desc: "Predictive performance scoring. Stop posting into the void and start seeing real ROI.",
-                color: "bg-pink-50 text-pink-600"
+                title: "Revenue Analytics", 
+                desc: "Stop tracking vanity metrics. Sterling connects engagement to revenue, showing you exactly where your ROI comes from.",
+                color: "bg-pink-50 text-pink-600",
+                stat: "40% Higher ROI"
               }
             ].map((feature, i) => (
               <motion.div
@@ -115,11 +115,15 @@ export default function LandingPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="p-10 rounded-[2.5rem] border border-border bg-white hover:border-primary/20 hover:shadow-2xl hover:shadow-primary/5 transition-all group"
+                className="p-10 rounded-[2.5rem] border border-border bg-white hover:border-primary/20 hover:shadow-2xl hover:shadow-primary/5 transition-all group relative overflow-hidden"
               >
-                <div className={`w-14 h-14 rounded-2xl ${feature.color} flex items-center justify-center mb-8 group-hover:scale-110 transition-transform`}>
+                <div className="absolute top-0 right-0 p-6 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
+                  <feature.icon size={120} />
+                </div>
+                <div className={`w-14 h-14 rounded-2xl ${feature.color} flex items-center justify-center mb-8 group-hover:scale-110 transition-transform shadow-sm`}>
                   <feature.icon size={28} />
                 </div>
+                <div className="text-[10px] font-bold text-primary uppercase tracking-[0.2em] mb-3">{feature.stat}</div>
                 <h3 className="text-2xl font-bold mb-4">{feature.title}</h3>
                 <p className="text-muted-foreground leading-relaxed font-medium">{feature.desc}</p>
               </motion.div>
@@ -180,11 +184,6 @@ export default function LandingPage() {
             </div>
 
             <div className="bg-slate-900/50 backdrop-blur-xl rounded-[3rem] border border-white/10 p-8 shadow-2xl">
-              <div className="flex items-center gap-3 mb-8 border-b border-white/5 pb-6">
-                <SterlingLogo size={24} />
-                <span className="text-xs font-bold uppercase tracking-widest text-slate-400">Sterling Interface</span>
-              </div>
-              
               <div className="space-y-4">
                 <p className="text-sm text-slate-400 font-medium italic">Try a preset command:</p>
                 <div className="grid grid-cols-1 gap-3">
@@ -201,8 +200,8 @@ export default function LandingPage() {
                         setInteractiveResponse("");
                         let charIndex = 0;
                         const interval = setInterval(() => {
-                          if (charIndex < targetResponse.length) {
-                            setInteractiveResponse(prev => prev + targetResponse[charIndex]);
+                          if (charIndex <= targetResponse.length) {
+                            setInteractiveResponse(targetResponse.substring(0, charIndex));
                             charIndex++;
                           } else {
                             setTyping(false);

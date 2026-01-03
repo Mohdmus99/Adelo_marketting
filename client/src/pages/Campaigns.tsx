@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Megaphone, Target, ArrowUpRight, Clock, Sparkles, Loader2, Rocket, Info, Plus } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
+import { SterlingLogo, SterlingText, SterlingIntelligenceBox } from "@/components/sterling/SterlingBrand";
 
 export default function Campaigns() {
   const [isBuilding, setIsBuilding] = useState(false);
@@ -76,7 +77,12 @@ export default function Campaigns() {
 
   return (
     <AppLayout>
-      <div className="max-w-7xl mx-auto space-y-8 pb-12">
+      <motion.div 
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        className="max-w-7xl mx-auto space-y-8 pb-12"
+      >
         <div className="flex items-start justify-between">
           <div>
             <h1 className="text-4xl font-display font-bold text-foreground mb-2">Campaign Management</h1>
@@ -128,26 +134,13 @@ export default function Campaigns() {
           </Dialog>
         </div>
 
-        {/* AI Insight Card */}
-        <Card className="bg-gradient-to-r from-primary/5 via-purple-500/5 to-transparent border-primary/20 shadow-sm relative overflow-hidden">
-          <CardContent className="p-6 flex items-start gap-4">
-            <div className="p-3 bg-primary/10 rounded-xl text-primary flex-shrink-0">
-              <Sparkles size={24} />
-            </div>
-            <div>
-              <div className="flex items-center gap-2 text-primary mb-1">
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em]">Sterling's Strategic Insight</span>
-              </div>
-              <h3 className="text-lg font-bold text-foreground mb-2">Maximize ROI with Retargeting</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed font-medium max-w-3xl">
-                Your 'Holiday Flash Sale' is seeing a 4.8% CTR. I recommend creating a retargeting campaign for the 45K users who engaged but didn't convert to triple your conversion rate.
-              </p>
-              <button className="mt-4 text-primary font-bold hover:underline transition-all text-xs uppercase tracking-widest">
-                Build retargeting audience →
-              </button>
-            </div>
-          </CardContent>
-        </Card>
+        {/* Sterling Strategic Insight */}
+        <SterlingIntelligenceBox 
+          title="Maximize ROI with Retargeting"
+          description="Your 'Holiday Flash Sale' is seeing a 4.8% CTR. I recommend creating a retargeting campaign for the 45K users who engaged but didn't convert to triple your conversion rate."
+          actionText="Build retargeting audience"
+          onAction={() => console.log("Build audience")}
+        />
 
         {/* AI Builder */}
         <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-purple-500/5 shadow-md overflow-hidden relative">
@@ -278,7 +271,7 @@ export default function Campaigns() {
             </table>
           </div>
         </Card>
-      </div>
+      </motion.div>
     </AppLayout>
   );
 }

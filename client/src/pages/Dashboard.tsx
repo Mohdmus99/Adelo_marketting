@@ -71,41 +71,46 @@ export default function Dashboard() {
       value: "124.5K", 
       change: "+12%", 
       icon: Users,
-      info: "The total number of unique people who saw your content. To improve, try using trending hashtags."
+      info: `Your reach is trending upward by 12% this month. Sterling suggests doubling down on video content to maintain this trajectory.`
     },
     { 
       label: "Engagement", 
       value: "4.8%", 
       change: "+2.1%", 
       icon: Activity,
-      info: "The percentage of people who interacted with your content. Ask questions in your captions to boost this."
+      info: `Engagement is at 4.8%. Sterling identified that your Q&A style posts are driving 3x more comments than standard updates.`
     },
     { 
       label: "Total Clicks", 
       value: "9,640", 
       change: "+450", 
       icon: MousePointer2,
-      info: "The number of times people clicked your links. Use clear calls-to-action like 'Link in bio'."
+      info: `Your bio link clicks reached 9,640. Sterling recommends updating your CTA to match the current 'Holiday' campaign.`
     },
     { 
       label: "Conversion Rate", 
       value: "3.2%", 
       change: "+0.5%", 
       icon: Target,
-      info: "Percentage of visitors who took the desired action."
+      info: `Current conversion is 3.2%. Sterling predicts a +0.8% lift if you implement the suggested retargeting strategy.`
     },
     { 
       label: "Ad Spend", 
       value: "$2,450", 
       change: "+15%", 
       icon: Sparkles,
-      info: "Total advertising expenditure for the current period."
+      info: `You've spent $2,450. Sterling confirms your cost-per-acquisition is 20% lower than industry average.`
     },
   ];
 
   return (
     <AppLayout>
-      <div className="max-w-7xl mx-auto space-y-8 pb-12">
+      <motion.div 
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        className="max-w-7xl mx-auto space-y-8 pb-12"
+      >
         
         {/* Welcome Section */}
         <div className="flex items-start justify-between">
@@ -183,12 +188,6 @@ export default function Dashboard() {
                   className="bg-primary hover:bg-primary/90 text-white rounded-xl h-12 px-8 font-bold text-base shadow-lg shadow-primary/20 transition-all hover-elevate"
                 >
                   Consult <SterlingText isSelected={true} />
-                </Button>
-                <Button 
-                  variant="outline"
-                  className="bg-white/5 border-white/10 hover:bg-white/10 text-white rounded-xl h-12 px-8 font-bold text-base transition-all"
-                >
-                  View Strategy
                 </Button>
               </div>
             </div>
@@ -420,7 +419,7 @@ export default function Dashboard() {
           </Card>
         </div>
 
-      </div>
+      </motion.div>
     </AppLayout>
   );
 }

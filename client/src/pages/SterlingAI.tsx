@@ -6,11 +6,14 @@ import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
+import { motion } from "framer-motion";
 
 export default function SterlingAI() {
   const [message, setMessage] = useState("");
+  const [streamingText, setStreamingText] = useState("");
+  const [isStreaming, setIsStreaming] = useState(false);
 
-  const { data: history } = useQuery({
+  const { data: history = [] } = useQuery<any[]>({
     queryKey: ["/api/sterling/history"],
   });
 
@@ -19,15 +22,34 @@ export default function SterlingAI() {
       const res = await apiRequest("POST", "/api/sterling/chat", { message: msg });
       return res.json();
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ["/api/sterling/history"] });
       setMessage("");
+      
+      const content = data.content;
+      setStreamingText("");
+      setIsStreaming(true);
+      let i = 0;
+      const interval = setInterval(() => {
+        if (i <= content.length) {
+          setStreamingText(content.substring(0, i));
+          i++;
+        } else {
+          setIsStreaming(false);
+          clearInterval(interval);
+        }
+      }, 10);
     },
   });
 
   return (
     <AppLayout>
-      <div className="max-w-5xl mx-auto h-[calc(100vh-10rem)] flex flex-col gap-6">
+      <motion.div 
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        className="max-w-5xl mx-auto h-[calc(100vh-10rem)] flex flex-col gap-6"
+      >
         <div className="flex items-start justify-between">
           <div>
             <h1 className="text-4xl font-display font-bold text-foreground mb-2">Sterling AI</h1>
@@ -38,7 +60,6 @@ export default function SterlingAI() {
           </Button>
         </div>
 
-        {/* consistent Sterling insight card - specialized for chat */}
         <Card className="bg-gradient-to-r from-primary/5 via-purple-500/5 to-transparent border-primary/20 shadow-sm relative overflow-hidden">
           <CardContent className="p-4 flex items-center gap-4">
             <div className="p-2 bg-primary/10 rounded-lg text-primary flex-shrink-0">
@@ -64,24 +85,29 @@ export default function SterlingAI() {
                 </div>
               </div>
             )}
-            {history?.map((msg: any, i: number) => (
-              <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                <div className={`flex gap-3 max-w-[80%] ${msg.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
-                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
-                    msg.role === 'user' ? 'bg-secondary text-muted-foreground' : 'bg-primary text-white shadow-md'
-                  }`}>
-                    {msg.role === 'user' ? <User size={16} /> : <SterlingLogo size={16} />}
-                  </div>
-                  <div className={`p-4 rounded-2xl text-sm leading-relaxed ${
-                    msg.role === 'user' 
-                      ? 'bg-primary text-white shadow-lg shadow-primary/10' 
-                      : 'bg-muted/50 border border-border text-foreground'
-                  }`}>
-                    {msg.content}
+            {history?.map((msg: any, i: number) => {
+              const isLastMessage = i === history.length - 1;
+              const displayContent = (isLastMessage && isStreaming) ? streamingText : msg.content;
+              
+              return (
+                <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                  <div className={`flex gap-3 max-w-[80%] ${msg.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
+                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
+                      msg.role === 'user' ? 'bg-secondary text-muted-foreground' : 'bg-primary text-white shadow-md'
+                    }`}>
+                      {msg.role === 'user' ? <User size={16} /> : <SterlingLogo size={16} />}
+                    </div>
+                    <div className={`p-4 rounded-2xl text-sm leading-relaxed whitespace-pre-wrap ${
+                      msg.role === 'user' 
+                        ? 'bg-primary text-white shadow-lg shadow-primary/10' 
+                        : 'bg-muted/50 border border-border text-foreground prose prose-sm dark:prose-invert prose-p:leading-relaxed prose-headings:mb-2 prose-headings:mt-4 first:prose-headings:mt-0'
+                    }`}>
+                      {displayContent}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
             {chatMutation.isPending && (
               <div className="flex justify-start">
                 <div className="flex gap-3">
@@ -127,7 +153,7 @@ export default function SterlingAI() {
             </div>
           </div>
         </Card>
-      </div>
+      </motion.div>
     </AppLayout>
   );
 }
