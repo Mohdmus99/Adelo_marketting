@@ -105,13 +105,6 @@ export default function SterlingAI() {
         
         // Add the complete message to conversation using the passed convoId
         setConversations(prev => {
-          // Verify conversation still exists before updating
-          const convoExists = prev.some(c => c.id === convoId);
-          if (!convoExists) {
-            console.warn("Conversation not found for streaming response:", convoId);
-            return prev;
-          }
-          
           const updated = prev.map(c => {
             if (c.id === convoId) {
               return {
@@ -126,6 +119,7 @@ export default function SterlingAI() {
           return updated;
         });
         setStreamingText("");
+        setIsStreaming(false);
       }
     }, 12);
   }, []);
