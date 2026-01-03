@@ -34,11 +34,9 @@ export function SterlingDock() {
                   <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 shadow-[0_0_15px_rgba(99,102,241,0.15)]">
                     <Sparkles size={20} className="text-primary" />
                   </div>
-                  <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-green-500 border-2 border-[#11141D] shadow-[0_0_8px_rgba(34,197,94,0.5)]" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-white tracking-tight leading-none">Consulting <br/>Sterling</h3>
-                  <p className="text-[10px] text-slate-400 mt-1 font-medium uppercase tracking-widest">Marketing Intelligence • Active</p>
+                  <h3 className="text-lg font-bold text-white tracking-tight leading-none">Sterling</h3>
                 </div>
               </div>
               <button 

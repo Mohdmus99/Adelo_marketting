@@ -43,7 +43,13 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={LandingPage} />
-      <Route path="/auth" component={AuthPage} />
+      <Route path="/auth">
+        {(params) => {
+          const { user } = useAuth();
+          if (user) return <Redirect to="/app" />;
+          return <AuthPage />;
+        }}
+      </Route>
       <Route path="/onboarding" component={Onboarding} />
       
       {/* Protected Routes */}

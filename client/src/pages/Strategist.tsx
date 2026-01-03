@@ -125,8 +125,8 @@ export default function Strategist() {
                   <SterlingLogo size={24} />
                 </div>
                 <div>
-                  <CardTitle className="text-white">Consulting Sterling</CardTitle>
-                  <CardDescription className="text-slate-400">Marketing Intelligence • Active</CardDescription>
+                  <CardTitle className="text-white">Sterling</CardTitle>
+                  <CardDescription className="text-slate-400">Sterling Intelligence • Active</CardDescription>
                 </div>
               </CardHeader>
 

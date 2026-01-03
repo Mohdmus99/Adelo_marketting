@@ -204,13 +204,13 @@ export default function Analytics() {
               actionText="Optimize current strategy"
             />
 
-            <TooltipProvider>
-              <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-                {stats.map((stat, i) => (
-                  <Card key={i} className="shadow-sm border-border hover-elevate transition-all">
-                    <CardHeader className="flex flex-row items-center justify-between gap-1 space-y-0 pb-2">
-                      <div className="flex items-center gap-2">
-                        <CardTitle className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">{stat.title}</CardTitle>
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+              {stats.map((stat, i) => (
+                <Card key={i} className="shadow-sm border-border hover-elevate transition-all bg-card/50 backdrop-blur-sm">
+                  <CardHeader className="flex flex-row items-center justify-between gap-1 space-y-0 pb-2">
+                    <div className="flex items-center gap-2">
+                      <CardTitle className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">{stat.title}</CardTitle>
+                      <TooltipProvider>
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <Info size={12} className="text-muted-foreground/40 cursor-help" />
@@ -219,19 +219,20 @@ export default function Analytics() {
                             {stat.info}
                           </TooltipContent>
                         </Tooltip>
-                      </div>
-                      <stat.icon className="h-3 w-3 text-primary" />
-                    </CardHeader>
-                    <CardContent>
-                      <div className="text-xl font-bold">{stat.value}</div>
-                      <p className="text-[10px] text-green-600 font-bold mt-1">
-                        {stat.change} <span className="text-muted-foreground font-medium">vs LW</span>
-                      </p>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </TooltipProvider>
+                      </TooltipProvider>
+                    </div>
+                    <stat.icon className="h-3 w-3 text-primary" />
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-xl font-bold">{stat.value}</div>
+                    <p className="text-[10px] text-green-600 font-bold mt-1 flex items-center gap-1">
+                      {stat.change} <span className="text-muted-foreground font-medium">vs LW</span>
+                      <Badge variant="outline" className="ml-auto text-[8px] py-0 px-1 bg-green-500/10 text-green-600 border-green-500/20">active</Badge>
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
 
             <Card className="shadow-sm border-border">
               <CardHeader className="flex flex-row items-center justify-between gap-4">
