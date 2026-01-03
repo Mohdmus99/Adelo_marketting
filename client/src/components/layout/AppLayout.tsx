@@ -6,6 +6,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { SterlingLogo, SterlingText } from "../sterling/SterlingBrand";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
+import { OnboardingModal, OnboardingReminder } from "../onboarding/OnboardingModal";
 import logoImg from "@assets/Adelo.ai_1767125334952.png";
 
 interface AppLayoutProps {
@@ -21,7 +22,8 @@ export function AppLayout({ children }: AppLayoutProps) {
       <Sidebar />
       
       <main className="flex-1 ml-64 min-h-screen flex flex-col relative">
-        <header className="h-16 px-8 border-b border-border flex items-center justify-between bg-white/80 backdrop-blur-md sticky top-0 z-40 shadow-sm">
+        <OnboardingReminder />
+        <header className="h-16 px-8 border-b border-border flex items-center justify-between bg-white/80 dark:bg-slate-950/80 backdrop-blur-md sticky top-0 z-40 shadow-sm">
           <div className="flex items-center gap-4 text-muted-foreground">
             <Search size={18} />
             <input 
@@ -51,7 +53,7 @@ export function AppLayout({ children }: AppLayoutProps) {
           </div>
         </header>
 
-        <div className="flex-1 p-8 overflow-y-auto">
+        <div className="flex-1 p-8 overflow-y-auto bg-slate-50 dark:bg-black">
           {children}
         </div>
         
@@ -97,6 +99,7 @@ export function AppLayout({ children }: AppLayoutProps) {
             <SterlingLogo size={32} />
           </Button>
         </div>
+        <OnboardingModal />
       </main>
     </div>
   );

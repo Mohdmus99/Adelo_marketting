@@ -9,10 +9,11 @@ import { motion } from "framer-motion";
 import { SterlingLogo, SterlingText, SterlingIntelligenceBox } from "@/components/sterling/SterlingBrand";
 
 export default function Strategist() {
+  const { user } = useAuth();
   const { toast } = useToast();
   const [isGenerating, setIsGenerating] = useState(false);
   const [plan, setPlan] = useState<any[]>([
-    { title: "Educational Authority", description: "Share 3 industry secrets that your audience probably doesn't know.", icon: Lightbulb, status: "active", metric: "+12% Reach" },
+    { title: `${user?.brandTone?.[0] || 'Educational'} Authority`, description: `Share 3 industry secrets about ${user?.industry || 'your niche'} that your audience probably doesn't know.`, icon: Lightbulb, status: "active", metric: "+12% Reach" },
     { title: "Personal Connection", description: "Show the face behind the brand. People buy from people.", icon: Target, status: "optimizing", metric: "92% Accuracy" },
   ]);
 

@@ -81,25 +81,25 @@ export default function Dashboard() {
       info: `Engagement is at 4.8%. Sterling identified that your Q&A style posts are driving 3x more comments than standard updates.`
     },
     { 
-      label: "Total Clicks", 
-      value: "9,640", 
-      change: "+450", 
-      icon: MousePointer2,
-      info: `Your bio link clicks reached 9,640. Sterling recommends updating your CTA to match the current 'Holiday' campaign.`
-    },
-    { 
-      label: "Conversion Rate", 
-      value: "3.2%", 
-      change: "+0.5%", 
+      label: "Goal Progress", 
+      value: "78%", 
+      change: "+5.2%", 
       icon: Target,
-      info: `Current conversion is 3.2%. Sterling predicts a +0.8% lift if you implement the suggested retargeting strategy.`
+      info: `You are 78% of the way to your ${user?.goals?.[0] || 'marketing'} goals. Sterling recommends focusing on ${user?.platforms?.[0] || 'LinkedIn'} to close the gap.`
     },
     { 
       label: "Ad Spend", 
       value: "$2,450", 
       change: "+15%", 
       icon: Sparkles,
-      info: `You've spent $2,450. Sterling confirms your cost-per-acquisition is 20% lower than industry average.`
+      info: `You've spent $2,450. Sterling confirms your cost-per-acquisition for ${user?.industry || 'your industry'} is 20% lower than average.`
+    },
+    { 
+      label: "Brand Pulse", 
+      value: user?.brandTone?.[0] || "Professional", 
+      change: "Stable", 
+      icon: Heart,
+      info: `Sterling is maintaining your ${user?.brandTone?.[0] || 'Professional'} brand voice across all generated content.`
     },
   ];
 

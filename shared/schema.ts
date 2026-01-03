@@ -14,6 +14,7 @@ export const users = pgTable("users", {
   industry: text("industry"),
   goals: json("goals").$type<string[]>(),
   brandTone: json("brand_tone").$type<string[]>(),
+  platforms: json("platforms").$type<string[]>(),
   onboardingCompleted: boolean("onboarding_completed").default(false),
 });
 

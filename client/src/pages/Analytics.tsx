@@ -1,12 +1,14 @@
+import { Badge } from "@/components/ui/badge";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { BarChart2, TrendingUp, Users, Target, MousePointer2, DollarSign, PieChart, Sparkles, Info, Download, Lightbulb, MessageSquare, Zap } from "lucide-react";
+import { BarChart2, TrendingUp, Users, Target, MousePointer2, DollarSign, PieChart, Sparkles, Info, Download, Lightbulb, MessageSquare, Zap, Plus } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as ChartTooltip, ResponsiveContainer, PieChart as RePie, Pie, Cell, AreaChart, Area } from "recharts";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
 import { SterlingLogo, SterlingText, SterlingIntelligenceBox } from "@/components/sterling/SterlingBrand";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 const trendData = [
   { day: "Mon", impressions: 4200, clicks: 840, conversion: 2.1 },
