@@ -48,16 +48,24 @@ export default function AuthPage() {
         />
       </div>
 
-      {/* Hero Content Left */}
       <div className="hidden lg:flex flex-col justify-center max-w-2xl mr-12 relative z-20 text-white space-y-8">
-        <h1 className="text-7xl font-display font-bold leading-tight">
-          Make your brand <br />
-          <span className="text-primary italic">extraordinary.</span>
-        </h1>
-        <p className="text-xl text-slate-200 leading-relaxed font-medium max-w-lg">
-          The AI marketing platform with taste, power, and speed — turning strategy into content and insights into growth.
-        </p>
-        <div className="flex items-center gap-12 pt-8 border-t border-white/10">
+        <div className="backdrop-blur-md bg-black/20 p-10 rounded-[2.5rem] border border-white/10 shadow-2xl relative overflow-hidden group">
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-50 group-hover:opacity-70 transition-opacity" />
+          <h1 className="text-7xl font-display font-bold leading-tight mb-6 relative z-10">
+            Make your brand <br />
+            <span className="text-primary italic">extraordinary.</span>
+          </h1>
+          <p className="text-xl text-slate-200 leading-relaxed font-medium max-w-lg relative z-10">
+            The AI marketing platform with taste, power, and speed — turning strategy into content and insights into growth.
+          </p>
+          <div className="mt-8 relative z-10">
+            <button className="bg-white text-black px-8 py-3 rounded-full font-bold text-sm hover:bg-primary hover:text-white transition-all shadow-xl">
+              Start free trial
+            </button>
+          </div>
+        </div>
+        
+        <div className="flex items-center gap-12 pt-8 border-t border-white/10 ml-8">
           <div>
             <p className="text-3xl font-bold">2.3x</p>
             <p className="text-xs text-slate-400 font-bold uppercase tracking-widest">Follower Growth</p>

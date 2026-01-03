@@ -29,13 +29,21 @@ export function SterlingDock() {
             className="fixed bottom-24 right-8 w-96 h-[500px] bg-[#161821] border border-white/10 rounded-2xl shadow-2xl shadow-black/50 flex flex-col z-50 overflow-hidden"
           >
             <div className="p-4 border-b border-white/5 flex items-center justify-between bg-[#1A1D26]">
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                <span className="font-medium text-white">Sterling AI</span>
+              <div className="flex items-center gap-3">
+                <div className="relative">
+                  <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center border border-primary/30">
+                    <Bot size={18} className="text-primary" />
+                  </div>
+                  <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-green-500 border-2 border-[#1A1D26] animate-pulse" />
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-white leading-none">Sterling Intelligence</p>
+                  <p className="text-[10px] text-gray-400 mt-1">Ready to optimize</p>
+                </div>
               </div>
               <button 
                 onClick={() => setIsOpen(false)}
-                className="text-gray-400 hover:text-white transition-colors"
+                className="p-2 text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-all"
               >
                 <X size={18} />
               </button>

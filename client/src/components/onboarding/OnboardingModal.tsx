@@ -39,6 +39,16 @@ export function OnboardingModal() {
 
   const handleComplete = async () => {
     try {
+      // Optimistic update
+      queryClient.setQueryData(["/api/user"], (old: any) => ({
+        ...old,
+        industry: data.industry,
+        goals: [data.primaryGoal],
+        platforms: data.platforms,
+        brandTone: [data.brandVoice],
+        onboardingCompleted: true
+      }));
+
       await apiRequest("PATCH", "/api/user", {
         industry: data.industry,
         goals: [data.primaryGoal],
@@ -46,11 +56,14 @@ export function OnboardingModal() {
         brandTone: [data.brandVoice],
         onboardingCompleted: true
       });
-      queryClient.invalidateQueries({ queryKey: ["/api/user"] });
+      
+      await queryClient.invalidateQueries({ queryKey: ["/api/user"] });
       setOpen(false);
       localStorage.setItem("adelo_onboarding_skipped", "true");
     } catch (error) {
       console.error("Failed to update onboarding data", error);
+      // Rollback on error
+      queryClient.invalidateQueries({ queryKey: ["/api/user"] });
     }
   };
 

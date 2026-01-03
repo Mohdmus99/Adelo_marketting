@@ -67,27 +67,35 @@ export default function Strategist() {
             <Plus size={20} /> New Conversation
           </Button>
 
-          <Card className="flex-1 border-border bg-card/50 backdrop-blur-sm overflow-hidden flex flex-col">
-            <CardHeader className="p-4 border-b">
-              <CardTitle className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Recent Conversations</CardTitle>
-            </CardHeader>
-            <CardContent className="p-2 space-y-1 overflow-y-auto">
-              <button 
-                onClick={() => setActiveConvoId(null)}
-                className={`w-full text-left p-3 rounded-xl transition-colors flex items-center gap-3 ${!activeConvoId ? 'bg-primary/10 text-primary border border-primary/20' : 'hover:bg-muted/50 text-muted-foreground'}`}
-              >
-                <MessageCircle size={18} />
-                <div className="flex-1 truncate">
-                  <p className="text-xs font-bold">Global Strategy</p>
-                  <p className="text-[10px] opacity-60">Active now</p>
-                </div>
-              </button>
-              {/* Mock history for UI */}
-              <div className="opacity-40 pointer-events-none p-4 text-center text-[10px] font-bold uppercase tracking-tighter">
-                Archived chats will appear here
-              </div>
-            </CardContent>
-          </Card>
+              <Card className="flex-1 border-border bg-card/50 backdrop-blur-sm overflow-hidden flex flex-col no-default-hover-elevate">
+                <CardHeader className="p-4 border-b">
+                  <CardTitle className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Recent Conversations</CardTitle>
+                </CardHeader>
+                <CardContent className="p-2 space-y-1 overflow-y-auto">
+                  <button 
+                    onClick={() => setActiveConvoId(null)}
+                    className={`w-full text-left p-3 rounded-xl transition-all duration-200 flex items-center gap-3 group ${!activeConvoId ? 'bg-primary/10 text-primary border border-primary/20 shadow-sm shadow-primary/5' : 'hover:bg-muted/50 text-muted-foreground'}`}
+                  >
+                    <div className={`p-2 rounded-lg transition-colors ${!activeConvoId ? 'bg-primary/20' : 'bg-muted group-hover:bg-muted-foreground/10'}`}>
+                      <MessageCircle size={16} />
+                    </div>
+                    <div className="flex-1 truncate">
+                      <p className="text-xs font-bold">Global Strategy</p>
+                      <p className="text-[10px] opacity-60">Active now</p>
+                    </div>
+                  </button>
+                  {/* Mock history for UI */}
+                  <div className="mt-4 px-2">
+                    <p className="text-[9px] font-bold text-muted-foreground/40 uppercase tracking-widest mb-2 px-1">Yesterday</p>
+                    <button className="w-full text-left p-3 rounded-xl hover:bg-muted/30 text-muted-foreground/60 transition-colors flex items-center gap-3">
+                      <div className="p-2 rounded-lg bg-muted/50">
+                        <MessageSquare size={16} />
+                      </div>
+                      <span className="text-xs font-medium">Q1 Campaign Ideas</span>
+                    </button>
+                  </div>
+                </CardContent>
+              </Card>
         </div>
 
         {/* Center: Active Chat & Strategy */}
