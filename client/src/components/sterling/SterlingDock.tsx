@@ -37,6 +37,7 @@ export function SterlingDock() {
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-white tracking-tight leading-none">Sterling</h3>
+                  <p className="text-[10px] text-slate-400 mt-1 font-medium uppercase tracking-widest">Sterling Intelligence • Active</p>
                 </div>
               </div>
               <button 
