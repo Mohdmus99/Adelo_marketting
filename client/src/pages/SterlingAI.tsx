@@ -238,7 +238,7 @@ export default function SterlingAI() {
 
   return (
     <AppLayout>
-      <div className="flex h-[calc(100vh-6rem)] -m-6 overflow-hidden">
+      <div className="flex h-full -m-6 overflow-hidden">
         {/* Chat Sidebar */}
         <div className="w-72 border-r border-border bg-card flex flex-col">
           <div className="p-4 border-b border-border">
@@ -304,24 +304,22 @@ export default function SterlingAI() {
           <div className="absolute bottom-0 left-0 -ml-32 -mb-32 w-64 h-64 bg-purple-500/10 rounded-full blur-[100px] pointer-events-none" />
           
           {/* Header with Star Logo */}
-          <div className="p-6 border-b border-white/10 relative z-10 bg-[#11141D]">
-            <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shadow-[0_0_20px_rgba(99,102,241,0.3)]">
+          <div className="p-4 border-b border-white/10 relative z-10 bg-[#11141D] shrink-0">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center overflow-visible shadow-[0_0_20px_rgba(99,102,241,0.3)]">
                 <img 
                   src={sterlingStarImg} 
                   alt="Sterling" 
-                  className="w-10 h-10 object-contain" 
+                  className="w-8 h-8 object-contain" 
                   data-testid="img-sterling-logo" 
                 />
               </div>
-              <div>
-                <h1 
-                  className="text-3xl font-display font-bold bg-gradient-to-r from-primary via-purple-400 to-primary bg-clip-text text-transparent tracking-tight" 
-                  data-testid="text-sterling-title"
-                >
-                  Sterling
-                </h1>
-              </div>
+              <h1 
+                className="text-2xl font-display font-bold bg-gradient-to-r from-primary via-purple-400 to-primary bg-clip-text text-transparent tracking-tight" 
+                data-testid="text-sterling-title"
+              >
+                Sterling
+              </h1>
             </div>
           </div>
 
@@ -413,26 +411,26 @@ export default function SterlingAI() {
           </div>
 
           {/* Input Area */}
-          <div className="p-6 bg-[#0A0C14] border-t border-white/10 relative z-10">
+          <div className="p-4 bg-[#0A0C14] border-t border-white/10 relative z-10 shrink-0">
             <form onSubmit={handleSend} className="relative">
               <input
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Describe your next marketing challenge..."
                 data-testid="input-message"
-                className="w-full bg-white/5 border border-white/10 rounded-2xl py-5 pl-6 pr-16 text-sm focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 text-white placeholder:text-slate-500 transition-all shadow-inner"
+                className="w-full bg-white/5 border border-white/10 rounded-xl py-4 pl-5 pr-14 text-sm focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 text-white placeholder:text-slate-500 transition-all shadow-inner"
               />
               <Button 
                 type="submit"
                 disabled={chatMutation.isPending || isStreaming || !message.trim()}
                 size="icon"
                 data-testid="button-send"
-                className="absolute right-2 top-2 h-12 w-12 bg-primary hover:bg-primary/90 text-white rounded-xl transition-all disabled:opacity-30 shadow-lg"
+                className="absolute right-2 top-1/2 -translate-y-1/2 h-10 w-10 bg-primary hover:bg-primary/90 text-white rounded-lg transition-all disabled:opacity-30 shadow-lg"
               >
-                <Send size={20} />
+                <Send size={18} />
               </Button>
             </form>
-            <p className="text-center text-[9px] text-slate-500 mt-4 font-medium uppercase tracking-widest">
+            <p className="text-center text-[9px] text-slate-500 mt-2 font-medium uppercase tracking-widest">
               Sterling can make mistakes. Verify important info.
             </p>
           </div>
