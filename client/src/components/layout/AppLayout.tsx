@@ -44,7 +44,6 @@ export function AppLayout({ children }: AppLayoutProps) {
                   {user?.username || "User"}
                   <SterlingLogo size={12} />
                 </div>
-                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">{user?.businessName}</p>
               </div>
               <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-primary to-purple-500 flex items-center justify-center text-white font-bold shadow-md">
                 {user?.username?.[0]?.toUpperCase() || "A"}
