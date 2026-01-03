@@ -1,7 +1,7 @@
 import { AppLayout } from "@/components/layout/AppLayout";
 import { useAnalyticsSummary } from "@/hooks/use-analytics";
 import { useAuth } from "@/hooks/use-auth";
-import { BarChart, Activity, Users, ArrowUpRight, Plus, Sparkles, Target, MousePointer2, Info, Loader2, Calendar } from "lucide-react";
+import { BarChart, Activity, Users, ArrowUpRight, Plus, Sparkles, Target, MousePointer2, Info, Loader2, Calendar, Heart } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
