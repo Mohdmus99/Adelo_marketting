@@ -53,30 +53,25 @@ export default function AuthPage() {
           <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-50 group-hover:opacity-70 transition-opacity" />
           <h1 className="text-7xl font-display font-bold leading-tight mb-6 relative z-10">
             Make your brand <br />
-            <span className="text-primary italic">extraordinary.</span>
+            <span className="text-[#6366F1] italic brightness-125 drop-shadow-[0_0_15px_rgba(99,102,241,0.5)]">extraordinary.</span>
           </h1>
           <p className="text-xl text-slate-200 leading-relaxed font-medium max-w-lg relative z-10">
             The AI marketing platform with taste, power, and speed — turning strategy into content and insights into growth.
           </p>
-          <div className="mt-8 relative z-10">
-            <button className="bg-white text-black px-8 py-3 rounded-full font-bold text-sm hover:bg-primary hover:text-white transition-all shadow-xl">
-              Start free trial
-            </button>
-          </div>
-        </div>
-        
-        <div className="flex items-center gap-12 pt-8 border-t border-white/10 ml-8">
-          <div>
-            <p className="text-3xl font-bold">2.3x</p>
-            <p className="text-xs text-slate-400 font-bold uppercase tracking-widest">Follower Growth</p>
-          </div>
-          <div>
-            <p className="text-3xl font-bold">87%</p>
-            <p className="text-xs text-slate-400 font-bold uppercase tracking-widest">Audience Reach</p>
-          </div>
-          <div>
-            <p className="text-3xl font-bold">99%</p>
-            <p className="text-xs text-slate-400 font-bold uppercase tracking-widest">Lower Costs</p>
+          
+          <div className="flex items-center gap-12 mt-12 relative z-10 border-t border-white/10 pt-8">
+            <div>
+              <p className="text-4xl font-bold text-white tracking-tighter">2.3x</p>
+              <p className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em] mt-1">Follower Growth</p>
+            </div>
+            <div>
+              <p className="text-4xl font-bold text-white tracking-tighter">87%</p>
+              <p className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em] mt-1">Audience Reach</p>
+            </div>
+            <div>
+              <p className="text-4xl font-bold text-white tracking-tighter">99%</p>
+              <p className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em] mt-1">Lower Costs</p>
+            </div>
           </div>
         </div>
       </div>
