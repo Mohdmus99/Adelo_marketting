@@ -40,15 +40,12 @@ function ProtectedRoute({ component: Component }: { component: React.ComponentTy
 }
 
 function Router() {
+  const { user } = useAuth();
   return (
     <Switch>
       <Route path="/" component={LandingPage} />
       <Route path="/auth">
-        {(params) => {
-          const { user } = useAuth();
-          if (user) return <Redirect to="/app" />;
-          return <AuthPage />;
-        }}
+        {user ? <Redirect to="/app" /> : <AuthPage />}
       </Route>
       <Route path="/onboarding" component={Onboarding} />
       

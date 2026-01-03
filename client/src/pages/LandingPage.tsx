@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, CheckCircle2, Zap, BarChart, Users, Sparkles, ChevronRight } from "lucide-react";
 import { SterlingLogo, SterlingText } from "@/components/sterling/SterlingBrand";
 import sterlingStarImg from "@/assets/sterling-star.png";
+import logoImg from "@assets/Adelo.ai_(2)_(1)_1767478731767.png";
 
 export default function LandingPage() {
   const [interactiveResponse, setInteractiveResponse] = useState("");
@@ -15,10 +16,7 @@ export default function LandingPage() {
       <nav className="fixed w-full z-50 bg-[#0A0C14]/80 backdrop-blur-md border-b border-white/5">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shadow-[0_0_15px_rgba(99,102,241,0.2)]">
-              <img src={sterlingStarImg} alt="Sterling" className="w-7 h-7 object-contain" />
-            </div>
-            <span className="text-xl font-display font-bold tracking-tight bg-gradient-to-r from-white to-white/70 bg-clip-text text-transparent">Adelo</span>
+            <img src={logoImg} alt="Adelo" className="h-8 w-auto" />
           </div>
           <div className="hidden md:flex items-center gap-8">
             <a href="#features" className="text-slate-400 hover:text-primary transition-colors font-medium text-sm uppercase tracking-widest">Features</a>
@@ -297,10 +295,7 @@ export default function LandingPage() {
           <div className="flex flex-col md:flex-row justify-between items-start gap-12 mb-16">
             <div className="max-w-xs">
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shadow-[0_0_10px_rgba(99,102,241,0.2)]">
-                  <img src={sterlingStarImg} alt="Sterling" className="w-5 h-5 object-contain" />
-                </div>
-                <span className="text-lg font-display font-bold tracking-tight text-white">Adelo</span>
+                <img src={logoImg} alt="Adelo" className="h-8 w-auto" />
               </div>
               <p className="text-slate-500 font-medium leading-relaxed">
                 The AI-native marketing platform for extraordinary brands.
