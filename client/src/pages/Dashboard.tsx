@@ -1,11 +1,12 @@
 import { AppLayout } from "@/components/layout/AppLayout";
 import { useAnalyticsSummary } from "@/hooks/use-analytics";
 import { useAuth } from "@/hooks/use-auth";
-import { BarChart, Activity, Users, ArrowUpRight, Plus, Sparkles, Target, MousePointer2, Info, Loader2, Calendar, Heart } from "lucide-react";
+import { BarChart, Activity, Users, ArrowUpRight, Plus, Sparkles, Target, MousePointer2, Info, Loader2, Calendar, Heart, FileText } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as ChartTooltip, ResponsiveContainer } from "recharts";
+import { Badge } from "@/components/ui/badge";
+import { motion, AnimatePresence } from "framer-motion";
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as ChartTooltip, ResponsiveContainer, AreaChart, Area } from "recharts";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -114,57 +115,32 @@ export default function Dashboard() {
       >
         
         {/* Welcome Section */}
-        <div className="flex items-start justify-between">
-          <div>
-            <h1 className="text-4xl font-display font-bold text-foreground mb-2">
-              Dashboard Overview
-            </h1>
-            <p className="text-muted-foreground font-medium">Welcome back, {user?.username}. Sterling is optimizing your journey for {user?.goals?.[0] || 'growth'} in the {user?.industry || 'marketing'} space.</p>
+        <div className="bg-white dark:bg-card border border-border rounded-[2.5rem] p-10 shadow-sm relative overflow-hidden mb-8">
+          <div className="absolute top-0 right-0 p-8 opacity-10">
+            <SterlingLogo size={120} />
           </div>
-          <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger asChild>
-              <Button className="bg-primary hover:bg-primary/90 text-white rounded-xl font-bold shadow-lg shadow-primary/20 transition-all flex items-center gap-2 h-11 px-6">
-                <Plus size={18} /> New Campaign
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="sm:max-w-[425px]">
-              <DialogHeader>
-                <DialogTitle>Create New Campaign</DialogTitle>
-              </DialogHeader>
-              <div className="grid gap-4 py-4">
-                <div className="grid gap-2">
-                  <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Campaign Name</label>
-                  <Input value={newCampaign.name} onChange={(e) => setNewCampaign({...newCampaign, name: e.target.value})} placeholder="e.g. Q1 Product Launch" />
-                </div>
-                <div className="grid gap-2">
-                  <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Platform</label>
-                    <span className="text-[9px] text-primary font-bold">Sterling: LinkedIn has +25% Reach</span>
-                  </div>
-                  <Select value={newCampaign.platform} onValueChange={(v) => setNewCampaign({...newCampaign, platform: v})}>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="Instagram">Instagram</SelectItem>
-                      <SelectItem value="LinkedIn">LinkedIn</SelectItem>
-                      <SelectItem value="TikTok">TikTok</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="grid gap-2">
-                  <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Budget</label>
-                    <span className="text-[9px] text-primary font-bold">Sterling: $1,500 recommended</span>
-                  </div>
-                  <Input value={newCampaign.budget} onChange={(e) => setNewCampaign({...newCampaign, budget: e.target.value})} placeholder="$1,000" />
-                </div>
+          <div className="relative z-10">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                <Sparkles size={20} className="text-primary" />
               </div>
-              <DialogFooter>
-                <Button className="w-full bg-primary text-white" onClick={handleCreateCampaign} disabled={isCreating || !newCampaign.name}>
-                  {isCreating ? <Loader2 size={16} className="animate-spin" /> : "Create Campaign"}
-                </Button>
-              </DialogFooter>
-            </DialogContent>
-          </Dialog>
+              <h1 className="text-3xl font-display font-bold">Welcome back, {user?.username}</h1>
+            </div>
+            <p className="text-muted-foreground font-medium text-lg max-w-2xl mb-8">
+              There is an issue with your brand plan schedules. Please contact support for assistance.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Button variant="outline" className="rounded-xl font-bold px-6 h-11 border-border hover:bg-secondary flex items-center gap-2">
+                <Calendar size={18} /> See This Week's Content
+              </Button>
+              <Button variant="outline" className="rounded-xl font-bold px-6 h-11 border-border hover:bg-secondary flex items-center gap-2">
+                <FileText size={18} /> Review Content Plan
+              </Button>
+              <Button className="bg-primary hover:bg-primary/90 text-white rounded-xl font-bold px-6 h-11 shadow-lg shadow-primary/20 flex items-center gap-2">
+                <Plus size={18} /> Add More Content
+              </Button>
+            </div>
+          </div>
         </div>
 
         {/* Sterling Core Section */}
@@ -249,6 +225,101 @@ export default function Dashboard() {
             </div>
           </div>
         </section>
+
+        {/* Performance Overview */}
+        <div className="space-y-6">
+          <div className="flex items-center justify-between">
+            <h2 className="text-2xl font-display font-bold">Platform Performance</h2>
+            <div className="flex bg-secondary/30 p-1 rounded-xl gap-1">
+              <Button size="sm" variant="ghost" className="rounded-lg text-[10px] font-bold uppercase tracking-widest bg-white shadow-sm px-4">Last 7 Days</Button>
+              <Button size="sm" variant="ghost" className="rounded-lg text-[10px] font-bold uppercase tracking-widest px-4 opacity-50">Last 30 Days</Button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <Card className="bg-white dark:bg-card border-border shadow-sm p-6 rounded-[2rem] hover-elevate transition-all">
+              <div className="flex justify-between items-start mb-4">
+                <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Impressions</span>
+                <Badge className="bg-green-500/10 text-green-600 border-none rounded-lg text-[10px] font-bold">+33.3%</Badge>
+              </div>
+              <div className="text-4xl font-bold mb-6">4</div>
+              <div className="h-24 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={trendData.slice(0, 5)}>
+                    <Line type="monotone" dataKey="engagement" stroke="#4F7CFF" strokeWidth={3} dot={false} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+            </Card>
+
+            <Card className="bg-white dark:bg-card border-border shadow-sm p-6 rounded-[2rem] hover-elevate transition-all">
+              <div className="flex justify-between items-start mb-4">
+                <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Engagement</span>
+                <Badge className="bg-slate-500/10 text-slate-600 border-none rounded-lg text-[10px] font-bold">0%</Badge>
+              </div>
+              <div className="text-4xl font-bold mb-6">0%</div>
+              <div className="h-24 w-full flex items-center justify-center border-t border-dashed border-border mt-auto">
+                <span className="text-[10px] text-muted-foreground uppercase font-bold">No Data Yet</span>
+              </div>
+            </Card>
+
+            <Card className="bg-white dark:bg-card border-border shadow-sm p-6 rounded-[2rem] hover-elevate transition-all">
+              <div className="flex justify-between items-start mb-4">
+                <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Followers</span>
+                <Badge className="bg-slate-500/10 text-slate-600 border-none rounded-lg text-[10px] font-bold">0%</Badge>
+              </div>
+              <div className="text-4xl font-bold mb-6">88</div>
+              <div className="h-24 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={trendData}>
+                    <Area type="monotone" dataKey="engagement" stroke="#4F7CFF" fill="#4F7CFF" fillOpacity={0.1} />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </div>
+            </Card>
+          </div>
+        </div>
+
+        {/* Top Performing Posts */}
+        <div className="space-y-6">
+          <h2 className="text-2xl font-display font-bold">Top Performing Posts</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { engagement: "6.88%", impressions: 276, likes: 16, comments: 1, title: "Industry Insight" },
+              { engagement: "4.42%", impressions: 249, likes: 10, comments: 0, title: "Product Launch" },
+              { engagement: "4.19%", impressions: 167, likes: 6, comments: 0, title: "Behind the Scenes" },
+              { engagement: "11.11%", impressions: 18, likes: 2, comments: 0, title: "Team Spotlight" }
+            ].map((post, i) => (
+              <Card key={i} className="overflow-hidden border-border rounded-[2rem] hover-elevate transition-all">
+                <div className="aspect-[4/5] bg-muted relative group">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                    <p className="text-white text-[10px] font-bold uppercase tracking-widest">View Details</p>
+                  </div>
+                </div>
+                <div className="p-6 space-y-4">
+                  <div>
+                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Engagement</p>
+                    <p className="text-xl font-bold">{post.engagement}</p>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2 pt-4 border-t border-border">
+                    <div>
+                      <p className="text-[8px] font-bold text-muted-foreground uppercase">Impr.</p>
+                      <p className="text-xs font-bold">{post.impressions}</p>
+                    </div>
+                    <div>
+                      <p className="text-[8px] font-bold text-muted-foreground uppercase">Likes</p>
+                      <p className="text-xs font-bold">{post.likes}</p>
+                    </div>
+                    <div>
+                      <p className="text-[8px] font-bold text-muted-foreground uppercase">Comm.</p>
+                      <p className="text-xs font-bold">{post.comments}</p>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
 
         {/* AI Insight Section */}
         <SterlingIntelligenceBox 
