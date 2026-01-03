@@ -34,9 +34,36 @@ export default function Dashboard() {
   const { user } = useAuth();
   const { posts, settings } = useSharedState();
   const [, setLocation] = useLocation();
-  const [open, setOpen] = useState(false);
-  const [isCreating, setIsCreating] = useState(false);
-  const [newCampaign, setNewCampaign] = useState({ name: "", platform: "Instagram", objective: "Conversions", budget: "$1,000" });
+  const [selectedPlatform, setSelectedPlatform] = useState<string>("overview");
+  
+  const platformData: Record<string, any> = {
+    overview: {
+      impressions: "124.5K",
+      engagement: "4.8%",
+      followers: "12,450",
+      impressionChange: "+12%",
+      engagementChange: "+2.1%",
+      followerChange: "+5.2%"
+    },
+    instagram: {
+      impressions: "82.1K",
+      engagement: "5.2%",
+      followers: "8,200",
+      impressionChange: "+15%",
+      engagementChange: "+3.4%",
+      followerChange: "+6.1%"
+    },
+    linkedin: {
+      impressions: "42.4K",
+      engagement: "3.1%",
+      followers: "4,250",
+      impressionChange: "+8%",
+      engagementChange: "+1.2%",
+      followerChange: "+3.5%"
+    }
+  };
+
+  const currentPlatformStats = platformData[selectedPlatform] || platformData.overview;
   
   const connectedProfiles = settings?.connectedAccounts 
     ? Object.entries(settings.connectedAccounts).filter(([_, data]: any) => data.connected).map(([key]) => key)
@@ -223,11 +250,39 @@ export default function Dashboard() {
 
         {/* Performance Overview */}
         <div className="space-y-6">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between flex-wrap gap-4">
             <h2 className="text-2xl font-display font-bold">Platform Performance</h2>
-            <div className="flex bg-secondary/30 p-1 rounded-xl gap-1">
-              <Button size="sm" variant="ghost" className="rounded-lg text-[10px] font-bold uppercase tracking-widest bg-white shadow-sm px-4">Last 7 Days</Button>
-              <Button size="sm" variant="ghost" className="rounded-lg text-[10px] font-bold uppercase tracking-widest px-4 opacity-50">Last 30 Days</Button>
+            <div className="flex items-center gap-4">
+              <div className="flex bg-secondary/30 p-1 rounded-xl gap-1">
+                <Button 
+                  size="sm" 
+                  variant="ghost" 
+                  onClick={() => setSelectedPlatform("overview")}
+                  className={cn("rounded-lg text-[10px] font-bold uppercase tracking-widest px-4 transition-all", selectedPlatform === "overview" && "bg-white shadow-sm")}
+                >
+                  Overview
+                </Button>
+                <Button 
+                  size="sm" 
+                  variant="ghost" 
+                  onClick={() => setSelectedPlatform("instagram")}
+                  className={cn("rounded-lg text-[10px] font-bold uppercase tracking-widest px-4 transition-all", selectedPlatform === "instagram" && "bg-white shadow-sm")}
+                >
+                  Instagram
+                </Button>
+                <Button 
+                  size="sm" 
+                  variant="ghost" 
+                  onClick={() => setSelectedPlatform("linkedin")}
+                  className={cn("rounded-lg text-[10px] font-bold uppercase tracking-widest px-4 transition-all", selectedPlatform === "linkedin" && "bg-white shadow-sm")}
+                >
+                  LinkedIn
+                </Button>
+              </div>
+              <div className="flex bg-secondary/30 p-1 rounded-xl gap-1">
+                <Button size="sm" variant="ghost" className="rounded-lg text-[10px] font-bold uppercase tracking-widest bg-white shadow-sm px-4">Last 7 Days</Button>
+                <Button size="sm" variant="ghost" className="rounded-lg text-[10px] font-bold uppercase tracking-widest px-4 opacity-50">Last 30 Days</Button>
+              </div>
             </div>
           </div>
 
@@ -235,9 +290,9 @@ export default function Dashboard() {
             <Card className="bg-white dark:bg-card border-border shadow-sm p-6 rounded-[2rem] hover-elevate transition-all">
               <div className="flex justify-between items-start mb-4">
                 <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Impressions</span>
-                <Badge className="bg-green-500/10 text-green-600 border-none rounded-lg text-[10px] font-bold">+33.3%</Badge>
+                <Badge className="bg-green-500/10 text-green-600 border-none rounded-lg text-[10px] font-bold">{currentPlatformStats.impressionChange}</Badge>
               </div>
-              <div className="text-4xl font-bold mb-6">4</div>
+              <div className="text-4xl font-bold mb-6">{currentPlatformStats.impressions}</div>
               <div className="h-24 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={trendData.slice(0, 5)}>
@@ -250,20 +305,24 @@ export default function Dashboard() {
             <Card className="bg-white dark:bg-card border-border shadow-sm p-6 rounded-[2rem] hover-elevate transition-all">
               <div className="flex justify-between items-start mb-4">
                 <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Engagement</span>
-                <Badge className="bg-slate-500/10 text-slate-600 border-none rounded-lg text-[10px] font-bold">0%</Badge>
+                <Badge className="bg-green-500/10 text-green-600 border-none rounded-lg text-[10px] font-bold">{currentPlatformStats.engagementChange}</Badge>
               </div>
-              <div className="text-4xl font-bold mb-6">0%</div>
-              <div className="h-24 w-full flex items-center justify-center border-t border-dashed border-border mt-auto">
-                <span className="text-[10px] text-muted-foreground uppercase font-bold">No Data Yet</span>
+              <div className="text-4xl font-bold mb-6">{currentPlatformStats.engagement}</div>
+              <div className="h-24 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={trendData}>
+                    <Line type="monotone" dataKey="engagement" stroke="#4F7CFF" strokeWidth={3} dot={false} />
+                  </LineChart>
+                </ResponsiveContainer>
               </div>
             </Card>
 
             <Card className="bg-white dark:bg-card border-border shadow-sm p-6 rounded-[2rem] hover-elevate transition-all">
               <div className="flex justify-between items-start mb-4">
                 <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Followers</span>
-                <Badge className="bg-slate-500/10 text-slate-600 border-none rounded-lg text-[10px] font-bold">0%</Badge>
+                <Badge className="bg-green-500/10 text-green-600 border-none rounded-lg text-[10px] font-bold">{currentPlatformStats.followerChange}</Badge>
               </div>
-              <div className="text-4xl font-bold mb-6">88</div>
+              <div className="text-4xl font-bold mb-6">{currentPlatformStats.followers}</div>
               <div className="h-24 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={trendData}>
