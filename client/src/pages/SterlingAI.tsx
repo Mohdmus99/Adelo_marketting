@@ -328,7 +328,7 @@ export default function SterlingAI() {
           <div className="flex-1 overflow-hidden relative flex flex-col">
             <div 
               ref={messagesContainerRef}
-              className="absolute inset-0 overflow-y-auto p-6 space-y-6 z-10 scrollbar-hide"
+              className="absolute inset-0 overflow-y-auto p-6 space-y-6 z-10 scrollbar-hide pb-32"
             >
             {messages.length === 0 && !isStreaming && !chatMutation.isPending && (
               <div className="h-full flex flex-col items-center justify-center text-center space-y-8 px-8">
