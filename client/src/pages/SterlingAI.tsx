@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import ReactMarkdown from "react-markdown";
 import { useToast } from "@/hooks/use-toast";
 import sterlingStarImg from "@/assets/sterling-star.png";
+import { PageTransition } from "@/components/PageTransition";
 
 interface Message {
   role: "user" | "assistant";
@@ -234,184 +235,181 @@ export default function SterlingAI() {
 
   return (
     <AppLayout>
-      <div className="absolute inset-0 flex" style={{ margin: '-2rem', marginLeft: 'calc(-2rem - 16rem)' }}>
-        {/* Chat Sidebar */}
-        <div className="w-64 border-r border-border bg-card flex flex-col shrink-0">
-          <div className="p-3 border-b border-border">
-            <Button 
-              onClick={handleNewConversation}
-              className="w-full bg-primary hover:bg-primary/90 text-white rounded-xl h-11 font-semibold flex items-center gap-2"
-              data-testid="button-new-conversation"
-            >
-              <Plus size={18} /> New Conversation
-            </Button>
-          </div>
-          <div className="flex-1 overflow-y-auto px-2 py-3">
-            <p className="text-[10px] font-semibold text-muted-foreground/60 uppercase tracking-wider mb-2 px-2">Recent Chats</p>
-            <div className="space-y-1">
-              {conversations.map((chat) => (
-                <div
-                  key={chat.id}
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => setActiveConvoId(chat.id)}
-                  onKeyDown={(e) => e.key === 'Enter' && setActiveConvoId(chat.id)}
-                  data-testid={`chat-history-${chat.id}`}
-                  className={cn(
-                    "w-full text-left p-2.5 rounded-lg transition-all group flex items-center gap-2.5 cursor-pointer",
-                    activeConvoId === chat.id 
-                      ? "bg-primary/10 text-primary" 
-                      : "hover:bg-muted/50 text-muted-foreground"
-                  )}
-                >
-                  <MessageSquare size={14} className="shrink-0" />
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs font-medium truncate">{chat.title}</p>
-                    <p className="text-[10px] opacity-50">{formatDate(chat.lastUpdated)}</p>
-                  </div>
-                  <button
-                    onClick={(e) => handleDeleteConversation(chat.id, e)}
-                    className="opacity-0 group-hover:opacity-100 p-1 hover:bg-destructive/20 rounded transition-all"
-                    data-testid={`button-delete-chat-${chat.id}`}
-                  >
-                    <Trash2 size={12} className="text-destructive" />
-                  </button>
-                </div>
-              ))}
-              {conversations.length === 0 && (
-                <p className="text-xs text-muted-foreground/50 text-center py-6">No conversations yet</p>
-              )}
+      <PageTransition>
+        <div className="h-[calc(100vh-4rem)] flex -m-8 -mt-6">
+          {/* Chat History Sidebar */}
+          <div className="w-64 border-r border-border bg-card flex flex-col shrink-0">
+            <div className="p-3 border-b border-border">
+              <Button 
+                onClick={handleNewConversation}
+                className="w-full bg-primary hover:bg-primary/90 text-white rounded-xl h-10 font-semibold flex items-center gap-2 text-sm"
+                data-testid="button-new-conversation"
+              >
+                <Plus size={16} /> New Chat
+              </Button>
             </div>
-          </div>
-        </div>
-
-        {/* Main Chat Area */}
-        <div className="flex-1 flex flex-col bg-[#0A0C14] min-h-0">
-          {/* Header - Clean star icon and name only */}
-          <div className="h-14 px-4 border-b border-white/10 bg-[#0A0C14] flex items-center gap-3 shrink-0">
-            <div className="w-9 h-9 flex items-center justify-center">
-              <img 
-                src={sterlingStarImg} 
-                alt="Sterling" 
-                className="w-7 h-7 object-contain" 
-                data-testid="img-sterling-logo" 
-              />
-            </div>
-            <h1 
-              className="text-xl font-display font-bold text-white" 
-              data-testid="text-sterling-title"
-            >
-              Sterling
-            </h1>
-          </div>
-
-          {/* Messages Area - Scrollable */}
-          <div className="flex-1 overflow-y-auto p-4 min-h-0">
-            {messages.length === 0 && !isStreaming && !chatMutation.isPending ? (
-              <div className="h-full flex flex-col items-center justify-center text-center px-4">
-                <div className="w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                  <img src={sterlingStarImg} alt="Sterling" className="w-10 h-10 object-contain" />
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2">How can I help you grow today?</h3>
-                <p className="text-slate-400 text-sm mb-6 max-w-sm">
-                  Ask me about campaigns, content ideas, or marketing strategy.
-                </p>
-                <div className="grid grid-cols-2 gap-3 w-full max-w-md">
-                  {presets.map((preset, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => setMessage(preset.prompt)}
-                      data-testid={`preset-${idx}`}
-                      className="p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all text-left"
-                    >
-                      <preset.icon size={16} className="text-primary mb-2" />
-                      <p className="text-xs font-medium text-white">{preset.label}</p>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ) : (
-              <div className="max-w-2xl mx-auto space-y-4">
-                {messages.map((msg, i) => (
-                  <div 
-                    key={i} 
-                    className={cn("flex", msg.role === 'user' ? 'justify-end' : 'justify-start')}
-                    data-testid={`message-${msg.role}-${i}`}
+            <div className="flex-1 overflow-y-auto px-2 py-3">
+              <p className="text-[10px] font-semibold text-muted-foreground/60 uppercase tracking-wider mb-2 px-2">Recent Chats</p>
+              <div className="space-y-1">
+                {conversations.map((chat) => (
+                  <div
+                    key={chat.id}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setActiveConvoId(chat.id)}
+                    onKeyDown={(e) => e.key === 'Enter' && setActiveConvoId(chat.id)}
+                    data-testid={`chat-history-${chat.id}`}
+                    className={cn(
+                      "w-full text-left p-2.5 rounded-lg transition-all group flex items-center gap-2.5 cursor-pointer",
+                      activeConvoId === chat.id 
+                        ? "bg-primary/10 text-primary" 
+                        : "hover:bg-muted/50 text-muted-foreground"
+                    )}
                   >
-                    <div
-                      className={cn(
-                        "max-w-[80%] px-4 py-3 rounded-2xl text-sm",
-                        msg.role === 'user'
-                          ? 'bg-primary text-white rounded-br-sm'
-                          : 'bg-white/10 text-white rounded-bl-sm border border-white/10'
-                      )}
-                    >
-                      {msg.role === 'user' ? (
-                        <span>{msg.content}</span>
-                      ) : (
-                        <div className="prose prose-sm prose-invert prose-p:my-1 prose-headings:my-2">
-                          <ReactMarkdown>{msg.content}</ReactMarkdown>
-                        </div>
-                      )}
+                    <MessageSquare size={14} className="shrink-0" />
+                    <div className="flex-1 min-w-0">
+                      <p className="text-xs font-medium truncate">{chat.title}</p>
+                      <p className="text-[10px] opacity-50">{formatDate(chat.lastUpdated)}</p>
                     </div>
+                    <button
+                      onClick={(e) => handleDeleteConversation(chat.id, e)}
+                      className="opacity-0 group-hover:opacity-100 p-1 hover:bg-destructive/20 rounded transition-all"
+                      data-testid={`button-delete-chat-${chat.id}`}
+                    >
+                      <Trash2 size={12} className="text-destructive" />
+                    </button>
                   </div>
                 ))}
-                
-                {/* Streaming response */}
-                {isStreaming && streamingText && (
-                  <div className="flex justify-start">
-                    <div className="max-w-[80%] px-4 py-3 rounded-2xl rounded-bl-sm bg-white/10 text-white border border-white/10">
-                      <div className="prose prose-sm prose-invert prose-p:my-1">
-                        <ReactMarkdown>{streamingText}</ReactMarkdown>
-                      </div>
-                    </div>
-                  </div>
+                {conversations.length === 0 && (
+                  <p className="text-xs text-muted-foreground/50 text-center py-6">No conversations yet</p>
                 )}
-                
-                {/* Loading indicator */}
-                {chatMutation.isPending && !isStreaming && (
-                  <div className="flex justify-start">
-                    <div className="bg-white/10 px-4 py-3 rounded-2xl rounded-bl-sm border border-white/10">
-                      <div className="flex gap-1">
-                        <span className="w-2 h-2 bg-primary rounded-full animate-bounce" />
-                        <span className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: "0.15s" }} />
-                        <span className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: "0.3s" }} />
-                      </div>
-                    </div>
-                  </div>
-                )}
-                <div ref={messagesEndRef} />
               </div>
-            )}
+            </div>
           </div>
 
-          {/* Input Area - Flush to bottom */}
-          <div className="px-4 py-3 bg-[#0A0C14] border-t border-white/10 shrink-0">
-            <form onSubmit={handleSend} className="max-w-2xl mx-auto relative">
-              <input
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                placeholder="Describe your next marketing challenge..."
-                disabled={isInputDisabled}
-                data-testid="input-message"
-                className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-4 pr-12 text-sm focus:outline-none focus:border-primary/50 text-white placeholder:text-slate-500 disabled:opacity-50"
-              />
-              <Button 
-                type="submit"
-                disabled={isInputDisabled || !message.trim()}
-                size="icon"
-                data-testid="button-send"
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 h-8 w-8 bg-primary hover:bg-primary/90 text-white rounded-lg disabled:opacity-30"
-              >
-                <Send size={16} />
-              </Button>
-            </form>
-            <p className="text-center text-[9px] text-slate-500 mt-2">
-              Sterling can make mistakes. Verify important info.
-            </p>
+          {/* Main Chat Area */}
+          <div className="flex-1 flex flex-col bg-slate-950 min-w-0">
+            {/* Header */}
+            <div className="h-14 px-6 border-b border-white/10 flex items-center gap-3 shrink-0 bg-slate-950">
+              <div className="w-8 h-8 flex items-center justify-center">
+                <img 
+                  src={sterlingStarImg} 
+                  alt="Sterling" 
+                  className="w-6 h-6 object-contain" 
+                  data-testid="img-sterling-logo" 
+                />
+              </div>
+              <h1 className="text-lg font-display font-bold text-white" data-testid="text-sterling-title">
+                Sterling
+              </h1>
+            </div>
+
+            {/* Messages Area */}
+            <div className="flex-1 overflow-y-auto p-6">
+              {messages.length === 0 && !isStreaming && !chatMutation.isPending ? (
+                <div className="h-full flex flex-col items-center justify-center text-center px-4">
+                  <div className="w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center mb-6">
+                    <img src={sterlingStarImg} alt="Sterling" className="w-12 h-12 object-contain" />
+                  </div>
+                  <h2 className="text-2xl font-display font-bold text-white mb-3">How can I help you grow today?</h2>
+                  <p className="text-slate-400 text-sm mb-8 max-w-md">
+                    I'm Sterling, your AI marketing strategist. Ask me about campaigns, content ideas, or growth strategies.
+                  </p>
+                  <div className="grid grid-cols-2 gap-3 w-full max-w-lg">
+                    {presets.map((preset, idx) => (
+                      <button
+                        key={idx}
+                        onClick={() => setMessage(preset.prompt)}
+                        data-testid={`preset-${idx}`}
+                        className="p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all text-left"
+                      >
+                        <preset.icon size={18} className="text-primary mb-2" />
+                        <p className="text-sm font-medium text-white">{preset.label}</p>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="max-w-2xl mx-auto space-y-4">
+                  {messages.map((msg, i) => (
+                    <div 
+                      key={i} 
+                      className={cn("flex", msg.role === 'user' ? 'justify-end' : 'justify-start')}
+                      data-testid={`message-${msg.role}-${i}`}
+                    >
+                      <div
+                        className={cn(
+                          "max-w-[80%] px-4 py-3 rounded-2xl text-sm",
+                          msg.role === 'user'
+                            ? 'bg-primary text-white rounded-br-sm'
+                            : 'bg-white/10 text-white rounded-bl-sm border border-white/10'
+                        )}
+                      >
+                        {msg.role === 'user' ? (
+                          <span>{msg.content}</span>
+                        ) : (
+                          <div className="prose prose-sm prose-invert prose-p:my-1 prose-headings:my-2">
+                            <ReactMarkdown>{msg.content}</ReactMarkdown>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                  
+                  {isStreaming && streamingText && (
+                    <div className="flex justify-start">
+                      <div className="max-w-[80%] px-4 py-3 rounded-2xl rounded-bl-sm bg-white/10 text-white border border-white/10">
+                        <div className="prose prose-sm prose-invert prose-p:my-1">
+                          <ReactMarkdown>{streamingText}</ReactMarkdown>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                  
+                  {chatMutation.isPending && !isStreaming && (
+                    <div className="flex justify-start">
+                      <div className="bg-white/10 px-4 py-3 rounded-2xl rounded-bl-sm border border-white/10">
+                        <div className="flex gap-1">
+                          <span className="w-2 h-2 bg-primary rounded-full animate-bounce" />
+                          <span className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: "0.15s" }} />
+                          <span className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: "0.3s" }} />
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                  <div ref={messagesEndRef} />
+                </div>
+              )}
+            </div>
+
+            {/* Input Area */}
+            <div className="p-4 border-t border-white/10 bg-slate-950 shrink-0">
+              <form onSubmit={handleSend} className="max-w-2xl mx-auto relative">
+                <input
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Describe your next marketing challenge..."
+                  disabled={isInputDisabled}
+                  data-testid="input-message"
+                  className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-4 pr-12 text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 text-white placeholder:text-slate-500 disabled:opacity-50"
+                />
+                <Button 
+                  type="submit"
+                  disabled={isInputDisabled || !message.trim()}
+                  size="icon"
+                  data-testid="button-send"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 bg-primary hover:bg-primary/90 text-white rounded-lg disabled:opacity-30"
+                >
+                  <Send size={16} />
+                </Button>
+              </form>
+              <p className="text-center text-[10px] text-slate-500 mt-2">
+                Sterling can make mistakes. Verify important info.
+              </p>
+            </div>
           </div>
         </div>
-      </div>
+      </PageTransition>
     </AppLayout>
   );
 }
