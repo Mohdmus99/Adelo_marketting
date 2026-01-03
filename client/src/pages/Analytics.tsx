@@ -197,10 +197,10 @@ export default function Analytics() {
           </TabsList>
 
           {/* Overview Tab */}
-          <TabsContent value="overview" className="space-y-6 mt-6">
+          <TabsContent value="overview" className="space-y-8 mt-6">
             <SterlingIntelligenceBox 
-              title="High ROI on Video Content"
-              description="Your LinkedIn engagement is peaking on Wednesday mornings. Reels are driving 2.4x more clicks than static posts this week. Focus your budget on video creative for the upcoming product launch."
+              title="Strategic Performance Insight"
+              description="Video content on Instagram is currently your strongest funnel driver, converting at 3.5% vs your LinkedIn static average of 1.2%. Scale up Instagram Reels production for Q1."
               actionText="Optimize current strategy"
             />
 
@@ -233,10 +233,211 @@ export default function Analytics() {
               ))}
             </div>
 
+            {/* Platform Comparison & Funnel */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <Card className="shadow-sm border-border rounded-[2rem] p-6">
+                <CardHeader className="px-0 pt-0 pb-6">
+                  <CardTitle className="text-xl font-display font-bold">Platform Comparison</CardTitle>
+                  <CardDescription>Engagement efficiency across your connected channels.</CardDescription>
+                </CardHeader>
+                <div className="space-y-4">
+                  {[
+                    { platform: "Instagram", reach: "24.2K", engagement: "5.2%", color: "bg-pink-500" },
+                    { platform: "LinkedIn", reach: "18.1K", engagement: "3.1%", color: "bg-blue-600" },
+                    { platform: "TikTok", reach: "5.9K", engagement: "8.4%", color: "bg-black" },
+                  ].map((p, i) => (
+                    <div key={i} className="flex items-center justify-between p-4 bg-secondary/20 rounded-2xl">
+                      <div className="flex items-center gap-3">
+                        <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold", p.color)}>
+                          {p.platform[0]}
+                        </div>
+                        <div>
+                          <p className="font-bold text-sm">{p.platform}</p>
+                          <p className="text-xs text-muted-foreground">{p.reach} Reach</p>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <p className="font-bold text-primary">{p.engagement}</p>
+                        <p className="text-[10px] text-muted-foreground uppercase font-bold">Engagement</p>
+                      </div>
+                    </div>
+                  ))}
+                  <p className="text-xs text-muted-foreground mt-4 italic">
+                    <Sparkles size={12} className="inline mr-1 text-primary" />
+                    Sterling: TikTok is showing early explosive engagement potential; prioritize short-form video experiment.
+                  </p>
+                </div>
+              </Card>
+
+              <Card className="shadow-sm border-border rounded-[2rem] p-6">
+                <CardHeader className="px-0 pt-0 pb-6">
+                  <CardTitle className="text-xl font-display font-bold">Marketing Funnel</CardTitle>
+                  <CardDescription>Conversion efficiency from discovery to action.</CardDescription>
+                </CardHeader>
+                <div className="space-y-6 pt-2">
+                  {[
+                    { label: "Impressions", value: "48.2K", percentage: 100, color: "bg-primary/40" },
+                    { label: "Clicks", value: "9,640", percentage: 20, color: "bg-primary/70" },
+                    { label: "Conversions", value: "412", percentage: 4.2, color: "bg-primary" },
+                  ].map((step, i) => (
+                    <div key={i} className="space-y-2">
+                      <div className="flex justify-between text-sm font-bold">
+                        <span>{step.label}</span>
+                        <span>{step.value}</span>
+                      </div>
+                      <div className="h-8 bg-secondary/30 rounded-lg overflow-hidden relative">
+                        <div 
+                          className={cn("h-full transition-all duration-1000", step.color)}
+                          style={{ width: `${step.percentage}%` }}
+                        />
+                        {i > 0 && (
+                          <div className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-bold text-white">
+                            {step.percentage}%
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                  <p className="text-xs text-muted-foreground mt-4 italic">
+                    <Sparkles size={12} className="inline mr-1 text-primary" />
+                    Sterling: Click-to-conversion rate is 4.2%. Improving landing page mobile speed could boost this to 6%.
+                  </p>
+                </div>
+              </Card>
+            </div>
+
+            {/* Content Type & Best Time */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <Card className="shadow-sm border-border rounded-[2rem] p-6">
+                <CardHeader className="px-0 pt-0 pb-6">
+                  <CardTitle className="text-xl font-display font-bold">Content Type Breakdown</CardTitle>
+                  <CardDescription>Which formats are resonating most with your audience.</CardDescription>
+                </CardHeader>
+                <div className="h-[250px] mb-4">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <RePie>
+                      <Pie
+                        data={[
+                          { name: 'Video', value: 45 },
+                          { name: 'Carousel', value: 30 },
+                          { name: 'Static', value: 25 },
+                        ]}
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={60}
+                        outerRadius={80}
+                        paddingAngle={5}
+                        dataKey="value"
+                      >
+                        <Cell fill="#4F7CFF" />
+                        <Cell fill="#8b5cf6" />
+                        <Cell fill="#cbd5e1" />
+                      </Pie>
+                      <ChartTooltip />
+                    </RePie>
+                  </ResponsiveContainer>
+                </div>
+                <div className="grid grid-cols-3 gap-2 text-center">
+                  <div className="p-2 bg-secondary/20 rounded-xl">
+                    <p className="text-[10px] text-muted-foreground uppercase font-bold">Video</p>
+                    <p className="font-bold text-primary">45%</p>
+                  </div>
+                  <div className="p-2 bg-secondary/20 rounded-xl">
+                    <p className="text-[10px] text-muted-foreground uppercase font-bold">Carousel</p>
+                    <p className="font-bold text-purple-500">30%</p>
+                  </div>
+                  <div className="p-2 bg-secondary/20 rounded-xl">
+                    <p className="text-[10px] text-muted-foreground uppercase font-bold">Static</p>
+                    <p className="font-bold text-slate-400">25%</p>
+                  </div>
+                </div>
+                <p className="text-xs text-muted-foreground mt-4 italic">
+                  <Sparkles size={12} className="inline mr-1 text-primary" />
+                  Sterling: Carousels have the highest save rate (12%); use them for educational 'how-to' content.
+                </p>
+              </Card>
+
+              <Card className="shadow-sm border-border rounded-[2rem] p-6">
+                <CardHeader className="px-0 pt-0 pb-6">
+                  <CardTitle className="text-xl font-display font-bold">Best Time to Post</CardTitle>
+                  <CardDescription>Engagement peaks by day and hour.</CardDescription>
+                </CardHeader>
+                <div className="space-y-4">
+                  {[
+                    { day: "Tuesday", time: "9:00 AM", score: 95 },
+                    { day: "Thursday", time: "2:00 PM", score: 88 },
+                    { day: "Wednesday", time: "11:00 AM", score: 82 },
+                  ].map((item, i) => (
+                    <div key={i} className="flex items-center gap-4 p-3 bg-secondary/20 rounded-2xl">
+                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+                        <Clock size={24} />
+                      </div>
+                      <div className="flex-1">
+                        <p className="font-bold text-sm">{item.day} @ {item.time}</p>
+                        <div className="w-full bg-secondary/40 h-1.5 rounded-full mt-2">
+                          <div className="bg-primary h-full rounded-full" style={{ width: `${item.score}%` }} />
+                        </div>
+                      </div>
+                      <div className="text-xs font-bold text-primary">{item.score}%</div>
+                    </div>
+                  ))}
+                  <p className="text-xs text-muted-foreground mt-4 italic">
+                    <Sparkles size={12} className="inline mr-1 text-primary" />
+                    Sterling: Your audience is most active during mid-morning coffee breaks on Tuesdays.
+                  </p>
+                </div>
+              </Card>
+            </div>
+
+            {/* Top Posts with "Why it worked" */}
+            <div className="space-y-6">
+              <h2 className="text-2xl font-display font-bold">Performance Deep Dive</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {[
+                  {
+                    title: "The Future of Marketing",
+                    platform: "LinkedIn",
+                    metric: "8.4% CTR",
+                    why: "The pain-point driven hook in the first sentence directly addressed Q1 budget anxieties.",
+                    recommendation: "Replicate this 'controversial but helpful' tone in future LinkedIn posts."
+                  },
+                  {
+                    title: "Our New Product Launch",
+                    platform: "Instagram",
+                    metric: "12K Reach",
+                    why: "High-contrast visuals combined with a trending audio track boosted Discover visibility.",
+                    recommendation: "Use similar color palettes for upcoming product announcement reels."
+                  }
+                ].map((post, i) => (
+                  <Card key={i} className="shadow-sm border-border rounded-[2rem] overflow-hidden bg-card/50">
+                    <div className="h-32 bg-secondary/30 flex items-center justify-center">
+                      <FileText size={48} className="text-muted-foreground/20" />
+                    </div>
+                    <CardContent className="p-6">
+                      <div className="flex justify-between items-start mb-4">
+                        <h4 className="font-bold">{post.title}</h4>
+                        <Badge variant="secondary" className="bg-primary/10 text-primary">{post.metric}</Badge>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="p-3 bg-green-500/5 border border-green-500/10 rounded-xl">
+                          <p className="text-[10px] font-bold text-green-600 uppercase tracking-widest mb-1">Why this worked</p>
+                          <p className="text-xs text-foreground/80">{post.why}</p>
+                        </div>
+                        <div className="p-3 bg-primary/5 border border-primary/10 rounded-xl">
+                          <p className="text-[10px] font-bold text-primary uppercase tracking-widest mb-1">Sterling Recommendation</p>
+                          <p className="text-xs text-foreground/80">{post.recommendation}</p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+
             <Card className="shadow-sm border-border">
               <CardHeader className="flex flex-row items-center justify-between gap-4">
                 <div>
-                  <CardTitle>Performance Trend</CardTitle>
+                  <CardTitle>Historical Performance Trend</CardTitle>
                   <CardDescription>Visualizing impressions and clicks over the last 7 days.</CardDescription>
                 </div>
                 <div className="flex gap-4 flex-wrap">
