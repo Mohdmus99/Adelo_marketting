@@ -1,11 +1,9 @@
 import { AppLayout } from "@/components/layout/AppLayout";
 import { MessageSquare, Send, Plus, Megaphone, BarChart2, Lightbulb, Trash2, Sparkles } from "lucide-react";
-import { SterlingLogo } from "@/components/sterling/SterlingBrand";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
-import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import ReactMarkdown from "react-markdown";
 import { useToast } from "@/hooks/use-toast";
@@ -51,10 +49,8 @@ export default function SterlingAI() {
   const [streamingText, setStreamingText] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const messagesContainerRef = useRef<HTMLDivElement>(null);
   const streamIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Cleanup interval on unmount
   useEffect(() => {
     return () => {
       if (streamIntervalRef.current) {
@@ -74,16 +70,15 @@ export default function SterlingAI() {
   const activeConvo = conversations.find(c => c.id === activeConvoId);
   const messages = activeConvo?.messages || [];
 
-  const scrollToBottom = () => {
+  const scrollToBottom = useCallback(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
+  }, []);
 
   useEffect(() => {
     scrollToBottom();
-  }, [messages, streamingText]);
+  }, [messages, streamingText, scrollToBottom]);
 
   const streamResponse = useCallback((text: string, convoId: string) => {
-    // Clear any existing interval
     if (streamIntervalRef.current) {
       clearInterval(streamIntervalRef.current);
     }
@@ -104,14 +99,9 @@ export default function SterlingAI() {
         }
         setIsStreaming(false);
         
-        // Add the complete message to conversation using the passed convoId
         setConversations(prev => {
-          // Verify conversation still exists before updating
           const convoExists = prev.some(c => c.id === convoId);
-          if (!convoExists) {
-            console.warn("Conversation not found for streaming response:", convoId);
-            return prev;
-          }
+          if (!convoExists) return prev;
           
           const updated = prev.map(c => {
             if (c.id === convoId) {
@@ -129,7 +119,7 @@ export default function SterlingAI() {
         setStreamingText("");
       }
     }, 12);
-  }, []);
+  }, [scrollToBottom]);
 
   const chatMutation = useMutation({
     mutationFn: async ({ msg, convoId }: { msg: string; convoId: string }) => {
@@ -158,11 +148,9 @@ export default function SterlingAI() {
     const userMessage: Message = { role: "user", content: message, timestamp: Date.now() };
     let targetConvoId: string;
     
-    // Check if we have an active conversation that still exists
     const activeExists = activeConvoId && conversations.some(c => c.id === activeConvoId);
     
     if (activeExists && activeConvoId) {
-      // Add to existing conversation
       targetConvoId = activeConvoId;
       const updated = conversations.map(c => {
         if (c.id === activeConvoId) {
@@ -178,7 +166,6 @@ export default function SterlingAI() {
       setConversations(updated);
       saveConversations(updated);
     } else {
-      // Create new conversation (either no active convo or it was deleted)
       const newConvo: Conversation = {
         id: Date.now().toString(),
         title: generateTitle(message),
@@ -192,12 +179,18 @@ export default function SterlingAI() {
       setActiveConvoId(newConvo.id);
     }
 
-    // Pass the targetConvoId so the response goes to the correct conversation
     chatMutation.mutate({ msg: message, convoId: targetConvoId });
     setMessage("");
   };
 
   const handleNewConversation = () => {
+    if (streamIntervalRef.current) {
+      clearInterval(streamIntervalRef.current);
+      streamIntervalRef.current = null;
+    }
+    setIsStreaming(false);
+    setStreamingText("");
+    
     const newConvo: Conversation = {
       id: Date.now().toString(),
       title: "New Conversation",
@@ -208,6 +201,7 @@ export default function SterlingAI() {
     setConversations(updated);
     saveConversations(updated);
     setActiveConvoId(newConvo.id);
+    setMessage("");
   };
 
   const handleDeleteConversation = (id: string, e: React.MouseEvent) => {
@@ -236,205 +230,187 @@ export default function SterlingAI() {
     return date.toLocaleDateString("en-US", { month: "numeric", day: "numeric", year: "numeric" });
   };
 
+  const isInputDisabled = chatMutation.isPending || isStreaming;
+
   return (
     <AppLayout>
-      <div className="flex h-full -m-6 overflow-hidden">
+      <div className="absolute inset-0 flex" style={{ margin: '-2rem', marginLeft: 'calc(-2rem - 16rem)' }}>
         {/* Chat Sidebar */}
-        <div className="w-72 border-r border-border bg-card flex flex-col">
-          <div className="p-4 border-b border-border">
+        <div className="w-64 border-r border-border bg-card flex flex-col shrink-0">
+          <div className="p-3 border-b border-border">
             <Button 
               onClick={handleNewConversation}
-              className="w-full bg-primary hover:bg-primary/90 text-white rounded-2xl h-14 font-bold flex items-center gap-3 shadow-lg shadow-primary/20"
+              className="w-full bg-primary hover:bg-primary/90 text-white rounded-xl h-11 font-semibold flex items-center gap-2"
               data-testid="button-new-conversation"
             >
-              <Plus size={20} /> New Conversation
+              <Plus size={18} /> New Conversation
             </Button>
           </div>
-          <div className="flex-1 overflow-y-auto px-3 space-y-1 py-4">
-            <p className="text-[9px] font-bold text-muted-foreground/50 uppercase tracking-widest mb-3 px-2">Recent Chats</p>
-            {conversations.map((chat) => (
-              <div
-                key={chat.id}
-                role="button"
-                tabIndex={0}
-                onClick={() => setActiveConvoId(chat.id)}
-                onKeyDown={(e) => e.key === 'Enter' && setActiveConvoId(chat.id)}
-                data-testid={`chat-history-${chat.id}`}
-                className={cn(
-                  "w-full text-left p-3 rounded-xl transition-all group flex items-center gap-3 cursor-pointer",
-                  activeConvoId === chat.id 
-                    ? "bg-primary/10 border border-primary/20 text-primary" 
-                    : "hover:bg-muted/50 text-muted-foreground border border-transparent"
-                )}
-              >
-                <div className={cn(
-                  "p-2 rounded-lg transition-colors",
-                  activeConvoId === chat.id ? "bg-primary/20" : "bg-muted group-hover:bg-muted-foreground/10"
-                )}>
-                  <MessageSquare size={14} />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-xs font-bold truncate">{chat.title}</p>
-                  <p className="text-[10px] opacity-60 mt-0.5">{formatDate(chat.lastUpdated)}</p>
-                </div>
-                <button
-                  onClick={(e) => handleDeleteConversation(chat.id, e)}
-                  className="opacity-0 group-hover:opacity-100 p-1 hover:bg-destructive/20 rounded transition-all"
-                  data-testid={`button-delete-chat-${chat.id}`}
+          <div className="flex-1 overflow-y-auto px-2 py-3">
+            <p className="text-[10px] font-semibold text-muted-foreground/60 uppercase tracking-wider mb-2 px-2">Recent Chats</p>
+            <div className="space-y-1">
+              {conversations.map((chat) => (
+                <div
+                  key={chat.id}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setActiveConvoId(chat.id)}
+                  onKeyDown={(e) => e.key === 'Enter' && setActiveConvoId(chat.id)}
+                  data-testid={`chat-history-${chat.id}`}
+                  className={cn(
+                    "w-full text-left p-2.5 rounded-lg transition-all group flex items-center gap-2.5 cursor-pointer",
+                    activeConvoId === chat.id 
+                      ? "bg-primary/10 text-primary" 
+                      : "hover:bg-muted/50 text-muted-foreground"
+                  )}
                 >
-                  <Trash2 size={12} className="text-destructive" />
-                </button>
-              </div>
-            ))}
-            {conversations.length === 0 && (
-              <p className="text-xs text-muted-foreground/50 text-center py-8">No conversations yet</p>
-            )}
+                  <MessageSquare size={14} className="shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-xs font-medium truncate">{chat.title}</p>
+                    <p className="text-[10px] opacity-50">{formatDate(chat.lastUpdated)}</p>
+                  </div>
+                  <button
+                    onClick={(e) => handleDeleteConversation(chat.id, e)}
+                    className="opacity-0 group-hover:opacity-100 p-1 hover:bg-destructive/20 rounded transition-all"
+                    data-testid={`button-delete-chat-${chat.id}`}
+                  >
+                    <Trash2 size={12} className="text-destructive" />
+                  </button>
+                </div>
+              ))}
+              {conversations.length === 0 && (
+                <p className="text-xs text-muted-foreground/50 text-center py-6">No conversations yet</p>
+              )}
+            </div>
           </div>
         </div>
 
-        {/* Main Chat Area - Sterling Design */}
-        <motion.div 
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="flex-1 flex flex-col bg-[#0A0C14] relative overflow-hidden"
-        >
-          {/* Ambient Glow */}
-          <div className="absolute top-0 right-0 -mr-32 -mt-32 w-96 h-96 bg-primary/20 rounded-full blur-[120px] pointer-events-none" />
-          <div className="absolute bottom-0 left-0 -ml-32 -mb-32 w-64 h-64 bg-purple-500/10 rounded-full blur-[100px] pointer-events-none" />
-          
-          {/* Header with Star Logo */}
-          <div className="p-4 border-b border-white/10 relative z-10 bg-[#11141D] shrink-0">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center overflow-visible shadow-[0_0_20px_rgba(99,102,241,0.3)]">
-                <img 
-                  src={sterlingStarImg} 
-                  alt="Sterling" 
-                  className="w-8 h-8 object-contain" 
-                  data-testid="img-sterling-logo" 
-                />
-              </div>
-              <h1 
-                className="text-2xl font-display font-bold bg-gradient-to-r from-primary via-purple-400 to-primary bg-clip-text text-transparent tracking-tight" 
-                data-testid="text-sterling-title"
-              >
-                Sterling
-              </h1>
+        {/* Main Chat Area */}
+        <div className="flex-1 flex flex-col bg-[#0A0C14] min-h-0">
+          {/* Header - Clean star icon and name only */}
+          <div className="h-14 px-4 border-b border-white/10 bg-[#0A0C14] flex items-center gap-3 shrink-0">
+            <div className="w-9 h-9 flex items-center justify-center">
+              <img 
+                src={sterlingStarImg} 
+                alt="Sterling" 
+                className="w-7 h-7 object-contain" 
+                data-testid="img-sterling-logo" 
+              />
             </div>
+            <h1 
+              className="text-xl font-display font-bold text-white" 
+              data-testid="text-sterling-title"
+            >
+              Sterling
+            </h1>
           </div>
 
-          {/* Messages */}
-          <div 
-            ref={messagesContainerRef}
-            className="flex-1 overflow-y-auto p-6 space-y-6 relative z-10 scrollbar-hide"
-          >
-            {messages.length === 0 && !isStreaming && !chatMutation.isPending && (
-              <div className="h-full flex flex-col items-center justify-center text-center space-y-8 px-8">
-                <div className="w-24 h-24 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center shadow-[0_0_30px_rgba(99,102,241,0.3)]">
-                  <img src={sterlingStarImg} alt="Sterling" className="w-16 h-16 object-contain" />
+          {/* Messages Area - Scrollable */}
+          <div className="flex-1 overflow-y-auto p-4 min-h-0">
+            {messages.length === 0 && !isStreaming && !chatMutation.isPending ? (
+              <div className="h-full flex flex-col items-center justify-center text-center px-4">
+                <div className="w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                  <img src={sterlingStarImg} alt="Sterling" className="w-10 h-10 object-contain" />
                 </div>
-                <div className="max-w-md">
-                  <h3 className="text-2xl font-bold text-white mb-3">How can I help you grow today?</h3>
-                  <p className="text-slate-400 font-medium leading-relaxed text-sm">
-                    Ask me anything about campaign strategy, market analysis, creative ideas, or performance insights.
-                  </p>
-                </div>
-                
-                <div className="grid grid-cols-2 gap-4 w-full max-w-xl">
+                <h3 className="text-lg font-bold text-white mb-2">How can I help you grow today?</h3>
+                <p className="text-slate-400 text-sm mb-6 max-w-sm">
+                  Ask me about campaigns, content ideas, or marketing strategy.
+                </p>
+                <div className="grid grid-cols-2 gap-3 w-full max-w-md">
                   {presets.map((preset, idx) => (
                     <button
                       key={idx}
                       onClick={() => setMessage(preset.prompt)}
                       data-testid={`preset-${idx}`}
-                      className="p-5 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-primary/30 transition-all text-left group"
+                      className="p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all text-left"
                     >
-                      <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-3 group-hover:bg-primary/20 transition-colors">
-                        <preset.icon size={20} className="text-primary" />
-                      </div>
-                      <p className="text-sm font-bold text-white">{preset.label}</p>
+                      <preset.icon size={16} className="text-primary mb-2" />
+                      <p className="text-xs font-medium text-white">{preset.label}</p>
                     </button>
                   ))}
                 </div>
               </div>
-            )}
-            {messages.map((msg, i) => (
-              <motion.div 
-                key={i} 
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
-                data-testid={`message-${msg.role}-${i}`}
-              >
-                <div
-                  className={`max-w-[85%] p-5 rounded-2xl text-sm leading-relaxed ${
-                    msg.role === 'user'
-                      ? 'bg-primary text-white font-medium rounded-br-none shadow-xl shadow-primary/20'
-                      : 'bg-white/10 text-white rounded-bl-none border border-white/10 backdrop-blur-sm'
-                  }`}
-                >
-                  {msg.role === 'user' ? (
-                    <span>{msg.content}</span>
-                  ) : (
-                    <div className="prose prose-sm prose-invert prose-headings:text-white prose-strong:text-white prose-p:text-white/90 prose-p:mb-3 last:prose-p:mb-0 prose-li:text-white/90">
-                      <ReactMarkdown>{msg.content}</ReactMarkdown>
+            ) : (
+              <div className="max-w-2xl mx-auto space-y-4">
+                {messages.map((msg, i) => (
+                  <div 
+                    key={i} 
+                    className={cn("flex", msg.role === 'user' ? 'justify-end' : 'justify-start')}
+                    data-testid={`message-${msg.role}-${i}`}
+                  >
+                    <div
+                      className={cn(
+                        "max-w-[80%] px-4 py-3 rounded-2xl text-sm",
+                        msg.role === 'user'
+                          ? 'bg-primary text-white rounded-br-sm'
+                          : 'bg-white/10 text-white rounded-bl-sm border border-white/10'
+                      )}
+                    >
+                      {msg.role === 'user' ? (
+                        <span>{msg.content}</span>
+                      ) : (
+                        <div className="prose prose-sm prose-invert prose-p:my-1 prose-headings:my-2">
+                          <ReactMarkdown>{msg.content}</ReactMarkdown>
+                        </div>
+                      )}
                     </div>
-                  )}
-                </div>
-              </motion.div>
-            ))}
-            {/* Streaming response */}
-            {isStreaming && streamingText && (
-              <motion.div 
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="flex justify-start"
-              >
-                <div className="max-w-[85%] p-5 rounded-2xl rounded-bl-none text-sm leading-relaxed bg-white/10 text-white border border-white/10 backdrop-blur-sm">
-                  <div className="prose prose-sm prose-invert prose-headings:text-white prose-strong:text-white prose-p:text-white/90 prose-p:mb-3 last:prose-p:mb-0 prose-li:text-white/90">
-                    <ReactMarkdown>{streamingText}</ReactMarkdown>
                   </div>
-                </div>
-              </motion.div>
-            )}
-            {chatMutation.isPending && !isStreaming && (
-              <div className="flex justify-start">
-                <div className="bg-white/10 p-5 rounded-2xl rounded-bl-none border border-white/10">
-                  <div className="flex gap-1.5">
-                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
-                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
-                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
+                ))}
+                
+                {/* Streaming response */}
+                {isStreaming && streamingText && (
+                  <div className="flex justify-start">
+                    <div className="max-w-[80%] px-4 py-3 rounded-2xl rounded-bl-sm bg-white/10 text-white border border-white/10">
+                      <div className="prose prose-sm prose-invert prose-p:my-1">
+                        <ReactMarkdown>{streamingText}</ReactMarkdown>
+                      </div>
+                    </div>
                   </div>
-                </div>
+                )}
+                
+                {/* Loading indicator */}
+                {chatMutation.isPending && !isStreaming && (
+                  <div className="flex justify-start">
+                    <div className="bg-white/10 px-4 py-3 rounded-2xl rounded-bl-sm border border-white/10">
+                      <div className="flex gap-1">
+                        <span className="w-2 h-2 bg-primary rounded-full animate-bounce" />
+                        <span className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: "0.15s" }} />
+                        <span className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: "0.3s" }} />
+                      </div>
+                    </div>
+                  </div>
+                )}
+                <div ref={messagesEndRef} />
               </div>
             )}
-            <div ref={messagesEndRef} />
           </div>
 
-          {/* Input Area */}
-          <div className="p-4 bg-[#0A0C14] border-t border-white/10 relative z-10 shrink-0">
-            <form onSubmit={handleSend} className="relative">
+          {/* Input Area - Flush to bottom */}
+          <div className="px-4 py-3 bg-[#0A0C14] border-t border-white/10 shrink-0">
+            <form onSubmit={handleSend} className="max-w-2xl mx-auto relative">
               <input
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Describe your next marketing challenge..."
+                disabled={isInputDisabled}
                 data-testid="input-message"
-                className="w-full bg-white/5 border border-white/10 rounded-xl py-4 pl-5 pr-14 text-sm focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 text-white placeholder:text-slate-500 transition-all shadow-inner"
+                className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-4 pr-12 text-sm focus:outline-none focus:border-primary/50 text-white placeholder:text-slate-500 disabled:opacity-50"
               />
               <Button 
                 type="submit"
-                disabled={chatMutation.isPending || isStreaming || !message.trim()}
+                disabled={isInputDisabled || !message.trim()}
                 size="icon"
                 data-testid="button-send"
-                className="absolute right-2 top-1/2 -translate-y-1/2 h-10 w-10 bg-primary hover:bg-primary/90 text-white rounded-lg transition-all disabled:opacity-30 shadow-lg"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 h-8 w-8 bg-primary hover:bg-primary/90 text-white rounded-lg disabled:opacity-30"
               >
-                <Send size={18} />
+                <Send size={16} />
               </Button>
             </form>
-            <p className="text-center text-[9px] text-slate-500 mt-2 font-medium uppercase tracking-widest">
+            <p className="text-center text-[9px] text-slate-500 mt-2">
               Sterling can make mistakes. Verify important info.
             </p>
           </div>
-        </motion.div>
+        </div>
       </div>
     </AppLayout>
   );
