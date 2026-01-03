@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, CheckCircle2, Zap, BarChart, Users, Sparkles, ChevronRight } from "lucide-react";
 import { SterlingLogo, SterlingText } from "@/components/sterling/SterlingBrand";
 import sterlingStarImg from "@/assets/sterling-star.png";
-import logoImg from "@assets/Adelo.ai_(2)_(1)_1767478731767.png";
+import logoImg from "@assets/Adelo.ai_(2)_(1)_1767125334956.png";
 
 export default function LandingPage() {
   const [interactiveResponse, setInteractiveResponse] = useState("");
