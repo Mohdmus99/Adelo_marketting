@@ -101,9 +101,8 @@ export default function SterlingAI() {
           clearInterval(streamIntervalRef.current);
           streamIntervalRef.current = null;
         }
-        setIsStreaming(false);
         
-        // Add the complete message to conversation using the passed convoId
+        // Add the complete message to conversation FIRST, before clearing streaming state
         setConversations(prev => {
           const updated = prev.map(c => {
             if (c.id === convoId) {
@@ -118,6 +117,8 @@ export default function SterlingAI() {
           saveConversations(updated);
           return updated;
         });
+        
+        // Now clear streaming state after message is in conversation
         setStreamingText("");
         setIsStreaming(false);
       }
