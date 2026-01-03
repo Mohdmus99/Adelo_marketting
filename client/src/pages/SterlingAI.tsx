@@ -135,7 +135,7 @@ export default function SterlingAI() {
     mutationFn: async ({ msg, convoId }: { msg: string; convoId: string }) => {
       const res = await apiRequest("POST", "/api/sterling/chat", { message: msg });
       const data = await res.json();
-      return { response: data.response, convoId };
+      return { response: data.content, convoId };
     },
     onSuccess: (data) => {
       if (data.response && data.convoId) {
@@ -374,9 +374,13 @@ export default function SterlingAI() {
                       : 'bg-white/10 text-white rounded-bl-none border border-white/10 backdrop-blur-sm'
                   }`}
                 >
-                  <div className="prose prose-sm prose-invert prose-headings:text-white prose-strong:text-white prose-p:text-white/90 prose-p:mb-3 last:prose-p:mb-0 prose-li:text-white/90">
-                    <ReactMarkdown>{msg.content}</ReactMarkdown>
-                  </div>
+                  {msg.role === 'user' ? (
+                    <span>{msg.content}</span>
+                  ) : (
+                    <div className="prose prose-sm prose-invert prose-headings:text-white prose-strong:text-white prose-p:text-white/90 prose-p:mb-3 last:prose-p:mb-0 prose-li:text-white/90">
+                      <ReactMarkdown>{msg.content}</ReactMarkdown>
+                    </div>
+                  )}
                 </div>
               </motion.div>
             ))}
