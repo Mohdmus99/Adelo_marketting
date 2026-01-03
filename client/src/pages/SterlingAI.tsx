@@ -9,7 +9,6 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import ReactMarkdown from "react-markdown";
 import { useToast } from "@/hooks/use-toast";
-import sterlingStarImg from "@/assets/sterling-star.png";
 
 interface Message {
   role: "user" | "assistant";
@@ -238,7 +237,7 @@ export default function SterlingAI() {
 
   return (
     <AppLayout>
-      <div className="flex h-[calc(100vh-6rem)] -m-6 overflow-hidden">
+      <div className="flex h-[calc(100vh-4rem)] -m-8 bg-[#0A0C14]">
         {/* Chat Sidebar */}
         <div className="w-72 border-r border-border bg-card flex flex-col">
           <div className="p-4 border-b border-border">
@@ -297,7 +296,7 @@ export default function SterlingAI() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="flex-1 flex flex-col bg-[#0A0C14] relative overflow-hidden"
+          className="flex-1 flex flex-col bg-[#0A0C14] relative h-full"
         >
           {/* Ambient Glow */}
           <div className="absolute top-0 right-0 -mr-32 -mt-32 w-96 h-96 bg-primary/20 rounded-full blur-[120px] pointer-events-none" />
@@ -306,13 +305,8 @@ export default function SterlingAI() {
           {/* Header with Star Logo */}
           <div className="p-6 border-b border-white/10 relative z-10 bg-[#11141D]">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shadow-[0_0_20px_rgba(99,102,241,0.3)]">
-                <img 
-                  src={sterlingStarImg} 
-                  alt="Sterling" 
-                  className="w-10 h-10 object-contain" 
-                  data-testid="img-sterling-logo" 
-                />
+              <div className="w-14 h-14 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center shadow-[0_0_20px_rgba(99,102,241,0.3)]">
+                <SterlingLogo size={32} />
               </div>
               <div>
                 <h1 
@@ -325,15 +319,15 @@ export default function SterlingAI() {
             </div>
           </div>
 
-          <div className="flex-1 overflow-hidden relative flex flex-col">
+          <div className="flex-1 flex flex-col relative min-h-0">
             <div 
               ref={messagesContainerRef}
-              className="absolute inset-0 overflow-y-auto p-6 space-y-6 z-10 scrollbar-hide pb-32"
+              className="flex-1 overflow-y-auto p-6 space-y-6 z-10 scrollbar-hide"
             >
             {messages.length === 0 && !isStreaming && !chatMutation.isPending && (
               <div className="h-full flex flex-col items-center justify-center text-center space-y-8 px-8">
                 <div className="w-24 h-24 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center shadow-[0_0_30px_rgba(99,102,241,0.3)]">
-                  <img src={sterlingStarImg} alt="Sterling" className="w-16 h-16 object-contain" />
+                  <SterlingLogo size={48} />
                 </div>
                 <div className="max-w-md">
                   <h3 className="text-2xl font-bold text-white mb-3">How can I help you grow today?</h3>
