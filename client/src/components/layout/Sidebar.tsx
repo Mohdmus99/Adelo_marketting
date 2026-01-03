@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
-import logoImg from "@assets/Adelo.ai_1767125334952.png";
+import logoImg from "@assets/Adelo.ai_(2)_(1)_1767478867242.png";
 import { 
   LayoutDashboard, 
   Calendar, 

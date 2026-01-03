@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { motion, AnimatePresence } from "framer-motion";
 import { Rocket, Target, MessageSquare, Share2, Globe, Sparkles, ArrowRight, ArrowLeft } from "lucide-react";
-import adeloLogo from "@assets/Adelo.ai_1767125334952.png";
+import adeloLogo from "@assets/Adelo.ai_(2)_(1)_1767478867242.png";
 
 const steps = [
   { id: 1, title: "Foundation", icon: Globe, desc: "Tell us about your brand." },
