@@ -9,15 +9,16 @@ import { SterlingLogo, SterlingText, SterlingIntelligenceBox } from "@/component
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { AITooltip } from "@/components/sterling/AITooltip";
 
 const trendData = [
-  { day: "Mon", impressions: 4200, clicks: 840, conversion: 2.1 },
-  { day: "Tue", impressions: 5100, clicks: 1020, conversion: 2.4 },
-  { day: "Wed", impressions: 4800, clicks: 960, conversion: 2.2 },
-  { day: "Thu", impressions: 6200, clicks: 1240, conversion: 3.1 },
-  { day: "Fri", impressions: 5800, clicks: 1160, conversion: 2.8 },
-  { day: "Sat", impressions: 7100, clicks: 1420, conversion: 3.5 },
-  { day: "Sun", impressions: 6800, clicks: 1360, conversion: 3.2 },
+  { day: "Mon", impressions: 4200, clicks: 840, conversion: 2.1, insight: "Steady start. Your morning posts on LinkedIn are performing above average." },
+  { day: "Tue", impressions: 5100, clicks: 1020, conversion: 2.4, insight: "Engagement peak. Pain-point hooks are driving 15% more clicks today." },
+  { day: "Wed", impressions: 4800, clicks: 960, conversion: 2.2, insight: "Stable performance. Consider testing a new CTA for the afternoon slot." },
+  { day: "Thu", impressions: 6200, clicks: 1240, conversion: 3.1, insight: "Conversion surge! The new video creative is resonating with your audience." },
+  { day: "Fri", impressions: 5800, clicks: 1160, conversion: 2.8, insight: "High retention. People are spending 30% more time on your carousels." },
+  { day: "Sat", impressions: 7100, clicks: 1420, conversion: 3.5, insight: "Weekend momentum. High ROI on lifestyle content today." },
+  { day: "Sun", impressions: 6800, clicks: 1360, conversion: 3.2, insight: "Strong finish. Schedule your Q1 teaser for tomorrow morning." },
 ];
 
 const hookPerformance = [
@@ -269,7 +270,26 @@ export default function Analytics() {
                     contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
                   />
                   <Area type="monotone" dataKey="impressions" stroke="#4F7CFF" fillOpacity={1} fill="url(#colorImp)" strokeWidth={3} />
-                  <Line type="monotone" dataKey="clicks" stroke="#8b5cf6" strokeWidth={3} dot={{ r: 4 }} activeDot={{ r: 6 }} />
+                  <Line 
+                    type="monotone" 
+                    dataKey="clicks" 
+                    stroke="#8b5cf6" 
+                    strokeWidth={3} 
+                    dot={(props: any) => {
+                      const { cx, cy, payload } = props;
+                      return (
+                        <AITooltip 
+                          key={`dot-${payload.day}`}
+                          label={`${payload.day} Clicks`} 
+                          value={payload.clicks} 
+                          insight={payload.insight}
+                        >
+                          <circle cx={cx} cy={cy} r={6} fill="#8b5cf6" className="cursor-pointer hover:fill-primary transition-colors" />
+                        </AITooltip>
+                      );
+                    }} 
+                    activeDot={{ r: 8 }} 
+                  />
                 </AreaChart>
               </ResponsiveContainer>
             </CardContent>

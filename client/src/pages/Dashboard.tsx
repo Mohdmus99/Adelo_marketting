@@ -17,15 +17,16 @@ import { format } from "date-fns";
 import { SiLinkedin, SiInstagram } from "react-icons/si";
 import { SterlingLogo, SterlingText, SterlingIntelligenceBox } from "@/components/sterling/SterlingBrand";
 import { cn } from "@/lib/utils";
+import { AITooltip } from "@/components/sterling/AITooltip";
 
 const trendData = [
-  { day: "Mon", engagement: 420 },
-  { day: "Tue", engagement: 510 },
-  { day: "Wed", engagement: 480 },
-  { day: "Thu", engagement: 620 },
-  { day: "Fri", engagement: 580 },
-  { day: "Sat", engagement: 710 },
-  { day: "Sun", engagement: 680 },
+  { day: "Mon", engagement: 420, insight: "Your morning posts on LinkedIn are driving 20% higher engagement." },
+  { day: "Tue", engagement: 510, insight: "Video content is resonating. Keep the current 'Behind the Scenes' series." },
+  { day: "Wed", engagement: 480, insight: "Mid-week lull. Consider testing interactive polls to boost activity." },
+  { day: "Thu", engagement: 620, insight: "Peak performance! The direct CTA is working exceptionally well today." },
+  { day: "Fri", engagement: 580, insight: "Strong retention. Audience is engaging with long-form captions." },
+  { day: "Sat", engagement: 710, insight: "Weekend surge. High reach on lifestyle imagery today." },
+  { day: "Sun", engagement: 680, insight: "Consistency pays off. Strategy alignment is at an all-time high." },
 ];
 
 export default function Dashboard() {
@@ -376,7 +377,26 @@ export default function Dashboard() {
                   <ChartTooltip 
                     contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
                   />
-                  <Line type="monotone" dataKey="engagement" stroke="#4F7CFF" strokeWidth={4} dot={{ r: 0 }} activeDot={{ r: 6, strokeWidth: 0 }} />
+                  <Line 
+                    type="monotone" 
+                    dataKey="engagement" 
+                    stroke="#4F7CFF" 
+                    strokeWidth={4} 
+                    dot={(props: any) => {
+                      const { cx, cy, payload } = props;
+                      return (
+                        <AITooltip 
+                          key={`dot-${payload.day}`}
+                          label={`${payload.day} Engagement`} 
+                          value={payload.engagement} 
+                          insight={payload.insight}
+                        >
+                          <circle cx={cx} cy={cy} r={6} fill="#4F7CFF" className="cursor-pointer hover:fill-primary transition-colors" />
+                        </AITooltip>
+                      );
+                    }}
+                    activeDot={{ r: 8, strokeWidth: 0 }} 
+                  />
                 </LineChart>
               </ResponsiveContainer>
             </CardContent>
