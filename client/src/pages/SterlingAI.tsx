@@ -238,8 +238,8 @@ export default function SterlingAI() {
       <PageTransition>
         <div className="h-[calc(100vh-4rem)] flex -m-8 -mt-6">
           {/* Chat History Sidebar */}
-          <div className="w-64 border-r border-border bg-card flex flex-col shrink-0">
-            <div className="p-3 border-b border-border">
+          <div className="w-64 border-r border-white/10 bg-slate-950 flex flex-col shrink-0">
+            <div className="p-3 border-b border-white/10">
               <Button 
                 onClick={handleNewConversation}
                 className="w-full bg-primary hover:bg-primary/90 text-white rounded-xl h-10 font-semibold flex items-center gap-2 text-sm"
@@ -249,7 +249,7 @@ export default function SterlingAI() {
               </Button>
             </div>
             <div className="flex-1 overflow-y-auto px-2 py-3">
-              <p className="text-[10px] font-semibold text-muted-foreground/60 uppercase tracking-wider mb-2 px-2">Recent Chats</p>
+              <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-2 px-2">Recent Chats</p>
               <div className="space-y-1">
                 {conversations.map((chat) => (
                   <div
@@ -262,26 +262,26 @@ export default function SterlingAI() {
                     className={cn(
                       "w-full text-left p-2.5 rounded-lg transition-all group flex items-center gap-2.5 cursor-pointer",
                       activeConvoId === chat.id 
-                        ? "bg-primary/10 text-primary" 
-                        : "hover:bg-muted/50 text-muted-foreground"
+                        ? "bg-white/10 text-white" 
+                        : "hover:bg-white/5 text-slate-400"
                     )}
                   >
                     <MessageSquare size={14} className="shrink-0" />
                     <div className="flex-1 min-w-0">
                       <p className="text-xs font-medium truncate">{chat.title}</p>
-                      <p className="text-[10px] opacity-50">{formatDate(chat.lastUpdated)}</p>
+                      <p className="text-[10px] text-slate-500">{formatDate(chat.lastUpdated)}</p>
                     </div>
                     <button
                       onClick={(e) => handleDeleteConversation(chat.id, e)}
-                      className="opacity-0 group-hover:opacity-100 p-1 hover:bg-destructive/20 rounded transition-all"
+                      className="opacity-0 group-hover:opacity-100 p-1 hover:bg-red-500/20 rounded transition-all"
                       data-testid={`button-delete-chat-${chat.id}`}
                     >
-                      <Trash2 size={12} className="text-destructive" />
+                      <Trash2 size={12} className="text-red-400" />
                     </button>
                   </div>
                 ))}
                 {conversations.length === 0 && (
-                  <p className="text-xs text-muted-foreground/50 text-center py-6">No conversations yet</p>
+                  <p className="text-xs text-slate-500 text-center py-6">No conversations yet</p>
                 )}
               </div>
             </div>
