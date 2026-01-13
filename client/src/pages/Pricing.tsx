@@ -97,7 +97,6 @@ export default function PricingPage() {
           </div>
         </div>
       </nav>
-
       {/* Hero Section */}
       <section className="pt-40 pb-20 px-6">
         <div className="max-w-4xl mx-auto text-center">
@@ -109,9 +108,7 @@ export default function PricingPage() {
             <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">
               Invest in your <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-400">Growth</span>
             </h1>
-            <p className="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
-              Transparent pricing designed to scale with your business. Choose the plan that fits your current stage and unlock Sterling's full potential.
-            </p>
+            <p className="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">Transparent pricing to scale your business. Choose the plan that fits your current stage and unlock Sterling's full potential.</p>
           </motion.div>
 
           <div className="mt-12 flex flex-col items-center">
@@ -133,7 +130,6 @@ export default function PricingPage() {
           </div>
         </div>
       </section>
-
       {/* Pricing Cards */}
       <section className="pb-24 px-6">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -185,7 +181,6 @@ export default function PricingPage() {
           })}
         </div>
       </section>
-
       {/* Comparison Table */}
       <section className="py-24 px-6 bg-white/5 border-y border-white/5">
         <div className="max-w-5xl mx-auto">
@@ -222,7 +217,6 @@ export default function PricingPage() {
           </div>
         </div>
       </section>
-
       {/* FAQ Accordion */}
       <section className="py-24 px-6">
         <div className="max-w-3xl mx-auto">
@@ -244,7 +238,6 @@ export default function PricingPage() {
           </div>
         </div>
       </section>
-
       {/* Final CTA Strip */}
       <section className="py-24 px-6">
         <div className="max-w-5xl mx-auto rounded-[3rem] bg-gradient-to-r from-primary/20 to-purple-500/20 border border-primary/20 p-12 md:p-20 text-center relative overflow-hidden group">
@@ -262,7 +255,6 @@ export default function PricingPage() {
           </div>
         </div>
       </section>
-
       {/* Footer (Simplified) */}
       <footer className="py-12 px-6 border-t border-white/5 text-center">
         <img src={logoImg} alt="Adelo" className="h-12 w-auto mx-auto mb-6 opacity-50" />
