@@ -23,27 +23,32 @@ export default function AboutPage() {
     {
       icon: Heart,
       title: "Human-First AI",
-      description: "Technology that amplifies creativity, not replaces it."
+      description: "AI should amplify your creativity, not replace it. Your unique voice is the most important ingredient.",
+      stat: "Human Centric"
     },
     {
       icon: Target,
-      title: "Real Outcomes",
-      description: "Strategy built to drive engagement and actual growth."
+      title: "Level the Playing Field",
+      description: "Success comes from commitment, not capital. We help small brands win against companies 10x their size.",
+      stat: "SMB Power"
     },
     {
       icon: Lightbulb,
       title: "Pure Clarity",
-      description: "No complexity. Just clear, actionable marketing steps."
+      description: "No AI slop. Just authentic, effective content that look better than what you could make on your own.",
+      stat: "High Quality"
     },
     {
       icon: Shield,
       title: "True Ownership",
-      description: "Your data stays yours. Total brand transparency."
+      description: "Your brand is yours. Every piece of content feels unmistakably you, backed by total transparency.",
+      stat: "Full Control"
     },
     {
       icon: Users,
-      title: "SMB Focused",
-      description: "Built for entrepreneurs who need tools that just work."
+      title: "Not a Tool, a Community",
+      description: "Building is lonely, but Adelo connects you to a community of entrepreneurs supporting each other.",
+      stat: "Team Sport"
     }
   ];
 
@@ -136,7 +141,7 @@ export default function AboutPage() {
           </motion.div>
 
           <motion.div 
-            className="flex flex-wrap justify-center gap-6"
+            className="flex flex-wrap justify-center gap-8"
             variants={staggerContainer}
             initial="initial"
             whileInView="animate"
@@ -146,13 +151,19 @@ export default function AboutPage() {
               <motion.div
                 key={i}
                 variants={fadeInUp}
-                className="p-8 rounded-3xl bg-white/5 border border-white/10 hover:border-primary/30 transition-all duration-300 group w-full md:w-[calc(50%-1.5rem)] lg:w-[calc(33.333%-1.5rem)] max-w-sm"
+                className="p-10 rounded-[2.5rem] border border-white/10 bg-white/5 hover:border-primary/20 transition-all group relative overflow-hidden w-full md:w-[calc(50%-2rem)] lg:w-[calc(33.333%-2rem)] max-w-sm"
               >
-                <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+                <div className="absolute top-0 right-0 p-6 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
+                  <value.icon size={120} />
+                </div>
+                <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform shadow-sm">
                   <value.icon size={28} className="text-primary" />
                 </div>
-                <h3 className="text-xl font-bold mb-3">{value.title}</h3>
-                <p className="text-slate-400 leading-relaxed text-sm font-medium">{value.description}</p>
+                {value.stat && (
+                  <div className="text-[10px] font-bold text-primary uppercase tracking-[0.2em] mb-3">{value.stat}</div>
+                )}
+                <h3 className="text-2xl font-bold mb-4">{value.title}</h3>
+                <p className="text-slate-400 leading-relaxed font-medium">{value.description}</p>
               </motion.div>
             ))}
           </motion.div>
