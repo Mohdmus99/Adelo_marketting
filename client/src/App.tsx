@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/use-auth";
 import { Loader2 } from "lucide-react";
 import { SharedStateProvider } from "@/hooks/use-shared-state";
+import ScrollToTop from "@/components/layout/ScrollToTop";
 
 // Pages
 import LandingPage from "@/pages/LandingPage";
@@ -90,6 +91,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <SharedStateProvider>
         <TooltipProvider>
+          <ScrollToTop />
           <Toaster />
           <Router />
         </TooltipProvider>
