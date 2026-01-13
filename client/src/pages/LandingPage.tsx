@@ -60,18 +60,7 @@ export default function LandingPage() {
           </motion.div>
         </div>
       </section>
-      {/* Social Proof / Logos */}
-      <section className="py-12 border-y border-white/5 bg-white/5">
-        <div className="max-w-7xl mx-auto px-6">
-          <p className="text-center text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-8">Trusted by 10,000+ scaling businesses</p>
-          <div className="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-50 grayscale hover:grayscale-0 transition-all">
-             <div className="text-2xl font-bold font-display">FORBES</div>
-             <div className="text-2xl font-bold font-display">TECHCRUNCH</div>
-             <div className="text-2xl font-bold font-display">WIRED</div>
-             <div className="text-2xl font-bold font-display">THE VERGE</div>
-          </div>
-        </div>
-      </section>
+      
       {/* Features Grid */}
       <section id="features" className="py-32 px-6">
         <div className="max-w-7xl mx-auto">
