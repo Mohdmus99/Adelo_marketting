@@ -117,7 +117,7 @@ export default function AboutPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
-            <h1 className="text-5xl md:text-7xl font-display font-bold mb-8 leading-[1.1] tracking-tight">
+            <h1 className="md:text-7xl font-display font-bold mb-8 tracking-tight text-[96px]">
               Why We Built <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-400 to-primary">Adelo</span>
             </h1>
             <p className="text-slate-400 text-xl md:text-2xl leading-relaxed font-medium max-w-3xl mx-auto">We saw small business owners drowning in marketing complexity: juggling tools, guessing strategies, and burning out trying to compete with bigger budgets. So we built something different: an AI partner that makes enterprise-level marketing accessible to everyone.</p>
@@ -214,7 +214,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
       {/* CTA Section */}
       <section className="py-32 px-6">
         <motion.div 
