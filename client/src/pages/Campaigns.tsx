@@ -84,7 +84,7 @@ export default function Campaigns() {
           <div className="absolute inset-0 z-50 flex items-center justify-center bg-background/60 backdrop-blur-md rounded-2xl">
             <div className="text-center p-8 bg-card/50 border border-border rounded-3xl shadow-2xl">
               <h2 className="text-4xl font-display font-bold text-foreground mb-2">Coming Soon</h2>
-              <p className="text-muted-foreground font-medium">We're fine-tuning Sterling's campaign intelligence engine.</p>
+              <p className="text-muted-foreground font-medium">AI-led ad campaigns under construction.</p>
             </div>
           </div>
 
