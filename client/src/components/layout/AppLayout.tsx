@@ -50,7 +50,6 @@ export function AppLayout({ children }: AppLayoutProps) {
                     <div className="text-right hidden sm:block">
                       <div className="text-sm font-semibold text-foreground flex items-center justify-end gap-1">
                         {user?.username || "User"}
-                        <Sparkles size={12} className="text-primary" />
                       </div>
                     </div>
                     <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-primary to-purple-500 flex items-center justify-center text-white font-bold shadow-md">
