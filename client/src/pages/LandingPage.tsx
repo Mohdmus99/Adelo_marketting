@@ -15,9 +15,9 @@ export default function LandingPage() {
     <div className="min-h-screen bg-[#0A0C14] text-white selection:bg-primary/30 overflow-x-hidden font-sans">
       {/* Navigation */}
       <nav className="fixed w-full z-50 bg-[#0A0C14]/80 backdrop-blur-md border-b border-white/5">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-6 h-28 flex items-center justify-between">
           <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="flex items-center gap-3 cursor-pointer" data-testid="link-logo-home">
-            <img src={logoImg} alt="Adelo" className="h-16 w-auto" />
+            <img src={logoImg} alt="Adelo" className="h-24 w-auto" />
           </a>
           <div className="hidden md:flex items-center gap-12">
             <Link href="/" className="text-primary font-bold text-base uppercase tracking-widest border-b-2 border-primary" data-testid="link-nav-home">Home</Link>
