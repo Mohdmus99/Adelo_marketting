@@ -4,15 +4,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useSharedState, triggerSharedUpdate } from "@/hooks/use-shared-state";
 import { useState, useEffect } from "react";
-import { User, Palette, Link as LinkIcon, Check, Loader2, Upload, Settings as SettingsIcon, CreditCard } from "lucide-react";
+import { User, Palette, Link as LinkIcon, Loader2, Upload, Settings as SettingsIcon, CreditCard } from "lucide-react";
 import { SiLinkedin, SiInstagram } from "react-icons/si";
 import { PageTransition } from "@/components/PageTransition";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useLocation } from "wouter";
+import { Badge } from "@/components/ui/badge";
 
 export default function Settings() {
   const { settings } = useSharedState();
@@ -87,7 +87,6 @@ export default function Settings() {
             </TabsList>
 
             <TabsContent value="general" className="space-y-6 outline-none">
-              {/* Brand Kit Section */}
               <Card className="shadow-sm border-border">
                 <CardHeader className="flex flex-row items-center gap-3 space-y-0">
                   <div className="p-2 bg-primary/10 rounded-lg text-primary"><Palette size={20} /></div>
@@ -126,7 +125,6 @@ export default function Settings() {
                 </CardContent>
               </Card>
 
-              {/* Connected Accounts Section */}
               <Card className="shadow-sm border-border">
                 <CardHeader className="flex flex-row items-center gap-3 space-y-0">
                   <div className="p-2 bg-primary/10 rounded-lg text-primary"><LinkIcon size={20} /></div>
@@ -188,7 +186,6 @@ export default function Settings() {
             </TabsContent>
 
             <TabsContent value="profile" className="space-y-6 outline-none">
-              {/* Profile Section */}
               <Card className="shadow-sm border-border">
                 <CardHeader className="flex flex-row items-center gap-3 space-y-0">
                   <div className="p-2 bg-primary/10 rounded-lg text-primary"><User size={20} /></div>
@@ -264,10 +261,6 @@ export default function Settings() {
             </TabsContent>
           </Tabs>
         </div>
-      </PageTransition>
-    </AppLayout>
-  );
-}
       </PageTransition>
     </AppLayout>
   );
