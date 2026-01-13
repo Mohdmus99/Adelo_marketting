@@ -177,7 +177,7 @@ export default function LandingPage() {
         </div>
       </section>
       {/* Testimonial Section */}
-      <section className="py-32 px-6 bg-white/5">
+      <section className="py-32 px-6 bg-[transparent]">
         <div className="max-w-5xl mx-auto text-center">
           <h3 className="text-3xl md:text-5xl font-display font-bold mb-10 leading-tight">
             "Adelo has completely transformed our workflow. We've seen a 3x increase in engagement while spending 70% less time on content creation."
@@ -373,7 +373,6 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-
       <Footer />
     </div>
   );
