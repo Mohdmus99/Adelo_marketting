@@ -52,8 +52,17 @@ export default function Strategist() {
   return (
     <AppLayout>
       <PageTransition>
-        <div className="flex h-full flex-col gap-6 pb-12 max-w-5xl mx-auto">
-          <div className="flex items-start justify-between gap-4 flex-wrap">
+        <div className="relative">
+          {/* Coming Soon Overlay */}
+          <div className="absolute inset-0 z-50 flex items-center justify-center bg-background/60 backdrop-blur-md rounded-2xl">
+            <div className="text-center p-8 bg-card/50 border border-border rounded-3xl shadow-2xl">
+              <h2 className="text-4xl font-display font-bold text-foreground mb-2">Coming Soon</h2>
+              <p className="text-muted-foreground font-medium">Sterling is currently mapping out your next strategic growth moves.</p>
+            </div>
+          </div>
+
+          <div className="flex h-full flex-col gap-6 pb-12 max-w-5xl mx-auto opacity-40 grayscale pointer-events-none select-none">
+            <div className="flex items-start justify-between gap-4 flex-wrap">
             <div>
               <h1 className="text-3xl font-display font-bold text-foreground mb-1">Strategy Hub</h1>
               <p className="text-muted-foreground text-sm">Deep-dive into your brand's growth journey with <SterlingText />.</p>
