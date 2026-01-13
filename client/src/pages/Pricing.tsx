@@ -113,7 +113,7 @@ export default function PricingPage() {
     },
     {
       q: "Does Sterling AI require an API key?",
-      a: "No, Sterling AI is fully integrated into Adelo. You don't need to bring your own OpenAI API key or manage extra subscriptions."
+      a: "No, Sterling AI is fully integrated into Adelo. You don't need to bring your own API key or manage extra subscriptions."
     },
     {
       q: "Is there a free trial available?",
@@ -121,7 +121,7 @@ export default function PricingPage() {
     },
     {
       q: "Which social platforms do you support?",
-      a: "We currently support LinkedIn, X (Twitter), Instagram, Facebook, and Threads, with more platforms coming soon."
+      a: "We currently support LinkedIn, Instagram, and TikTok, with more platforms coming soon."
     },
     {
       q: "How secure is my data?",

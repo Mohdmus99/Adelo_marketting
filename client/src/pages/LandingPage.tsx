@@ -62,7 +62,7 @@ export default function LandingPage() {
     },
     {
       q: "Which social platforms do you support?",
-      a: "We currently support LinkedIn, X (Twitter), Instagram, Facebook, and Threads, with more platforms coming soon."
+      a: "We currently support LinkedIn, Instagram, and TikTok, with more platforms coming soon."
     },
     {
       q: "How secure is my data?",
