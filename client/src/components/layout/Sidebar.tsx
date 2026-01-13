@@ -32,7 +32,7 @@ export function Sidebar() {
   return (
     <aside className="w-64 bg-card border-r border-border flex flex-col fixed h-screen z-50 shadow-sm">
       <div className="p-8">
-        <img src={logoImg} alt="Adelo" className="h-16 w-auto" />
+        <img src={logoImg} alt="Adelo" className="h-20 w-auto" />
       </div>
 
       <nav className="flex-1 px-4 space-y-1">
