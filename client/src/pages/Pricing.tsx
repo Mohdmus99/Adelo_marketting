@@ -83,6 +83,21 @@ export default function PricingPage() {
         "Unlimited Team Seats",
         "Advanced Security"
       ]
+    },
+    {
+      name: "Custom",
+      monthlyPrice: null,
+      description: "Bespoke solutions for global enterprises and high-scale brands.",
+      features: [
+        "Everything in Agency",
+        "Custom AI Training",
+        "On-premise Options",
+        "SLA & Priority Response",
+        "Dedicated Account Team",
+        "Custom Data Residency",
+        "SSO & Advanced Governance"
+      ],
+      isCustom: true
     }
   ];
 
@@ -174,9 +189,11 @@ export default function PricingPage() {
 
       {/* Pricing Cards */}
       <section className="pb-32 px-6">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {plans.map((plan, i) => {
-            const price = isAnnual ? Math.round(plan.monthlyPrice * 0.8) : plan.monthlyPrice;
+            const price = plan.monthlyPrice 
+              ? isAnnual ? Math.round(plan.monthlyPrice * 0.8) : plan.monthlyPrice
+              : null;
             return (
               <motion.div
                 key={i}
@@ -186,7 +203,9 @@ export default function PricingPage() {
                 className={`p-10 rounded-[3rem] border flex flex-col relative transition-all duration-500 ${
                   plan.active 
                     ? 'border-primary bg-primary/5 shadow-[0_0_80px_-20px_rgba(var(--primary-rgb),0.2)] scale-105 z-10' 
-                    : 'border-white/10 bg-white/5 hover:border-white/20'
+                    : plan.isCustom 
+                      ? 'border-purple-500/30 bg-gradient-to-br from-purple-500/10 to-primary/10'
+                      : 'border-white/10 bg-white/5 hover:border-white/20'
                 }`}
               >
                 {plan.active && (
@@ -197,27 +216,39 @@ export default function PricingPage() {
                 <h3 className="text-3xl font-bold mb-3">{plan.name}</h3>
                 <p className="text-slate-400 text-lg mb-8 leading-relaxed font-medium">{plan.description}</p>
                 <div className="mb-10">
-                  <span className="text-7xl font-display font-bold tracking-tight">${price}</span>
-                  <span className="text-slate-500 text-2xl font-medium ml-2">/mo</span>
-                  {isAnnual && <p className="text-primary text-sm mt-3 font-bold uppercase tracking-widest">Billed annually</p>}
+                  {plan.isCustom ? (
+                    <span className="text-5xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-primary">Custom</span>
+                  ) : (
+                    <>
+                      <span className="text-7xl font-display font-bold tracking-tight">${price}</span>
+                      <span className="text-slate-500 text-2xl font-medium ml-2">/mo</span>
+                      {isAnnual && <p className="text-primary text-sm mt-3 font-bold uppercase tracking-widest">Billed annually</p>}
+                    </>
+                  )}
                 </div>
                 <div className="space-y-5 mb-12 flex-1">
                   {plan.features.map((feature, j) => (
                     <div key={j} className="flex items-start gap-4">
-                      <CheckCircle2 size={24} className="text-primary shrink-0 mt-1" />
+                      <CheckCircle2 size={24} className={plan.isCustom ? "text-purple-400" : "text-primary"} shrink-0 mt-1 />
                       <span className="text-slate-200 text-lg font-semibold leading-tight">{feature}</span>
                     </div>
                   ))}
                 </div>
-                <Link href="/auth">
-                  <button className={`w-full py-5 rounded-2xl font-bold transition-all text-lg ${
-                    plan.active 
-                      ? 'bg-primary text-white hover:bg-primary/90 shadow-2xl shadow-primary/30' 
-                      : 'bg-white/10 text-white hover:bg-white/20'
-                  }`}>
-                    Get Started with {plan.name}
+                {plan.isCustom ? (
+                  <button className="w-full py-5 rounded-2xl font-bold transition-all text-lg bg-gradient-to-r from-purple-500 to-primary text-white hover:opacity-90 shadow-2xl shadow-purple-500/30">
+                    Contact Us
                   </button>
-                </Link>
+                ) : (
+                  <Link href="/auth">
+                    <button className={`w-full py-5 rounded-2xl font-bold transition-all text-lg ${
+                      plan.active 
+                        ? 'bg-primary text-white hover:bg-primary/90 shadow-2xl shadow-primary/30' 
+                        : 'bg-white/10 text-white hover:bg-white/20'
+                    }`}>
+                      Get Started with {plan.name}
+                    </button>
+                  </Link>
+                )}
               </motion.div>
             );
           })}
