@@ -823,9 +823,9 @@ export default function Onboarding() {
                 </div>
 
                 <button
-                  onClick={() => setLocation("/app")}
+                  onClick={completeOnboarding}
                   className="px-12 py-5 rounded-2xl bg-primary hover:bg-primary/90 text-white font-bold text-lg shadow-2xl shadow-primary/30 hover:scale-[1.02] transition-all flex items-center gap-3 mx-auto"
-                  data-testid="button-go-to-dashboard"
+                  data-testid="button-finish-onboarding"
                 >
                   Go to Dashboard <ChevronRight size={22} />
                 </button>
