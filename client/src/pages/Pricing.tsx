@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link } from "wouter";
 import { CheckCircle2, ChevronDown, Sparkles, HelpCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useAuth } from "@/hooks/use-auth";
 import Footer from "@/components/layout/Footer";
 import logoImg from "@assets/Adelo.ai_(3)_(1)_1767479597913.png";
 
@@ -43,7 +42,6 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
 
 export default function PricingPage() {
   const [isAnnual, setIsAnnual] = useState(false);
-  const { user } = useAuth();
 
   const plans = [
     {
@@ -145,20 +143,12 @@ export default function PricingPage() {
             <Link href="/about" className="text-slate-400 hover:text-primary transition-colors font-bold text-xs uppercase tracking-widest" data-testid="link-nav-about">About</Link>
             <Link href="/pricing" className="text-primary font-bold text-xs uppercase tracking-widest border-b-2 border-primary" data-testid="link-nav-pricing">Pricing</Link>
             <div className="flex items-center gap-4">
-              {user ? (
-                <Link href="/app" className="px-8 py-3 rounded-full bg-primary hover:bg-primary/90 text-white font-bold text-xs uppercase tracking-widest shadow-lg shadow-primary/25 transition-all" data-testid="button-dashboard">
-                  Dashboard
-                </Link>
-              ) : (
-                <>
-                  <Link href="/auth" className="px-8 py-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all font-bold text-xs uppercase tracking-widest" data-testid="button-signin">
-                    Sign In
-                  </Link>
-                  <Link href="/auth?tab=register" className="px-8 py-3 rounded-full bg-primary hover:bg-primary/90 text-white font-bold text-xs uppercase tracking-widest shadow-lg shadow-primary/25 transition-all" data-testid="button-getstarted">
-                    Get Started
-                  </Link>
-                </>
-              )}
+              <Link href="/auth" className="px-8 py-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all font-bold text-xs uppercase tracking-widest" data-testid="button-signin">
+                Sign In
+              </Link>
+              <Link href="/auth?tab=register" className="px-8 py-3 rounded-full bg-primary hover:bg-primary/90 text-white font-bold text-xs uppercase tracking-widest shadow-lg shadow-primary/25 transition-all" data-testid="button-getstarted">
+                Get Started
+              </Link>
             </div>
           </div>
         </div>

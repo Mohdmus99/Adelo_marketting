@@ -69,7 +69,6 @@ export function setupAuth(app: Express) {
       const user = await storage.createUser({
         ...req.body,
         password: hashedPassword,
-        onboardingCompleted: false,
       });
 
       req.login(user, (err) => {
