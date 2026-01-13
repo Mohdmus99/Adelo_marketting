@@ -91,7 +91,7 @@ export default function Campaigns() {
               <SterlingLogo size={60} />
             </div>
             <h2 className="text-4xl font-display font-bold text-white mb-3 tracking-tight">Coming Soon</h2>
-            <p className="text-slate-400 font-medium leading-relaxed">We're fine-tuning Sterling's campaign intelligence engine to help you scale faster.</p>
+            <p className="text-slate-400 leading-relaxed font-bold">Sterling's ad campaign automation launching soon.</p>
           </motion.div>
         </div>
 
