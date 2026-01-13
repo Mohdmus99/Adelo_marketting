@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Users, BarChart } from "lucide-react";
+import { SiLinkedin, SiInstagram } from "react-icons/si";
 import logoImg from "@assets/Adelo.ai_(3)_(1)_1767479597913.png";
 
 export default function Footer() {
@@ -37,8 +37,24 @@ export default function Footer() {
             © 2026 Adelo Inc. All rights reserved.
           </div>
           <div className="flex gap-6">
-            <div className="text-slate-500 hover:text-primary cursor-pointer transition-colors"><Users size={20} /></div>
-            <div className="text-slate-500 hover:text-primary cursor-pointer transition-colors"><BarChart size={20} /></div>
+            <a 
+              href="https://www.linkedin.com/company/adeloai/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-slate-500 hover:text-primary transition-colors"
+              aria-label="LinkedIn"
+            >
+              <SiLinkedin size={20} />
+            </a>
+            <a 
+              href="https://www.instagram.com/adelo.ai/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-slate-500 hover:text-primary transition-colors"
+              aria-label="Instagram"
+            >
+              <SiInstagram size={20} />
+            </a>
           </div>
         </div>
       </div>
