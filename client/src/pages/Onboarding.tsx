@@ -215,7 +215,7 @@ export default function Onboarding() {
 
   const completeOnboarding = async () => {
     try {
-      await apiRequest("/api/onboarding/complete", "POST", {
+      await apiRequest("POST", "/api/onboarding/complete", {
         websiteUrl: formData.websiteUrl,
         businessDescription: formData.businessDescription,
         category: formData.category,
@@ -237,7 +237,7 @@ export default function Onboarding() {
         },
       });
       localStorage.removeItem(STORAGE_KEY);
-      queryClient.invalidateQueries({ queryKey: ["/api/user"] });
+      await queryClient.invalidateQueries({ queryKey: [api.auth.me.path] });
       setLocation("/app");
     } catch (error) {
       console.error("Failed to complete onboarding:", error);

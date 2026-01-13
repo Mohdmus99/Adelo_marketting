@@ -50,11 +50,14 @@ export function setupAuth(app: Express) {
       
       // If it's an existing account (onboardingCompleted might be undefined/null in DB)
       // we mark it as true so they skip onboarding. New accounts set it to false by default.
-      if (user.onboardingCompleted === null) {
+      if (user.onboardingCompleted === null || user.onboardingCompleted === undefined) {
         await storage.completeOnboarding(user.id, {
           brandProfile: user.brandProfile || {},
           brandKit: user.brandKit || {}
         });
+        // Refetch user to get updated onboardingCompleted status
+        const updatedUser = await storage.getUser(user.id);
+        return done(null, updatedUser);
       }
       
       return done(null, user);
