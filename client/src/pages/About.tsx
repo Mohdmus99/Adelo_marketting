@@ -30,7 +30,7 @@ export default function AboutPage() {
     {
       icon: Target,
       title: "Level the Playing Field",
-      description: "Success comes from commitment, not capital. We help small brands win against companies 10x their size.",
+      description: "Success comes from commitment, not capital. We help brands win against companies 10x their size.",
       stat: "SMB Power"
     },
     {
@@ -230,7 +230,7 @@ export default function AboutPage() {
             </div>
             <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">Ready to Transform Your Marketing?</h2>
             <p className="text-slate-400 text-lg mb-10 max-w-2xl mx-auto">
-              Join thousands of small businesses already growing smarter with Adelo and Sterling AI.
+              Join thousands of businesses already growing smarter with Adelo and Sterling AI.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/auth?tab=register" className="px-10 py-4 rounded-full bg-primary hover:bg-primary/90 text-white font-bold text-lg shadow-2xl shadow-primary/30 transition-all flex items-center gap-3 justify-center" data-testid="button-cta-trial">
