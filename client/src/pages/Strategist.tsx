@@ -65,7 +65,7 @@ export default function Strategist() {
               <SterlingLogo size={60} />
             </div>
             <h2 className="text-4xl font-display font-bold text-white mb-3 tracking-tight">Coming Soon</h2>
-            <p className="text-slate-400 font-medium leading-relaxed">Sterling is currently mapping out your next strategic growth moves.</p>
+            <p className="text-slate-400 leading-relaxed font-bold mt-[0px] mb-[0px] pt-[10px] pb-[10px]">Sterling's AI guided strategy launching soon.</p>
           </motion.div>
         </div>
 
