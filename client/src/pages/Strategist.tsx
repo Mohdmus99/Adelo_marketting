@@ -5,9 +5,10 @@ import { Lightbulb, Sparkles, Target, Loader2, Clock, CheckCircle2, ArrowRight, 
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Badge } from "@/components/ui/badge";
-import { SterlingText, SterlingIntelligenceBox } from "@/components/sterling/SterlingBrand";
+import { SterlingText, SterlingIntelligenceBox, SterlingLogo } from "@/components/sterling/SterlingBrand";
 import { useAuth } from "@/hooks/use-auth";
 import { PageTransition } from "@/components/PageTransition";
+import { motion, AnimatePresence } from "framer-motion";
 
 const timelineItems = [
   { phase: "Completed", title: "Brand Voice Analysis", description: "Established tone and messaging guidelines", status: "done" },
