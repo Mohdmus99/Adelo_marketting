@@ -278,6 +278,7 @@ export default function Campaigns() {
           </div>
         </Card>
         </div>
+      </div>
       </PageTransition>
     </AppLayout>
   );

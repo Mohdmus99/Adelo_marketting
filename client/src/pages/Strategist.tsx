@@ -169,6 +169,7 @@ export default function Strategist() {
             </CardContent>
           </Card>
         </div>
+      </div>
       </PageTransition>
     </AppLayout>
   );
