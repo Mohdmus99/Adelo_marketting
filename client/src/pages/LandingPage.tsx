@@ -177,7 +177,7 @@ export default function LandingPage() {
         </div>
       </section>
       {/* Testimonial Section */}
-      <section className="py-32 px-6 bg-[transparent]">
+      <section className="py-32 px-6 bg-[#0A0C14]">
         <div className="max-w-5xl mx-auto text-center">
           <h3 className="text-3xl md:text-5xl font-display font-bold mb-10 leading-tight">
             "Adelo has completely transformed our workflow. We've seen a 3x increase in engagement while spending 70% less time on content creation."
@@ -191,9 +191,10 @@ export default function LandingPage() {
         </div>
       </section>
       {/* Sterling Intelligence Section */}
-      <section className="py-32 px-6 bg-gradient-to-b from-[#0A0C14] via-slate-950 to-[#0A0C14] text-white relative overflow-hidden">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px] -z-0" />
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-[120px] -z-0" />
+      <section className="py-64 px-6 bg-[#0A0C14] text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0A0C14] via-slate-950/30 to-[#0A0C14] -z-10" />
+        <div className="absolute top-0 left-1/4 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[220px] -z-10 animate-pulse" />
+        <div className="absolute bottom-0 right-1/4 w-[800px] h-[800px] bg-purple-500/5 rounded-full blur-[220px] -z-10 animate-pulse" />
         
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
