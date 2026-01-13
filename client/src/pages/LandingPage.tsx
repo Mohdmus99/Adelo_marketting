@@ -16,24 +16,20 @@ export default function LandingPage() {
       {/* Navigation */}
       <nav className="fixed w-full z-50 bg-[#0A0C14]/80 backdrop-blur-md border-b border-white/5">
         <div className="max-w-7xl mx-auto px-6 h-28 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+          <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="flex items-center gap-3 cursor-pointer" data-testid="link-logo-home">
             <img src={logoImg} alt="Adelo" className="h-24 w-auto" />
-          </div>
+          </a>
           <div className="hidden md:flex items-center gap-12">
-            <Link href="/" className="text-slate-400 hover:text-primary transition-colors font-bold text-base uppercase tracking-widest">Home</Link>
-            <a href="#features" className="text-slate-400 hover:text-primary transition-colors font-bold text-base uppercase tracking-widest">Features</a>
-            <a href="#about" className="text-slate-400 hover:text-primary transition-colors font-bold text-base uppercase tracking-widest">About</a>
-            <Link href="/pricing" className="text-slate-400 hover:text-primary transition-colors font-bold text-base uppercase tracking-widest">Pricing</Link>
+            <Link href="/" className="text-primary font-bold text-base uppercase tracking-widest border-b-2 border-primary" data-testid="link-nav-home">Home</Link>
+            <a href="#features" className="text-slate-400 hover:text-primary transition-colors font-bold text-base uppercase tracking-widest" data-testid="link-nav-features">Features</a>
+            <Link href="/about" className="text-slate-400 hover:text-primary transition-colors font-bold text-base uppercase tracking-widest" data-testid="link-nav-about">About</Link>
+            <Link href="/pricing" className="text-slate-400 hover:text-primary transition-colors font-bold text-base uppercase tracking-widest" data-testid="link-nav-pricing">Pricing</Link>
             <div className="flex items-center gap-4">
-              <Link href="/auth">
-                <button className="px-8 py-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all font-bold text-base uppercase tracking-widest">
-                  Sign In
-                </button>
+              <Link href="/auth" className="px-8 py-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all font-bold text-base uppercase tracking-widest" data-testid="button-signin">
+                Sign In
               </Link>
-              <Link href="/auth?tab=register">
-                <button className="px-8 py-3 rounded-full bg-primary hover:bg-primary/90 text-white font-bold text-base uppercase tracking-widest shadow-lg shadow-primary/25 transition-all">
-                  Get Started
-                </button>
+              <Link href="/auth?tab=register" className="px-8 py-3 rounded-full bg-primary hover:bg-primary/90 text-white font-bold text-base uppercase tracking-widest shadow-lg shadow-primary/25 transition-all" data-testid="button-getstarted">
+                Get Started
               </Link>
             </div>
           </div>
@@ -56,10 +52,8 @@ export default function LandingPage() {
             <p className="text-xl text-slate-400 mb-12 max-w-2xl mx-auto leading-relaxed font-medium">AI marketing that knows what to do next. Adelo helps you optimize and convert so you’re not guessing or wasting time.</p>
             
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-              <Link href="/auth?tab=register">
-                <button className="px-10 py-5 rounded-2xl bg-primary hover:bg-primary/90 text-white font-bold text-lg shadow-2xl shadow-primary/30 hover:scale-[1.02] transition-all flex items-center gap-3">
-                  Start Your 14-Day Free Trial <ChevronRight size={22} />
-                </button>
+              <Link href="/auth?tab=register" className="px-10 py-5 rounded-2xl bg-primary hover:bg-primary/90 text-white font-bold text-lg shadow-2xl shadow-primary/30 hover:scale-[1.02] transition-all flex items-center gap-3" data-testid="button-cta-trial">
+                Start Your 14-Day Free Trial <ChevronRight size={22} />
               </Link>
             </div>
           </motion.div>
@@ -288,13 +282,13 @@ export default function LandingPage() {
                   </div>
 
                   {plan.isCustom ? (
-                    <button className="w-full py-3 rounded-xl font-bold transition-all bg-gradient-to-r from-purple-500 to-primary text-white hover:opacity-90 shadow-lg shadow-purple-500/20 text-sm">
+                    <Link href="/pricing" className="block w-full py-3 rounded-xl font-bold transition-all bg-gradient-to-r from-purple-500 to-primary text-white hover:opacity-90 shadow-lg shadow-purple-500/20 text-sm text-center" data-testid={`button-plan-${plan.name.toLowerCase()}`}>
                       Contact Us
-                    </button>
+                    </Link>
                   ) : (
-                    <button className={`w-full py-3 rounded-xl font-bold transition-all text-sm ${plan.active ? 'bg-primary text-white hover:bg-primary/90 shadow-lg shadow-primary/20' : 'bg-white/5 text-white hover:bg-white/10'}`}>
+                    <Link href="/auth?tab=register" className={`block w-full py-3 rounded-xl font-bold transition-all text-sm text-center ${plan.active ? 'bg-primary text-white hover:bg-primary/90 shadow-lg shadow-primary/20' : 'bg-white/5 text-white hover:bg-white/10'}`} data-testid={`button-plan-${plan.name.toLowerCase()}`}>
                       Choose {plan.name}
-                    </button>
+                    </Link>
                   )}
                 </div>
               );
@@ -316,15 +310,15 @@ export default function LandingPage() {
               <div>
                 <h4 className="font-bold mb-4 uppercase text-[10px] tracking-widest text-primary">Product</h4>
                 <ul className="space-y-2 text-sm text-slate-500 font-medium">
-                  <li><a href="#" className="hover:text-primary transition-colors">Features</a></li>
-                  <li><a href="#" className="hover:text-primary transition-colors">Pricing</a></li>
-                  <li><a href="#" className="hover:text-primary transition-colors">Studio</a></li>
+                  <li><a href="#features" className="hover:text-primary transition-colors">Features</a></li>
+                  <li><Link href="/pricing" className="hover:text-primary transition-colors">Pricing</Link></li>
+                  <li><Link href="/auth?tab=register" className="hover:text-primary transition-colors">Studio</Link></li>
                 </ul>
               </div>
               <div>
                 <h4 className="font-bold mb-4 uppercase text-[10px] tracking-widest text-primary">Company</h4>
                 <ul className="space-y-2 text-sm text-slate-500 font-medium">
-                  <li><a href="#" className="hover:text-primary transition-colors">About</a></li>
+                  <li><Link href="/about" className="hover:text-primary transition-colors">About</Link></li>
                   <li><a href="#" className="hover:text-primary transition-colors">Blog</a></li>
                   <li><a href="#" className="hover:text-primary transition-colors">Privacy</a></li>
                 </ul>

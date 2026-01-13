@@ -9,6 +9,7 @@ import { SharedStateProvider } from "@/hooks/use-shared-state";
 
 // Pages
 import LandingPage from "@/pages/LandingPage";
+import About from "@/pages/About";
 import Pricing from "@/pages/Pricing";
 import AuthPage from "@/pages/AuthPage";
 import Onboarding from "@/pages/Onboarding";
@@ -45,6 +46,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={LandingPage} />
+      <Route path="/about" component={About} />
       <Route path="/pricing" component={Pricing} />
       <Route path="/auth">
         {user ? <Redirect to="/app" /> : <AuthPage />}

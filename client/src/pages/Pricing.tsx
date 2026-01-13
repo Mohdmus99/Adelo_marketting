@@ -133,24 +133,20 @@ export default function PricingPage() {
       {/* Navigation */}
       <nav className="fixed w-full z-50 bg-[#0A0C14]/80 backdrop-blur-md border-b border-white/5">
         <div className="max-w-7xl mx-auto px-6 h-28 flex items-center justify-between">
-          <Link href="/">
+          <Link href="/" data-testid="link-logo-home">
             <img src={logoImg} alt="Adelo" className="h-24 w-auto cursor-pointer" />
           </Link>
           <div className="hidden md:flex items-center gap-12">
-            <Link href="/" className="text-slate-400 hover:text-primary transition-colors font-bold text-base uppercase tracking-widest">Home</Link>
-            <Link href="/#features" className="text-slate-400 hover:text-primary transition-colors font-bold text-base uppercase tracking-widest">Features</Link>
-            <Link href="/#about" className="text-slate-400 hover:text-primary transition-colors font-bold text-base uppercase tracking-widest">About</Link>
-            <Link href="/pricing" className="text-primary font-bold text-base uppercase tracking-widest border-b-2 border-primary">Pricing</Link>
+            <Link href="/" className="text-slate-400 hover:text-primary transition-colors font-bold text-base uppercase tracking-widest" data-testid="link-nav-home">Home</Link>
+            <Link href="/#features" className="text-slate-400 hover:text-primary transition-colors font-bold text-base uppercase tracking-widest" data-testid="link-nav-features">Features</Link>
+            <Link href="/about" className="text-slate-400 hover:text-primary transition-colors font-bold text-base uppercase tracking-widest" data-testid="link-nav-about">About</Link>
+            <Link href="/pricing" className="text-primary font-bold text-base uppercase tracking-widest border-b-2 border-primary" data-testid="link-nav-pricing">Pricing</Link>
             <div className="flex items-center gap-4">
-              <Link href="/auth">
-                <button className="px-8 py-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all font-bold text-base uppercase tracking-widest">
-                  Sign In
-                </button>
+              <Link href="/auth" className="px-8 py-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all font-bold text-base uppercase tracking-widest" data-testid="button-signin">
+                Sign In
               </Link>
-              <Link href="/auth?tab=register">
-                <button className="px-8 py-3 rounded-full bg-primary hover:bg-primary/90 text-white font-bold text-base uppercase tracking-widest shadow-lg shadow-primary/25 transition-all">
-                  Get Started
-                </button>
+              <Link href="/auth?tab=register" className="px-8 py-3 rounded-full bg-primary hover:bg-primary/90 text-white font-bold text-base uppercase tracking-widest shadow-lg shadow-primary/25 transition-all" data-testid="button-getstarted">
+                Get Started
               </Link>
             </div>
           </div>
@@ -242,18 +238,16 @@ export default function PricingPage() {
                   ))}
                 </div>
                 {plan.isCustom ? (
-                  <button className="w-full py-4 rounded-xl font-bold transition-all text-sm bg-gradient-to-r from-purple-500 to-primary text-white hover:opacity-90 shadow-2xl shadow-purple-500/30">
+                  <a href="mailto:enterprise@adelo.ai" className="block w-full py-4 rounded-xl font-bold transition-all text-sm bg-gradient-to-r from-purple-500 to-primary text-white hover:opacity-90 shadow-2xl shadow-purple-500/30 text-center" data-testid="button-plan-custom">
                     Contact Us
-                  </button>
+                  </a>
                 ) : (
-                  <Link href="/auth">
-                    <button className={`w-full py-4 rounded-xl font-bold transition-all text-sm ${
-                      plan.active 
-                        ? 'bg-primary text-white hover:bg-primary/90 shadow-2xl shadow-primary/30' 
-                        : 'bg-white/10 text-white hover:bg-white/20'
-                    }`}>
-                      Get Started
-                    </button>
+                  <Link href="/auth?tab=register" className={`block w-full py-4 rounded-xl font-bold transition-all text-sm text-center ${
+                    plan.active 
+                      ? 'bg-primary text-white hover:bg-primary/90 shadow-2xl shadow-primary/30' 
+                      : 'bg-white/10 text-white hover:bg-white/20'
+                  }`} data-testid={`button-plan-${plan.name.toLowerCase()}`}>
+                    Get Started
                   </Link>
                 )}
               </motion.div>
@@ -343,10 +337,8 @@ export default function PricingPage() {
               <p className="text-slate-400 text-xl md:text-2xl mb-12 max-w-2xl mx-auto leading-relaxed font-medium">
                 Join thousands of businesses already using Sterling to scale their marketing. No credit card required to start.
               </p>
-              <Link href="/auth">
-                <button className="px-12 py-6 bg-primary text-white rounded-2xl font-bold hover:bg-primary/90 transition-all text-xl shadow-2xl shadow-primary/40 hover:scale-[1.02]">
-                  Start Your 14-Day Free Trial
-                </button>
+              <Link href="/auth?tab=register" className="px-12 py-6 bg-primary text-white rounded-2xl font-bold hover:bg-primary/90 transition-all text-xl shadow-2xl shadow-primary/40 hover:scale-[1.02] inline-block" data-testid="button-cta-trial">
+                Start Your 14-Day Free Trial
               </Link>
             </div>
           </div>
