@@ -90,6 +90,8 @@ export function setupAuth(app: Express) {
   });
 
   app.post("/api/login", passport.authenticate("local"), (req, res) => {
+    // If the user hasn't completed onboarding, the redirect logic in App.tsx 
+    // will catch them, but we return the user object to the client.
     res.status(200).json(req.user);
   });
 
