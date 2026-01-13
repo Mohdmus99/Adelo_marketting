@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'wouter';
 import { Heart, Target, Lightbulb, Shield, Users, Zap, ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 import { SterlingLogo } from "@/components/sterling/SterlingBrand";
+import Footer from "@/components/layout/Footer";
 import logoImg from "@assets/Adelo.ai_(3)_(1)_1767479597913.png";
 
 const fadeInUp = {
@@ -242,13 +243,7 @@ export default function AboutPage() {
           </div>
         </motion.div>
       </section>
-      {/* Footer */}
-      <footer className="py-12 px-6 border-t border-white/5">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-          <img src={logoImg} alt="Adelo" className="h-16 w-auto" />
-          <p className="text-slate-500 text-sm">&copy; 2026 Adelo. All rights reserved.</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

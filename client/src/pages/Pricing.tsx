@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "wouter";
 import { CheckCircle2, ChevronDown, Sparkles, HelpCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import Footer from "@/components/layout/Footer";
 import logoImg from "@assets/Adelo.ai_(3)_(1)_1767479597913.png";
 
 const FAQItem = ({ q, a }: { q: string; a: string }) => {
@@ -345,11 +346,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="py-20 px-6 border-t border-white/5 text-center bg-white/[0.01]">
-        <img src={logoImg} alt="Adelo" className="h-16 w-auto mx-auto mb-8 opacity-40 hover:opacity-100 transition-opacity cursor-pointer" />
-        <p className="text-slate-600 text-base font-bold uppercase tracking-[0.25em]">© 2026 Adelo.ai. All rights reserved.</p>
-      </footer>
+      <Footer />
     </div>
   );
 }

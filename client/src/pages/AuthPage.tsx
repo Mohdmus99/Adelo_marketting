@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
 import { Loader2 } from "lucide-react";
+import Footer from "@/components/layout/Footer";
 import logoImg from "@assets/Adelo.ai_(2)_(1)_1767478867242.png";
 
 export default function AuthPage() {
@@ -163,6 +164,9 @@ export default function AuthPage() {
             {isLogin ? "New to Adelo? Create an account" : "Already have an account? Sign in"}
           </button>
         </div>
+      </div>
+      <div className="absolute bottom-0 left-0 right-0 z-30 opacity-0 lg:opacity-100 pointer-events-none lg:pointer-events-auto">
+        <Footer />
       </div>
     </div>
   );
