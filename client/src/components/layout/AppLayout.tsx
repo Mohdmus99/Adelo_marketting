@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { OnboardingModal, OnboardingReminder } from "../onboarding/OnboardingModal";
 import logoImg from "@assets/Adelo.ai_(2)_(1)_1767478867242.png";
+import { useLocation } from "wouter";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -24,6 +25,7 @@ interface AppLayoutProps {
 export function AppLayout({ children }: AppLayoutProps) {
   const { user, logout } = useAuth();
   const [fabOpen, setFabOpen] = useState(false);
+  const [, setLocation] = useLocation();
 
   return (
     <div className="min-h-screen bg-background text-foreground flex">
@@ -59,15 +61,15 @@ export function AppLayout({ children }: AppLayoutProps) {
                 <DropdownMenuContent align="end" className="w-56 rounded-xl">
                   <DropdownMenuLabel>My Account</DropdownMenuLabel>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem className="cursor-pointer gap-2">
+                  <DropdownMenuItem className="cursor-pointer gap-2" onClick={() => setLocation("/app/settings?tab=profile")}>
                     <User size={16} />
                     <span>Your profile</span>
                   </DropdownMenuItem>
-                  <DropdownMenuItem className="cursor-pointer gap-2">
+                  <DropdownMenuItem className="cursor-pointer gap-2" onClick={() => setLocation("/app/settings?tab=general")}>
                     <Settings size={16} />
                     <span>Settings</span>
                   </DropdownMenuItem>
-                  <DropdownMenuItem className="cursor-pointer gap-2">
+                  <DropdownMenuItem className="cursor-pointer gap-2" onClick={() => setLocation("/app/settings?tab=billing")}>
                     <CreditCard size={16} />
                     <span>Billing</span>
                   </DropdownMenuItem>
