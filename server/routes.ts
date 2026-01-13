@@ -148,5 +148,40 @@ export async function registerRoutes(
     }
   });
 
+  // === ONBOARDING ===
+  app.post("/api/onboarding/complete", requireAuth, async (req, res) => {
+    try {
+      const { 
+        websiteUrl, 
+        businessDescription,
+        category,
+        categoryOther,
+        discoverySource, 
+        focusAreas, 
+        brandProfile, 
+        brandKit 
+      } = req.body;
+
+      const industry = category === 'other' ? categoryOther : category;
+
+      await storage.completeOnboarding(req.user!.id, {
+        websiteUrl,
+        businessDescription,
+        industry,
+        discoverySource,
+        focusAreas,
+        brandProfile,
+        brandKit,
+        platforms: focusAreas?.filter((f: string) => ['instagram', 'linkedin', 'tiktok'].includes(f)) || [],
+        brandTone: brandKit?.toneChips || [],
+      });
+
+      res.json({ success: true });
+    } catch (error: any) {
+      console.error("Onboarding error:", error);
+      res.status(500).json({ message: error.message });
+    }
+  });
+
   return httpServer;
 }

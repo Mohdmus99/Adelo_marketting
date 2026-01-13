@@ -11,11 +11,29 @@ export const users = pgTable("users", {
   username: text("username").notNull().unique(),
   password: text("password").notNull(),
   businessName: text("business_name"),
+  businessDescription: text("business_description"),
   industry: text("industry"),
   goals: json("goals").$type<string[]>(),
   brandTone: json("brand_tone").$type<string[]>(),
   platforms: json("platforms").$type<string[]>(),
   onboardingCompleted: boolean("onboarding_completed").default(false),
+  websiteUrl: text("website_url"),
+  brandProfile: json("brand_profile").$type<{
+    positioning?: string;
+    audience?: string;
+    tone?: string;
+    contentPillars?: string[];
+  }>(),
+  brandKit: json("brand_kit").$type<{
+    logoUrl?: string;
+    colors?: string[];
+    headingFont?: string;
+    bodyFont?: string;
+    brandVoice?: string;
+    toneChips?: string[];
+  }>(),
+  focusAreas: json("focus_areas").$type<string[]>(),
+  discoverySource: text("discovery_source"),
 });
 
 export const posts = pgTable("posts", {

@@ -3,12 +3,17 @@ import { useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   ArrowRight, ArrowLeft, Globe, Building2, Palette, Check, 
-  Sparkles, Upload, Search, Podcast, Users, MessageCircle,
+  Upload, Search, Podcast, Users, MessageCircle,
   Instagram, Linkedin, Video, Calendar, BarChart3, Zap,
-  CheckCircle2, ChevronRight
+  CheckCircle2, ChevronRight, Image, HelpCircle
 } from "lucide-react";
 import { SiTiktok, SiLinkedin, SiInstagram } from "react-icons/si";
+import { SterlingLogo } from "@/components/sterling/SterlingBrand";
+import { useAuth } from "@/hooks/use-auth";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import adeloLogo from "@assets/Adelo.ai_(3)_(1)_1767479597913.png";
+
+const STORAGE_KEY = "adelo_onboarding_state";
 
 const TOTAL_STEPS = 9;
 
@@ -20,7 +25,8 @@ const businessCategories = [
   { id: "finance", label: "Finance", icon: Zap },
   { id: "local", label: "Local Service", icon: Globe },
   { id: "education", label: "Education", icon: MessageCircle },
-  { id: "software", label: "Software", icon: Sparkles },
+  { id: "software", label: "Software", icon: Zap },
+  { id: "other", label: "Other", icon: HelpCircle },
 ];
 
 const discoverySources = [
@@ -44,10 +50,11 @@ const focusAreas = [
     ]
   },
   {
-    group: "Video Content",
+    group: "Content",
     items: [
       { id: "reels", label: "Reels", icon: Video },
       { id: "tiktok-video", label: "TikTok Videos", icon: SiTiktok },
+      { id: "image-content", label: "Image Content", icon: Image },
     ]
   },
   {
@@ -77,33 +84,74 @@ const strategySteps = [
 
 export default function Onboarding() {
   const [, setLocation] = useLocation();
-  const [currentStep, setCurrentStep] = useState(1);
-  const [hasWebsite, setHasWebsite] = useState(true);
+  const { user } = useAuth();
   
+  const getSavedStep = () => {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        return parsed.currentStep || 1;
+      } catch {
+        return 1;
+      }
+    }
+    return 1;
+  };
+
+  const [currentStep, setCurrentStep] = useState(getSavedStep);
+  const [hasWebsite, setHasWebsite] = useState(true);
+  const [isSaving, setIsSaving] = useState(false);
+  
+  const getInitialFormData = () => {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        return {
+          ...parsed.formData,
+          currentStep: parsed.currentStep || 1,
+        };
+      } catch {
+        return null;
+      }
+    }
+    return null;
+  };
+
+  const savedState = getInitialFormData();
+
   const [formData, setFormData] = useState({
-    websiteUrl: "",
-    businessDescription: "",
-    language: "en",
-    category: "",
-    discoverySource: "",
-    discoveryOther: "",
-    focusAreas: ["instagram", "linkedin", "calendar"] as string[],
-    brandName: "",
-    positioning: "",
-    audience: "",
-    tone: "",
-    contentPillars: [] as string[],
-    logoUrl: "",
-    colors: ["#6366F1", "#8B5CF6", "#EC4899", "#F59E0B", "#10B981"],
-    headingFont: "Outfit",
-    bodyFont: "DM Sans",
-    brandVoice: "",
-    toneChips: ["confident", "friendly"] as string[],
+    websiteUrl: savedState?.websiteUrl || "",
+    businessDescription: savedState?.businessDescription || "",
+    language: savedState?.language || "en",
+    category: savedState?.category || "",
+    categoryOther: savedState?.categoryOther || "",
+    discoverySource: savedState?.discoverySource || "",
+    discoveryOther: savedState?.discoveryOther || "",
+    focusAreas: savedState?.focusAreas || ["instagram", "linkedin", "calendar"] as string[],
+    brandName: savedState?.brandName || "",
+    positioning: savedState?.positioning || "",
+    audience: savedState?.audience || "",
+    tone: savedState?.tone || "",
+    contentPillars: savedState?.contentPillars || [] as string[],
+    logoUrl: savedState?.logoUrl || "",
+    colors: savedState?.colors || ["#6366F1", "#8B5CF6", "#EC4899", "#F59E0B", "#10B981"],
+    headingFont: savedState?.headingFont || "Outfit",
+    bodyFont: savedState?.bodyFont || "DM Sans",
+    brandVoice: savedState?.brandVoice || "",
+    toneChips: savedState?.toneChips || ["confident", "friendly"] as string[],
   });
 
   const [strategyProgress, setStrategyProgress] = useState(0);
   const [strategyText, setStrategyText] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
+
+  useEffect(() => {
+    if (currentStep !== 6) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ formData, currentStep }));
+    }
+  }, [formData, currentStep]);
 
   useEffect(() => {
     if (currentStep === 6 && !isGenerating) {
@@ -154,7 +202,7 @@ export default function Onboarding() {
     switch (currentStep) {
       case 1: return true;
       case 2: return hasWebsite ? (formData.websiteUrl && validateUrl(formData.websiteUrl)) : formData.businessDescription.length > 10;
-      case 3: return !!formData.category;
+      case 3: return !!formData.category && (formData.category !== 'other' || formData.categoryOther.length > 2);
       case 4: return !!formData.discoverySource && (formData.discoverySource !== 'other' || formData.discoveryOther.length > 0);
       case 5: return formData.focusAreas.length > 0;
       case 6: return false;
@@ -165,11 +213,45 @@ export default function Onboarding() {
     }
   };
 
+  const completeOnboarding = async () => {
+    try {
+      await apiRequest("/api/onboarding/complete", {
+        method: "POST",
+        body: JSON.stringify({
+          websiteUrl: formData.websiteUrl,
+          businessDescription: formData.businessDescription,
+          category: formData.category,
+          categoryOther: formData.categoryOther,
+          discoverySource: formData.discoverySource === 'other' ? formData.discoveryOther : formData.discoverySource,
+          focusAreas: formData.focusAreas,
+          brandProfile: {
+            positioning: formData.positioning,
+            audience: formData.audience,
+            tone: formData.tone,
+            contentPillars: formData.contentPillars,
+          },
+          brandKit: {
+            colors: formData.colors,
+            headingFont: formData.headingFont,
+            bodyFont: formData.bodyFont,
+            brandVoice: formData.brandVoice,
+            toneChips: formData.toneChips,
+          },
+        }),
+      });
+      localStorage.removeItem(STORAGE_KEY);
+      queryClient.invalidateQueries({ queryKey: ["/api/user"] });
+      setLocation("/app");
+    } catch (error) {
+      console.error("Failed to complete onboarding:", error);
+    }
+  };
+
   const next = () => {
     if (currentStep < TOTAL_STEPS && canProceed()) {
       setCurrentStep(currentStep + 1);
     } else if (currentStep === TOTAL_STEPS) {
-      setLocation("/app");
+      completeOnboarding();
     }
   };
 
@@ -183,7 +265,7 @@ export default function Onboarding() {
     setFormData(prev => ({
       ...prev,
       focusAreas: prev.focusAreas.includes(id)
-        ? prev.focusAreas.filter(a => a !== id)
+        ? prev.focusAreas.filter((a: string) => a !== id)
         : [...prev.focusAreas, id]
     }));
   };
@@ -192,7 +274,7 @@ export default function Onboarding() {
     setFormData(prev => ({
       ...prev,
       toneChips: prev.toneChips.includes(id)
-        ? prev.toneChips.filter(t => t !== id)
+        ? prev.toneChips.filter((t: string) => t !== id)
         : [...prev.toneChips, id]
     }));
   };
@@ -360,7 +442,7 @@ export default function Onboarding() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="grid grid-cols-3 gap-4">
                   {businessCategories.map(cat => (
                     <button
                       key={cat.id}
@@ -377,6 +459,24 @@ export default function Onboarding() {
                     </button>
                   ))}
                 </div>
+
+                {formData.category === "other" && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    className="space-y-3"
+                  >
+                    <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">What type of business?</label>
+                    <input
+                      type="text"
+                      value={formData.categoryOther}
+                      onChange={e => setFormData({ ...formData, categoryOther: e.target.value })}
+                      placeholder="Enter your business type"
+                      className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-4 text-white placeholder:text-slate-600 focus:outline-none focus:border-primary transition-all font-medium"
+                      data-testid="input-category-other"
+                    />
+                  </motion.div>
+                )}
               </div>
             )}
 
@@ -476,7 +576,7 @@ export default function Onboarding() {
                     transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
                   />
                   <div className="absolute inset-2 rounded-full bg-[#060714] flex items-center justify-center">
-                    <Sparkles size={40} className="text-primary" />
+                    <SterlingLogo size={48} />
                   </div>
                 </div>
 
@@ -539,7 +639,7 @@ export default function Onboarding() {
                   <div className="space-y-3">
                     <h3 className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Content Pillars</h3>
                     <div className="flex flex-wrap gap-2">
-                      {formData.contentPillars.map((pillar, i) => (
+                      {formData.contentPillars.map((pillar: string, i: number) => (
                         <span key={i} className="px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold text-sm">
                           {pillar}
                         </span>
@@ -594,7 +694,7 @@ export default function Onboarding() {
                   <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-4">
                     <h3 className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Color Palette</h3>
                     <div className="flex gap-4">
-                      {formData.colors.map((color, i) => (
+                      {formData.colors.map((color: string, i: number) => (
                         <div key={i} className="relative group">
                           <input
                             type="color"
@@ -708,10 +808,10 @@ export default function Onboarding() {
                   <h3 className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Next Steps</h3>
                   <div className="space-y-3">
                     {[
-                      { icon: Sparkles, text: "Generate your first content" },
+                      { icon: Zap, text: "Generate your first content" },
                       { icon: Calendar, text: "Plan your content calendar" },
                       { icon: MessageCircle, text: "Talk to Sterling" },
-                    ].map((step, i) => (
+                    ].map((step, i: number) => (
                       <div key={i} className="flex items-center gap-3 text-slate-300 font-medium">
                         <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
                           <step.icon size={16} className="text-primary" />

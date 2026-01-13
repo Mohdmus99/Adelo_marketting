@@ -1,5 +1,7 @@
 import { z } from 'zod';
-import { insertUserSchema, insertPostSchema, insertCampaignSchema, insertSterlingMessageSchema, users, posts, campaigns, analytics, sterlingMessages } from './schema';
+import { insertUserSchema, insertPostSchema, insertCampaignSchema, insertSterlingMessageSchema, users, posts, campaigns, analytics, sterlingMessages, type InsertUser, type User } from './schema';
+
+export type { InsertUser, User };
 
 export const errorSchemas = {
   validation: z.object({

@@ -33,6 +33,19 @@ export interface IStorage {
   getMessages(userId: number): Promise<SterlingMessage[]>;
   createSterlingMessage(message: InsertSterlingMessage & { userId: number }): Promise<SterlingMessage>;
 
+  // Onboarding
+  completeOnboarding(userId: number, data: {
+    websiteUrl?: string;
+    businessDescription?: string;
+    industry?: string;
+    discoverySource?: string;
+    focusAreas?: string[];
+    brandProfile?: object;
+    brandKit?: object;
+    platforms?: string[];
+    brandTone?: string[];
+  }): Promise<void>;
+
   sessionStore: any;
   seedSampleData(userId: number): Promise<void>;
 }
@@ -94,6 +107,31 @@ export class DatabaseStorage implements IStorage {
   async createSterlingMessage(message: InsertSterlingMessage & { userId: number }): Promise<SterlingMessage> {
     const [newMessage] = await db.insert(sterlingMessages).values(message).returning();
     return newMessage;
+  }
+
+  async completeOnboarding(userId: number, data: {
+    websiteUrl?: string;
+    businessDescription?: string;
+    industry?: string;
+    discoverySource?: string;
+    focusAreas?: string[];
+    brandProfile?: object;
+    brandKit?: object;
+    platforms?: string[];
+    brandTone?: string[];
+  }): Promise<void> {
+    await db.update(users).set({
+      onboardingCompleted: true,
+      websiteUrl: data.websiteUrl,
+      businessDescription: data.businessDescription,
+      industry: data.industry,
+      discoverySource: data.discoverySource,
+      focusAreas: data.focusAreas,
+      brandProfile: data.brandProfile as any,
+      brandKit: data.brandKit as any,
+      platforms: data.platforms,
+      brandTone: data.brandTone,
+    }).where(eq(users.id, userId));
   }
 
   async seedSampleData(userId: number): Promise<void> {

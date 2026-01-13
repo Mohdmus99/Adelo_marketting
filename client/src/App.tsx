@@ -39,7 +39,33 @@ function ProtectedRoute({ component: Component }: { component: React.ComponentTy
     return <Redirect to="/auth" />;
   }
 
+  if (!user.onboardingCompleted) {
+    return <Redirect to="/onboarding" />;
+  }
+
   return <Component />;
+}
+
+function OnboardingRoute() {
+  const { user, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="h-screen w-screen flex items-center justify-center bg-[#060714] text-primary">
+        <Loader2 className="w-8 h-8 animate-spin" />
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <Redirect to="/auth" />;
+  }
+
+  if (user.onboardingCompleted) {
+    return <Redirect to="/app" />;
+  }
+
+  return <Onboarding />;
 }
 
 function Router() {
@@ -52,7 +78,9 @@ function Router() {
       <Route path="/auth">
         {user ? <Redirect to="/app" /> : <AuthPage />}
       </Route>
-      <Route path="/onboarding" component={Onboarding} />
+      <Route path="/onboarding">
+        <OnboardingRoute />
+      </Route>
       
       {/* Protected Routes */}
       <Route path="/app">
