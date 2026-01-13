@@ -1,17 +1,79 @@
 import { Link } from "wouter";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, CheckCircle2, Zap, BarChart, Users, Sparkles, ChevronRight } from "lucide-react";
+import { ArrowRight, CheckCircle2, Zap, BarChart, Users, Sparkles, ChevronRight, ChevronDown } from "lucide-react";
 import { SterlingLogo, SterlingText } from "@/components/sterling/SterlingBrand";
 import sterlingStarImg from "@/assets/sterling-star.png";
 import logoImg from "@assets/Adelo.ai_(3)_(1)_1767479597913.png";
 import Footer from "@/components/layout/Footer";
 
+const FAQItem = ({ q, a }: { q: string; a: string }) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <div className="group rounded-[2.5rem] bg-white/5 border border-white/10 hover:border-primary/30 transition-all overflow-hidden">
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="w-full p-10 text-left flex items-center justify-between font-bold text-2xl md:text-3xl transition-colors hover:text-primary"
+      >
+        <span>{q}</span>
+        <motion.div
+          animate={{ rotate: isOpen ? 180 : 0 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <ChevronDown size={32} className="text-slate-500" />
+        </motion.div>
+      </button>
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="px-10 pb-10 text-slate-400 text-xl md:text-2xl leading-relaxed">
+              {a}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
 export default function LandingPage() {
+  const faqs = [
+    {
+      q: "Can I change my plan later?",
+      a: "Yes, you can upgrade or downgrade your plan at any time from your account settings. Changes are applied immediately."
+    },
+    {
+      q: "What is the 'Annual' discount?",
+      a: "By choosing annual billing, you save 20% compared to paying monthly. We bill you once per year for the full amount."
+    },
+    {
+      q: "Does Sterling AI require an API key?",
+      a: "No, Sterling AI is fully integrated into Adelo. You don't need to bring your own OpenAI API key or manage extra subscriptions."
+    },
+    {
+      q: "Is there a free trial available?",
+      a: "We offer a 14-day free trial on our Pro plan so you can experience the full power of Sterling before committing."
+    },
+    {
+      q: "Which social platforms do you support?",
+      a: "We currently support LinkedIn, X (Twitter), Instagram, Facebook, and Threads, with more platforms coming soon."
+    },
+    {
+      q: "How secure is my data?",
+      a: "We use enterprise-grade encryption and follow security best practices to ensure your brand data and social accounts are protected."
+    }
+  ];
+
   const [interactiveResponse, setInteractiveResponse] = useState("");
   const [typing, setTyping] = useState(false);
   const [isAnnual, setIsAnnual] = useState(false);
-  
+
   return (
     <div className="min-h-screen bg-[#0A0C14] text-white selection:bg-primary/30 overflow-x-hidden font-sans">
       {/* Navigation */}
@@ -297,6 +359,21 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+      {/* FAQ Accordion */}
+      <section className="py-32 px-6">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-20">
+            <h2 className="text-5xl md:text-7xl font-display font-bold mb-6">Common Questions</h2>
+            <p className="text-slate-400 text-xl font-medium">Everything you need to know about Adelo.</p>
+          </div>
+          <div className="space-y-6">
+            {faqs.map((faq, i) => (
+              <FAQItem key={i} q={faq.q} a={faq.a} />
+            ))}
+          </div>
+        </div>
+      </section>
+
       <Footer />
     </div>
   );
