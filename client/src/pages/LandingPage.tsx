@@ -61,7 +61,7 @@ export default function LandingPage() {
         </div>
       </section>
       {/* Social Proof / Adelo Value Prop */}
-      <section className="py-24 bg-primary text-white relative overflow-hidden">
+      <section className="py-24 text-white relative overflow-hidden bg-[#000000]">
         <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-[100px] -mr-48 -mt-48" />
         <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
           <motion.div
