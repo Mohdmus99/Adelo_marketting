@@ -102,7 +102,6 @@ export default function AboutPage() {
           </div>
         </div>
       </nav>
-
       {/* Hero Section */}
       <section className="pt-48 pb-24 px-6 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent" />
@@ -115,13 +114,10 @@ export default function AboutPage() {
             <h1 className="text-5xl md:text-7xl font-display font-bold mb-8 leading-[1.1] tracking-tight">
               Why We Built <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-400 to-primary">Adelo</span>
             </h1>
-            <p className="text-slate-400 text-xl md:text-2xl leading-relaxed font-medium max-w-3xl mx-auto">
-              We saw small business owners drowning in marketing complexity—juggling tools, guessing strategies, and burning out trying to compete with bigger budgets. So we built something different: an AI partner that makes enterprise-level marketing accessible to everyone.
-            </p>
+            <p className="text-slate-400 text-xl md:text-2xl leading-relaxed font-medium max-w-3xl mx-auto">We saw small business owners drowning in marketing complexity: juggling tools, guessing strategies, and burning out trying to compete with bigger budgets. So we built something different: an AI partner that makes enterprise-level marketing accessible to everyone.</p>
           </motion.div>
         </div>
       </section>
-
       {/* Mission & Values */}
       <section className="py-24 px-6">
         <div className="max-w-6xl mx-auto">
@@ -161,7 +157,6 @@ export default function AboutPage() {
           </motion.div>
         </div>
       </section>
-
       {/* How Adelo Helps - Timeline */}
       <section className="py-24 px-6 bg-white/[0.02] border-y border-white/5">
         <div className="max-w-5xl mx-auto">
@@ -207,7 +202,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
       {/* Trust Section */}
       <section className="py-24 px-6">
         <div className="max-w-5xl mx-auto">
@@ -244,7 +238,6 @@ export default function AboutPage() {
           </motion.div>
         </div>
       </section>
-
       {/* Team Section */}
       <section className="py-24 px-6 bg-white/[0.02] border-y border-white/5">
         <div className="max-w-5xl mx-auto">
@@ -283,7 +276,6 @@ export default function AboutPage() {
           </motion.div>
         </div>
       </section>
-
       {/* CTA Section */}
       <section className="py-32 px-6">
         <motion.div 
@@ -310,7 +302,6 @@ export default function AboutPage() {
           </div>
         </motion.div>
       </section>
-
       {/* Footer */}
       <footer className="py-12 px-6 border-t border-white/5">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
