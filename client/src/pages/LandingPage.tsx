@@ -77,7 +77,7 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-20">
             <h2 className="text-4xl md:text-6xl font-display font-bold mb-6">Built for the future of marketing.</h2>
-            <p className="text-slate-400 text-lg font-medium">No more manual scheduling or guessing. Let Sterling AI handle the heavy lifting while you focus on growth.</p>
+            <p className="text-slate-400 text-lg font-medium">If marketing feels unclear or overwhelming, Adelo gives you clear next steps based on your data and industry trends. Let us handle the heavy lifting while you focus on growth.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
