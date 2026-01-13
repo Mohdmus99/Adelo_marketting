@@ -78,18 +78,25 @@ export default function Campaigns() {
 
   return (
     <AppLayout>
-      <PageTransition>
-        <div className="relative">
-          {/* Coming Soon Overlay */}
-          <div className="absolute inset-0 z-50 flex items-center justify-center bg-background/60 backdrop-blur-md rounded-2xl">
-            <div className="text-center p-8 bg-card/50 border border-border rounded-3xl shadow-2xl">
-              <h2 className="text-4xl font-display font-bold text-foreground mb-2">Coming Soon</h2>
-              <p className="text-muted-foreground font-medium">AI-led ad campaigns launching soon.</p>
+      <div className="relative h-full">
+        {/* Coming Soon Overlay */}
+        <div className="absolute inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-xl rounded-2xl">
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.4, ease: "easeOut" }}
+            className="text-center p-10 bg-slate-900/50 border border-white/10 rounded-[2.5rem] shadow-2xl backdrop-blur-sm max-w-md mx-4"
+          >
+            <div className="mb-6 flex justify-center">
+              <SterlingLogo size={60} />
             </div>
-          </div>
+            <h2 className="text-4xl font-display font-bold text-white mb-3 tracking-tight">Coming Soon</h2>
+            <p className="text-slate-400 font-medium leading-relaxed">We're fine-tuning Sterling's campaign intelligence engine to help you scale faster.</p>
+          </motion.div>
+        </div>
 
-          <div className="max-w-7xl mx-auto space-y-8 pb-12 opacity-40 grayscale pointer-events-none select-none">
-            <div className="flex items-start justify-between">
+        <div className="max-w-7xl mx-auto space-y-8 pb-12 opacity-20 blur-sm pointer-events-none select-none">
+          <div className="flex items-start justify-between">
           <div>
             <h1 className="text-4xl font-display font-bold text-foreground mb-2">Campaign Management</h1>
             <p className="text-muted-foreground font-medium">Strategic paid media optimization and organic campaign scaling.</p>
@@ -279,7 +286,6 @@ export default function Campaigns() {
         </Card>
         </div>
       </div>
-      </PageTransition>
     </AppLayout>
   );
 }
