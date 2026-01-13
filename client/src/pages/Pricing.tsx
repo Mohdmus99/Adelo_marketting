@@ -12,14 +12,14 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
     <div className="group rounded-[2.5rem] bg-white/5 border border-white/10 hover:border-primary/30 transition-all overflow-hidden">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full p-10 text-left flex items-center justify-between font-bold text-2xl md:text-3xl transition-colors hover:text-primary"
+        className="w-full p-8 text-left flex items-center justify-between font-bold text-xl md:text-2xl transition-colors hover:text-primary"
       >
         <span>{q}</span>
         <motion.div
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         >
-          <ChevronDown size={32} className="text-slate-500" />
+          <ChevronDown size={24} className="text-slate-500" />
         </motion.div>
       </button>
       <AnimatePresence initial={false}>
@@ -30,7 +30,7 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="px-10 pb-10 text-slate-400 text-xl md:text-2xl leading-relaxed">
+            <div className="px-8 pb-8 text-slate-400 text-lg md:text-xl leading-relaxed">
               {a}
             </div>
           </motion.div>
