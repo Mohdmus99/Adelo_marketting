@@ -34,7 +34,6 @@ export default function LandingPage() {
           </div>
         </div>
       </nav>
-
       {/* Hero Section */}
       <section className="pt-48 pb-32 px-6 relative overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] bg-primary/20 blur-[120px] rounded-full -z-10 opacity-60" />
@@ -49,9 +48,7 @@ export default function LandingPage() {
               Marketing Intelligence <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-400 to-primary">Reimagined.</span>
             </h1>
-            <p className="text-xl text-slate-400 mb-12 max-w-2xl mx-auto leading-relaxed font-medium">
-              Sterling is your AI marketing officer. From market gap analysis to predictive ROI forecasting, get enterprise-level intelligence for your small business.
-            </p>
+            <p className="text-xl text-slate-400 mb-12 max-w-2xl mx-auto leading-relaxed font-medium">AI marketing that knows what to do next. Adelo helps you optimize and convert so you’re not guessing or wasting time.</p>
             
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
               <Link href="/auth?tab=register">
@@ -66,7 +63,6 @@ export default function LandingPage() {
           </motion.div>
         </div>
       </section>
-
       {/* Social Proof / Logos */}
       <section className="py-12 border-y border-white/5 bg-white/5">
         <div className="max-w-7xl mx-auto px-6">
@@ -79,7 +75,6 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-
       {/* Features Grid */}
       <section id="features" className="py-32 px-6">
         <div className="max-w-7xl mx-auto">
@@ -134,7 +129,6 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-
       {/* Testimonial Section */}
       <section className="py-32 px-6 bg-white/5">
         <div className="max-w-5xl mx-auto text-center">
@@ -149,7 +143,6 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-
       {/* Sterling Intelligence Section */}
       <section className="py-32 px-6 bg-slate-950 text-white relative overflow-hidden">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] -z-0" />
@@ -239,7 +232,6 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-
       {/* Pricing */}
       <section id="pricing" className="py-24 px-6">
         <div className="max-w-7xl mx-auto">
@@ -283,7 +275,6 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-
       {/* Footer */}
       <footer className="py-24 px-6 border-t border-white/5 bg-white/5">
         <div className="max-w-7xl mx-auto">
