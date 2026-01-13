@@ -19,11 +19,13 @@ export default function LandingPage() {
           <div className="flex items-center gap-3">
             <img src={logoImg} alt="Adelo" className="h-24 w-auto" />
           </div>
-          <div className="hidden md:flex items-center gap-8">
-            <a href="#features" className="text-slate-400 hover:text-primary transition-colors font-medium text-sm uppercase tracking-widest">Features</a>
-            <Link href="/pricing" className="text-slate-400 hover:text-primary transition-colors font-medium text-sm uppercase tracking-widest">Pricing</Link>
+          <div className="hidden md:flex items-center gap-12">
+            <Link href="/" className="text-slate-400 hover:text-primary transition-colors font-bold text-base uppercase tracking-widest">Home</Link>
+            <a href="#features" className="text-slate-400 hover:text-primary transition-colors font-bold text-base uppercase tracking-widest">Features</a>
+            <a href="#about" className="text-slate-400 hover:text-primary transition-colors font-bold text-base uppercase tracking-widest">About</a>
+            <Link href="/pricing" className="text-slate-400 hover:text-primary transition-colors font-bold text-base uppercase tracking-widest">Pricing</Link>
             <Link href="/auth">
-              <button className="px-6 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all font-bold text-xs uppercase tracking-widest">
+              <button className="px-8 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all font-bold text-base uppercase tracking-widest">
                 Sign In
               </button>
             </Link>
