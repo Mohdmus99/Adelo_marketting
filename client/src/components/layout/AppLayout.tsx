@@ -22,7 +22,7 @@ interface AppLayoutProps {
 }
 
 export function AppLayout({ children }: AppLayoutProps) {
-  const { user, logoutMutation } = useAuth();
+  const { user, logout } = useAuth();
   const [fabOpen, setFabOpen] = useState(false);
 
   return (
@@ -74,7 +74,7 @@ export function AppLayout({ children }: AppLayoutProps) {
                   <DropdownMenuSeparator />
                   <DropdownMenuItem 
                     className="cursor-pointer gap-2 text-destructive focus:text-destructive"
-                    onClick={() => logoutMutation.mutate()}
+                    onClick={() => logout()}
                   >
                     <LogOut size={16} />
                     <span>Sign out</span>
