@@ -46,9 +46,18 @@ export function setupAuth(app: Express) {
       const user = await storage.getUserByUsername(username);
       if (!user || !(await comparePasswords(password, user.password))) {
         return done(null, false);
-      } else {
-        return done(null, user);
       }
+      
+      // If it's an existing account (onboardingCompleted might be undefined/null in DB)
+      // we mark it as true so they skip onboarding. New accounts set it to false by default.
+      if (user.onboardingCompleted === null) {
+        await storage.completeOnboarding(user.id, {
+          brandProfile: user.brandProfile || {},
+          brandKit: user.brandKit || {}
+        });
+      }
+      
+      return done(null, user);
     }),
   );
 

@@ -215,29 +215,26 @@ export default function Onboarding() {
 
   const completeOnboarding = async () => {
     try {
-      await apiRequest("/api/onboarding/complete", {
-        method: "POST",
-        body: JSON.stringify({
-          websiteUrl: formData.websiteUrl,
-          businessDescription: formData.businessDescription,
-          category: formData.category,
-          categoryOther: formData.categoryOther,
-          discoverySource: formData.discoverySource === 'other' ? formData.discoveryOther : formData.discoverySource,
-          focusAreas: formData.focusAreas,
-          brandProfile: {
-            positioning: formData.positioning,
-            audience: formData.audience,
-            tone: formData.tone,
-            contentPillars: formData.contentPillars,
-          },
-          brandKit: {
-            colors: formData.colors,
-            headingFont: formData.headingFont,
-            bodyFont: formData.bodyFont,
-            brandVoice: formData.brandVoice,
-            toneChips: formData.toneChips,
-          },
-        }),
+      await apiRequest("/api/onboarding/complete", "POST", {
+        websiteUrl: formData.websiteUrl,
+        businessDescription: formData.businessDescription,
+        category: formData.category,
+        categoryOther: formData.categoryOther,
+        discoverySource: formData.discoverySource === 'other' ? formData.discoveryOther : formData.discoverySource,
+        focusAreas: formData.focusAreas,
+        brandProfile: {
+          positioning: formData.positioning,
+          audience: formData.audience,
+          tone: formData.tone,
+          contentPillars: formData.contentPillars,
+        },
+        brandKit: {
+          colors: formData.colors,
+          headingFont: formData.headingFont,
+          bodyFont: formData.bodyFont,
+          brandVoice: formData.brandVoice,
+          toneChips: formData.toneChips,
+        },
       });
       localStorage.removeItem(STORAGE_KEY);
       queryClient.invalidateQueries({ queryKey: ["/api/user"] });
@@ -823,7 +820,7 @@ export default function Onboarding() {
                 </div>
 
                 <button
-                  onClick={() => setLocation("/app")}
+                  onClick={completeOnboarding}
                   className="px-12 py-5 rounded-2xl bg-primary hover:bg-primary/90 text-white font-bold text-lg shadow-2xl shadow-primary/30 hover:scale-[1.02] transition-all flex items-center gap-3 mx-auto"
                   data-testid="button-go-to-dashboard"
                 >
