@@ -26,10 +26,13 @@ export default function AuthPage() {
     try {
       if (isLogin) {
         await login({ username: formData.username, password: formData.password });
+        setLocation("/app"); // Existing users go to dashboard
       } else {
+        // Clear any old onboarding state for new users
+        localStorage.removeItem("adelo_onboarding_state");
         await register(formData);
+        setLocation("/onboarding"); // New users go to onboarding
       }
-      setLocation("/app"); // Redirect on success
     } catch (err: any) {
       setError(err.message || "Something went wrong");
     }
