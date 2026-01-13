@@ -87,7 +87,7 @@ export default function PricingPage() {
     {
       name: "Custom",
       monthlyPrice: null,
-      description: "Bespoke solutions for global enterprises and high-scale brands.",
+      description: "Bespoke solutions for global enterprises.",
       features: [
         "Everything in Agency",
         "Custom AI Training",
@@ -196,7 +196,7 @@ export default function PricingPage() {
 
       {/* Pricing Cards */}
       <section className="pb-32 px-6">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {plans.map((plan, i) => {
             const price = plan.monthlyPrice 
               ? isAnnual ? Math.round(plan.monthlyPrice * 0.8) : plan.monthlyPrice
@@ -207,52 +207,52 @@ export default function PricingPage() {
                 initial={{ opacity: 0, y: 25 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: i * 0.1 }}
-                className={`p-10 rounded-[3rem] border flex flex-col relative transition-all duration-500 ${
+                className={`p-6 md:p-8 rounded-[2.5rem] border flex flex-col relative transition-all duration-500 ${
                   plan.active 
-                    ? 'border-primary bg-primary/5 shadow-[0_0_80px_-20px_rgba(var(--primary-rgb),0.2)] scale-105 z-10' 
+                    ? 'border-primary bg-primary/5 shadow-[0_0_80px_-20px_rgba(var(--primary-rgb),0.2)] lg:scale-[1.03] z-10' 
                     : plan.isCustom 
                       ? 'border-purple-500/30 bg-gradient-to-br from-purple-500/10 to-primary/10'
                       : 'border-white/10 bg-white/5 hover:border-white/20'
                 }`}
               >
                 {plan.active && (
-                  <div className="absolute -top-5 left-1/2 -translate-x-1/2 px-6 py-2 bg-primary text-white text-xs font-bold uppercase tracking-widest rounded-full flex items-center gap-2 shadow-xl shadow-primary/30">
-                    <Sparkles size={14} /> Most Popular
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-primary text-white text-[10px] font-bold uppercase tracking-widest rounded-full flex items-center gap-2 shadow-xl shadow-primary/30 whitespace-nowrap">
+                    <Sparkles size={12} /> Most Popular
                   </div>
                 )}
-                <h3 className="text-3xl font-bold mb-3">{plan.name}</h3>
-                <p className="text-slate-400 text-lg mb-8 leading-relaxed font-medium">{plan.description}</p>
-                <div className="mb-10">
+                <h3 className="text-2xl font-bold mb-2">{plan.name}</h3>
+                <p className="text-slate-400 text-sm mb-6 leading-relaxed font-medium min-h-[3rem]">{plan.description}</p>
+                <div className="mb-8">
                   {plan.isCustom ? (
-                    <span className="text-5xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-primary">Custom</span>
+                    <span className="text-4xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-primary">Custom</span>
                   ) : (
-                    <>
-                      <span className="text-7xl font-display font-bold tracking-tight">${price}</span>
-                      <span className="text-slate-500 text-2xl font-medium ml-2">/mo</span>
-                      {isAnnual && <p className="text-primary text-sm mt-3 font-bold uppercase tracking-widest">Billed annually</p>}
-                    </>
+                    <div className="flex items-baseline gap-1">
+                      <span className="text-5xl font-display font-bold tracking-tight">${price}</span>
+                      <span className="text-slate-500 text-xl font-medium">/mo</span>
+                    </div>
                   )}
+                  {isAnnual && !plan.isCustom && <p className="text-primary text-[10px] mt-2 font-bold uppercase tracking-widest">Billed annually</p>}
                 </div>
-                <div className="space-y-5 mb-12 flex-1">
+                <div className="space-y-3.5 mb-8 flex-1">
                   {plan.features.map((feature, j) => (
-                    <div key={j} className="flex items-start gap-4">
-                      <CheckCircle2 size={24} className={plan.isCustom ? "text-purple-400" : "text-primary"} shrink-0 mt-1 />
-                      <span className="text-slate-200 text-lg font-semibold leading-tight">{feature}</span>
+                    <div key={j} className="flex items-start gap-3">
+                      <CheckCircle2 size={18} className={`${plan.isCustom ? "text-purple-400" : "text-primary"} shrink-0 mt-0.5`} />
+                      <span className="text-slate-300 text-[13px] font-medium leading-normal">{feature}</span>
                     </div>
                   ))}
                 </div>
                 {plan.isCustom ? (
-                  <button className="w-full py-5 rounded-2xl font-bold transition-all text-lg bg-gradient-to-r from-purple-500 to-primary text-white hover:opacity-90 shadow-2xl shadow-purple-500/30">
+                  <button className="w-full py-4 rounded-xl font-bold transition-all text-sm bg-gradient-to-r from-purple-500 to-primary text-white hover:opacity-90 shadow-2xl shadow-purple-500/30">
                     Contact Us
                   </button>
                 ) : (
                   <Link href="/auth">
-                    <button className={`w-full py-5 rounded-2xl font-bold transition-all text-lg ${
+                    <button className={`w-full py-4 rounded-xl font-bold transition-all text-sm ${
                       plan.active 
                         ? 'bg-primary text-white hover:bg-primary/90 shadow-2xl shadow-primary/30' 
                         : 'bg-white/10 text-white hover:bg-white/20'
                     }`}>
-                      Get Started with {plan.name}
+                      Get Started
                     </button>
                   </Link>
                 )}
