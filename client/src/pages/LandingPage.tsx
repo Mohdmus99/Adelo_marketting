@@ -61,7 +61,6 @@ export default function LandingPage() {
           </motion.div>
         </div>
       </section>
-      
       {/* Features Grid */}
       <section id="features" className="py-32 px-6">
         <div className="max-w-7xl mx-auto">
@@ -307,9 +306,7 @@ export default function LandingPage() {
               <div className="flex items-center gap-3 mb-6">
                 <img src={logoImg} alt="Adelo" className="h-24 w-auto" />
               </div>
-              <p className="text-slate-500 font-medium leading-relaxed">
-                The AI-native marketing platform for extraordinary brands.
-              </p>
+              <p className="text-slate-500 font-medium leading-relaxed">The AI-marketing platform for extraordinary growth.</p>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-12">
               <div>
