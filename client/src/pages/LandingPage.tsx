@@ -56,9 +56,6 @@ export default function LandingPage() {
                   Start Your 14-Day Free Trial <ChevronRight size={22} />
                 </button>
               </Link>
-              <button className="px-10 py-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-lg shadow-sm hover:shadow-md transition-all">
-                View Intelligence Case Study
-              </button>
             </div>
           </motion.div>
         </div>
