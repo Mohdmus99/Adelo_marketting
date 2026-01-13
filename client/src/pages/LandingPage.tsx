@@ -9,6 +9,7 @@ import logoImg from "@assets/Adelo.ai_(3)_(1)_1767479597913.png";
 export default function LandingPage() {
   const [interactiveResponse, setInteractiveResponse] = useState("");
   const [typing, setTyping] = useState(false);
+  const [isAnnual, setIsAnnual] = useState(false);
   
   return (
     <div className="min-h-screen bg-[#0A0C14] text-white selection:bg-primary/30 overflow-x-hidden font-sans">
@@ -221,43 +222,80 @@ export default function LandingPage() {
       {/* Pricing */}
       <section id="pricing" className="py-24 px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-12">
             <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">Simple, Transparent Pricing</h2>
-            <p className="text-slate-400 text-lg">Choose the plan that fits your growth stage.</p>
+            <p className="text-slate-400 text-lg mb-8">Choose the plan that fits your growth stage.</p>
+            
+            <div className="flex items-center justify-center gap-4">
+              <span className={`text-sm font-medium transition-colors ${!isAnnual ? 'text-white' : 'text-slate-500'}`}>Monthly</span>
+              <button 
+                onClick={() => setIsAnnual(!isAnnual)}
+                className={`relative w-14 h-7 rounded-full transition-colors ${isAnnual ? 'bg-primary' : 'bg-white/20'}`}
+              >
+                <div className={`absolute top-1 w-5 h-5 rounded-full bg-white transition-all shadow-sm ${isAnnual ? 'left-8' : 'left-1'}`} />
+              </button>
+              <span className={`text-sm font-medium transition-colors ${isAnnual ? 'text-white' : 'text-slate-500'}`}>
+                Annual <span className="text-primary text-xs font-bold ml-1">Save 20%</span>
+              </span>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
             {[
-              { name: "Starter", price: "$29", features: ["5 Social Profiles", "Basic Analytics", "Sterling AI Access"] },
-              { name: "Pro", price: "$79", features: ["15 Social Profiles", "Advanced Analytics", "Unlimited AI Generations", "Team Collaboration"], active: true },
-              { name: "Agency", price: "$199", features: ["Unlimited Profiles", "White-label Reports", "API Access", "Dedicated Support"] }
-            ].map((plan, i) => (
-              <div 
-                key={i} 
-                className={`p-8 rounded-[2.5rem] border ${plan.active ? 'border-primary bg-primary/5 relative' : 'border-white/10 bg-white/5'} flex flex-col shadow-sm`}
-              >
-                {plan.active && (
-                  <span className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-primary text-white text-[10px] font-bold uppercase tracking-widest">
-                    Most Popular
-                  </span>
-                )}
-                <h3 className="text-xl font-bold mb-2">{plan.name}</h3>
-                <div className="text-4xl font-display font-bold mb-6">{plan.price}<span className="text-lg text-slate-500 font-normal">/mo</span></div>
-                
-                <div className="space-y-4 mb-8 flex-1">
-                  {plan.features.map((f, j) => (
-                    <div key={j} className="flex items-center gap-3 text-slate-400 font-medium">
-                      <CheckCircle2 size={18} className="text-primary" />
-                      <span>{f}</span>
+              { name: "Starter", monthlyPrice: 29, features: ["5 Social Profiles", "Basic Analytics", "Sterling AI Access"] },
+              { name: "Pro", monthlyPrice: 79, features: ["15 Social Profiles", "Advanced Analytics", "Unlimited AI Generations", "Team Collaboration"], active: true },
+              { name: "Agency", monthlyPrice: 199, features: ["Unlimited Profiles", "White-label Reports", "API Access", "Dedicated Support"] },
+              { name: "Custom", monthlyPrice: null, features: ["Everything in Agency", "Custom Integrations", "SLA & Priority Support", "Dedicated Account Manager", "Custom AI Training"], isCustom: true }
+            ].map((plan, i) => {
+              const displayPrice = plan.monthlyPrice 
+                ? isAnnual 
+                  ? Math.round(plan.monthlyPrice * 0.8) 
+                  : plan.monthlyPrice
+                : null;
+              
+              return (
+                <div 
+                  key={i} 
+                  className={`p-6 rounded-[2rem] border ${plan.active ? 'border-primary bg-primary/5 relative' : plan.isCustom ? 'border-purple-500/30 bg-gradient-to-br from-purple-500/10 to-primary/10' : 'border-white/10 bg-white/5'} flex flex-col shadow-sm`}
+                >
+                  {plan.active && (
+                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-primary text-white text-[9px] font-bold uppercase tracking-widest">
+                      Most Popular
+                    </span>
+                  )}
+                  <h3 className="text-lg font-bold mb-2">{plan.name}</h3>
+                  {plan.isCustom ? (
+                    <div className="text-3xl font-display font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-primary">Custom</div>
+                  ) : (
+                    <div className="text-3xl font-display font-bold mb-4">
+                      ${displayPrice}<span className="text-base text-slate-500 font-normal">/{isAnnual ? 'mo' : 'mo'}</span>
+                      {isAnnual && (
+                        <div className="text-xs text-slate-500 font-normal mt-1">billed annually</div>
+                      )}
                     </div>
-                  ))}
-                </div>
+                  )}
+                  
+                  <div className="space-y-3 mb-6 flex-1">
+                    {plan.features.map((f, j) => (
+                      <div key={j} className="flex items-center gap-2 text-slate-400 font-medium text-sm">
+                        <CheckCircle2 size={16} className={plan.isCustom ? "text-purple-400" : "text-primary"} />
+                        <span>{f}</span>
+                      </div>
+                    ))}
+                  </div>
 
-                <button className={`w-full py-4 rounded-2xl font-bold transition-all ${plan.active ? 'bg-primary text-white hover:bg-primary/90 shadow-lg shadow-primary/20' : 'bg-white/5 text-white hover:bg-white/10'}`}>
-                  Choose {plan.name}
-                </button>
-              </div>
-            ))}
+                  {plan.isCustom ? (
+                    <button className="w-full py-3 rounded-xl font-bold transition-all bg-gradient-to-r from-purple-500 to-primary text-white hover:opacity-90 shadow-lg shadow-purple-500/20 text-sm">
+                      Contact Us
+                    </button>
+                  ) : (
+                    <button className={`w-full py-3 rounded-xl font-bold transition-all text-sm ${plan.active ? 'bg-primary text-white hover:bg-primary/90 shadow-lg shadow-primary/20' : 'bg-white/5 text-white hover:bg-white/10'}`}>
+                      Choose {plan.name}
+                    </button>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
