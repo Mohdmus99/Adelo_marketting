@@ -60,16 +60,65 @@ export default function LandingPage() {
           </motion.div>
         </div>
       </section>
-      {/* Social Proof / Logos */}
-      <section className="py-12 border-y border-white/5 bg-white/5">
-        <div className="max-w-7xl mx-auto px-6">
-          <p className="text-center text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-8">Trusted by 10,000+ scaling businesses</p>
-          <div className="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-50 grayscale hover:grayscale-0 transition-all">
-             <div className="text-2xl font-bold font-display">FORBES</div>
-             <div className="text-2xl font-bold font-display">TECHCRUNCH</div>
-             <div className="text-2xl font-bold font-display">WIRED</div>
-             <div className="text-2xl font-bold font-display">THE VERGE</div>
-          </div>
+      {/* Social Proof / Adelo Value Prop */}
+      <section className="py-24 bg-primary text-white relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-[100px] -mr-48 -mt-48" />
+        <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="max-w-4xl mx-auto"
+          >
+            <h2 className="text-3xl md:text-5xl font-display font-bold leading-tight mb-12">
+              Sterling brings AI into every step of marketing—from strategy to cross-channel performance—so your brand can grow with confidence.
+            </h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {[
+                { 
+                  text: "A central hub for balancing your platforms, creative, channels and metrics.",
+                  svg: (
+                    <svg viewBox="0 0 100 100" className="w-16 h-16 mx-auto mb-6 opacity-80" fill="none" stroke="currentColor" strokeWidth="2">
+                      <circle cx="50" cy="50" r="10" />
+                      <path d="M50 20v20M50 60v20M20 50h20M60 50h20M28 28l15 15M57 57l15 15M72 28l-15 15M43 57l-15 15" strokeLinecap="round" />
+                      <circle cx="50" cy="20" r="4" fill="currentColor" />
+                      <circle cx="50" cy="80" r="4" fill="currentColor" />
+                      <circle cx="20" cy="50" r="4" fill="currentColor" />
+                      <circle cx="80" cy="50" r="4" fill="currentColor" />
+                    </svg>
+                  )
+                },
+                { 
+                  text: "Less chaos. Better strategy. Fewer breakdowns. Quicker turn around.",
+                  svg: (
+                    <svg viewBox="0 0 100 100" className="w-16 h-16 mx-auto mb-6 opacity-80" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M50 80V20M50 20l-15 15M50 20l15 15" strokeLinecap="round" strokeLinejoin="round" />
+                      <path d="M30 60h40M35 50h30M40 40h20" strokeLinecap="round" opacity="0.5" />
+                      <path d="M20 75h60" strokeLinecap="round" />
+                    </svg>
+                  )
+                },
+                { 
+                  text: "A reality where media and creative finally act like they've met.",
+                  svg: (
+                    <svg viewBox="0 0 100 100" className="w-16 h-16 mx-auto mb-6 opacity-80" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M30 50c0-15 15-25 20-25s20 10 20 25-15 25-20 25-20-10-20-25z" strokeLinecap="round" />
+                      <path d="M70 50c0-15-15-25-20-25s-20 10-20 25 15 25 20 25 20-10 20-25z" strokeLinecap="round" strokeDasharray="4 4" />
+                      <circle cx="50" cy="50" r="8" fill="currentColor" />
+                    </svg>
+                  )
+                }
+              ].map((item, i) => (
+                <div key={i} className="p-8 rounded-3xl bg-white/10 border border-white/20 backdrop-blur-sm">
+                  {item.svg}
+                  <p className="text-lg font-medium leading-relaxed opacity-90">
+                    {item.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </section>
       {/* Features Grid */}
