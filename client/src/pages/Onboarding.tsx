@@ -237,7 +237,7 @@ export default function Onboarding() {
         },
       });
       localStorage.removeItem(STORAGE_KEY);
-      await queryClient.invalidateQueries({ queryKey: [api.auth.me.path] });
+      await queryClient.invalidateQueries({ queryKey: ["/api/user"] });
       setLocation("/app");
     } catch (error) {
       console.error("Failed to complete onboarding:", error);
