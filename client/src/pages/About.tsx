@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'wouter';
 import { Heart, Target, Lightbulb, Shield, Users, Zap, ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
+import { SterlingLogo } from "@/components/sterling/SterlingBrand";
 import logoImg from "@assets/Adelo.ai_(3)_(1)_1767479597913.png";
 
 const fadeInUp = {
@@ -22,27 +23,27 @@ export default function AboutPage() {
     {
       icon: Heart,
       title: "Human-First AI",
-      description: "We build technology that amplifies your creativity, not replaces it. Sterling works alongside you, learning your voice."
+      description: "Technology that amplifies creativity, not replaces it."
     },
     {
       icon: Target,
-      title: "Results That Matter",
-      description: "Every feature exists to drive real outcomes—more engagement, better reach, stronger connections with your audience."
+      title: "Real Outcomes",
+      description: "Strategy built to drive engagement and actual growth."
     },
     {
       icon: Lightbulb,
-      title: "Clarity Over Complexity",
-      description: "Marketing shouldn't feel overwhelming. We distill strategy into clear, actionable steps anyone can follow."
+      title: "Pure Clarity",
+      description: "No complexity. Just clear, actionable marketing steps."
     },
     {
       icon: Shield,
-      title: "Trust & Transparency",
-      description: "Your data stays yours. We're upfront about what our AI can and can't do, and we never make promises we can't keep."
+      title: "True Ownership",
+      description: "Your data stays yours. Total brand transparency."
     },
     {
       icon: Users,
-      title: "Built for Small Business",
-      description: "We understand the hustle. Adelo is designed for entrepreneurs who wear many hats and need tools that just work."
+      title: "SMB Focused",
+      description: "Built for entrepreneurs who need tools that just work."
     }
   ];
 
@@ -103,7 +104,7 @@ export default function AboutPage() {
         </div>
       </nav>
       {/* Hero Section */}
-      <section className="pt-48 pb-24 px-6 relative overflow-hidden">
+      <section className="pt-64 pb-24 px-6 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent" />
         <div className="max-w-4xl mx-auto text-center relative">
           <motion.div
@@ -135,7 +136,7 @@ export default function AboutPage() {
           </motion.div>
 
           <motion.div 
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            className="flex flex-wrap justify-center gap-6"
             variants={staggerContainer}
             initial="initial"
             whileInView="animate"
@@ -145,13 +146,13 @@ export default function AboutPage() {
               <motion.div
                 key={i}
                 variants={fadeInUp}
-                className="p-8 rounded-3xl bg-white/5 border border-white/10 hover:border-primary/30 transition-all duration-300 group"
+                className="p-8 rounded-3xl bg-white/5 border border-white/10 hover:border-primary/30 transition-all duration-300 group w-full md:w-[calc(50%-1.5rem)] lg:w-[calc(33.333%-1.5rem)] max-w-sm"
               >
                 <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
                   <value.icon size={28} className="text-primary" />
                 </div>
                 <h3 className="text-xl font-bold mb-3">{value.title}</h3>
-                <p className="text-slate-400 leading-relaxed">{value.description}</p>
+                <p className="text-slate-400 leading-relaxed text-sm font-medium">{value.description}</p>
               </motion.div>
             ))}
           </motion.div>
@@ -202,80 +203,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      {/* Trust Section */}
-      <section className="py-24 px-6">
-        <div className="max-w-5xl mx-auto">
-          <motion.div 
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">Built for Trust</h2>
-            <p className="text-slate-400 text-lg font-medium max-w-2xl mx-auto">
-              Your security and success are our top priorities
-            </p>
-          </motion.div>
 
-          <motion.div 
-            className="grid grid-cols-2 md:grid-cols-4 gap-6"
-            variants={staggerContainer}
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true }}
-          >
-            {trustPoints.map((point, i) => (
-              <motion.div
-                key={i}
-                variants={fadeInUp}
-                className="p-6 rounded-2xl bg-white/5 border border-white/10 text-center hover:border-primary/30 transition-all"
-              >
-                <point.icon size={32} className="text-primary mx-auto mb-4" />
-                <p className="text-sm font-semibold text-slate-300">{point.text}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-      {/* Team Section */}
-      <section className="py-24 px-6 bg-white/[0.02] border-y border-white/5">
-        <div className="max-w-5xl mx-auto">
-          <motion.div 
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">The Team</h2>
-            <p className="text-slate-400 text-lg font-medium max-w-2xl mx-auto">
-              A passionate team building the future of small business marketing
-            </p>
-          </motion.div>
-
-          <motion.div 
-            className="grid grid-cols-2 md:grid-cols-4 gap-6"
-            variants={staggerContainer}
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true }}
-          >
-            {team.map((member, i) => (
-              <motion.div
-                key={i}
-                variants={fadeInUp}
-                className="text-center"
-              >
-                <div className="w-24 h-24 rounded-full bg-gradient-to-br from-primary/20 to-purple-500/20 border border-white/10 mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-2xl font-bold text-slate-400">{member.placeholder}</span>
-                </div>
-                <p className="text-sm font-semibold text-slate-300">{member.role}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
       {/* CTA Section */}
       <section className="py-32 px-6">
         <motion.div 
@@ -286,7 +214,9 @@ export default function AboutPage() {
           transition={{ duration: 0.6 }}
         >
           <div className="p-12 md:p-16 rounded-[3rem] bg-gradient-to-br from-primary/10 via-purple-500/5 to-transparent border border-primary/20">
-            <Sparkles className="w-12 h-12 text-primary mx-auto mb-6" />
+            <div className="mb-8 flex justify-center">
+              <SterlingLogo size={64} />
+            </div>
             <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">Ready to Transform Your Marketing?</h2>
             <p className="text-slate-400 text-lg mb-10 max-w-2xl mx-auto">
               Join thousands of small businesses already growing smarter with Adelo and Sterling AI.
