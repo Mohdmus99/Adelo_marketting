@@ -141,11 +141,18 @@ export default function PricingPage() {
             <Link href="/#features" className="text-slate-400 hover:text-primary transition-colors font-bold text-base uppercase tracking-widest">Features</Link>
             <Link href="/#about" className="text-slate-400 hover:text-primary transition-colors font-bold text-base uppercase tracking-widest">About</Link>
             <Link href="/pricing" className="text-primary font-bold text-base uppercase tracking-widest border-b-2 border-primary">Pricing</Link>
-            <Link href="/auth">
-              <button className="px-8 py-3.5 bg-primary text-white rounded-2xl font-bold hover:bg-primary/90 transition-all text-base shadow-lg shadow-primary/20">
-                Get Started
-              </button>
-            </Link>
+            <div className="flex items-center gap-4">
+              <Link href="/auth">
+                <button className="px-8 py-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all font-bold text-base uppercase tracking-widest">
+                  Sign In
+                </button>
+              </Link>
+              <Link href="/auth?tab=register">
+                <button className="px-8 py-3 rounded-full bg-primary hover:bg-primary/90 text-white font-bold text-base uppercase tracking-widest shadow-lg shadow-primary/25 transition-all">
+                  Get Started
+                </button>
+              </Link>
+            </div>
           </div>
         </div>
       </nav>
