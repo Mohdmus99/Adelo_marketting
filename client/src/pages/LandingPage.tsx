@@ -21,7 +21,7 @@ export default function LandingPage() {
           </div>
           <div className="hidden md:flex items-center gap-8">
             <a href="#features" className="text-slate-400 hover:text-primary transition-colors font-medium text-sm uppercase tracking-widest">Features</a>
-            <a href="#pricing" className="text-slate-400 hover:text-primary transition-colors font-medium text-sm uppercase tracking-widest">Pricing</a>
+            <Link href="/pricing" className="text-slate-400 hover:text-primary transition-colors font-medium text-sm uppercase tracking-widest">Pricing</Link>
             <Link href="/auth">
               <button className="px-6 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all font-bold text-xs uppercase tracking-widest">
                 Sign In
