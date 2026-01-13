@@ -137,15 +137,15 @@ export default function PricingPage() {
             <img src={logoImg} alt="Adelo" className="h-24 w-auto cursor-pointer" />
           </Link>
           <div className="hidden md:flex items-center gap-12">
-            <Link href="/" className="text-slate-400 hover:text-primary transition-colors font-bold text-base uppercase tracking-widest" data-testid="link-nav-home">Home</Link>
-            <Link href="/#features" className="text-slate-400 hover:text-primary transition-colors font-bold text-base uppercase tracking-widest" data-testid="link-nav-features">Features</Link>
-            <Link href="/about" className="text-slate-400 hover:text-primary transition-colors font-bold text-base uppercase tracking-widest" data-testid="link-nav-about">About</Link>
-            <Link href="/pricing" className="text-primary font-bold text-base uppercase tracking-widest border-b-2 border-primary" data-testid="link-nav-pricing">Pricing</Link>
+            <Link href="/" className="text-slate-400 hover:text-primary transition-colors font-bold text-xs uppercase tracking-widest" data-testid="link-nav-home">Home</Link>
+            <Link href="/#features" className="text-slate-400 hover:text-primary transition-colors font-bold text-xs uppercase tracking-widest" data-testid="link-nav-features">Features</Link>
+            <Link href="/about" className="text-slate-400 hover:text-primary transition-colors font-bold text-xs uppercase tracking-widest" data-testid="link-nav-about">About</Link>
+            <Link href="/pricing" className="text-primary font-bold text-xs uppercase tracking-widest border-b-2 border-primary" data-testid="link-nav-pricing">Pricing</Link>
             <div className="flex items-center gap-4">
-              <Link href="/auth" className="px-8 py-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all font-bold text-base uppercase tracking-widest" data-testid="button-signin">
+              <Link href="/auth" className="px-8 py-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all font-bold text-xs uppercase tracking-widest" data-testid="button-signin">
                 Sign In
               </Link>
-              <Link href="/auth?tab=register" className="px-8 py-3 rounded-full bg-primary hover:bg-primary/90 text-white font-bold text-base uppercase tracking-widest shadow-lg shadow-primary/25 transition-all" data-testid="button-getstarted">
+              <Link href="/auth?tab=register" className="px-8 py-3 rounded-full bg-primary hover:bg-primary/90 text-white font-bold text-xs uppercase tracking-widest shadow-lg shadow-primary/25 transition-all" data-testid="button-getstarted">
                 Get Started
               </Link>
             </div>
