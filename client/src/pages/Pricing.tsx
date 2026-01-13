@@ -132,9 +132,9 @@ export default function PricingPage() {
     <div className="min-h-screen bg-[#0A0C14] text-white selection:bg-primary/30 overflow-x-hidden font-sans">
       {/* Navigation */}
       <nav className="fixed w-full z-50 bg-[#0A0C14]/80 backdrop-blur-md border-b border-white/5">
-        <div className="max-w-7xl mx-auto px-6 h-28 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <Link href="/" data-testid="link-logo-home">
-            <img src={logoImg} alt="Adelo" className="h-24 w-auto cursor-pointer" />
+            <img src={logoImg} alt="Adelo" className="h-16 w-auto cursor-pointer" />
           </Link>
           <div className="hidden md:flex items-center gap-12">
             <Link href="/" className="text-slate-400 hover:text-primary transition-colors font-bold text-base uppercase tracking-widest" data-testid="link-nav-home">Home</Link>
