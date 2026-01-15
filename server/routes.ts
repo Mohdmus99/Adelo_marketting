@@ -112,14 +112,12 @@ export async function registerRoutes(
   });
 
   // === STERLING AI (Manual Implementation - for non-streaming simple use) ===
-  app.get(api.sterling.history.path, async (req, res) => {
-    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
+  app.get(api.sterling.history.path, requireAuth, async (req, res) => {
     const history = await storage.getMessages(req.user!.id);
     res.json(history);
   });
 
-  app.post(api.sterling.chat.path, async (req, res) => {
-    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
+  app.post(api.sterling.chat.path, requireAuth, async (req, res) => {
     const { message } = req.body;
     
     // Save user message
