@@ -8,10 +8,10 @@ import OpenAI from "openai";
 import { registerChatRoutes } from "./replit_integrations/chat";
 import { registerImageRoutes } from "./replit_integrations/image";
 
-// Initialize Gemini-compatible OpenAI client via Replit AI Integrations
+// Initialize Gemini-compatible client with user-provided API key
 const genAI = new OpenAI({
-  apiKey: process.env.AI_INTEGRATIONS_GEMINI_API_KEY,
-  baseURL: process.env.AI_INTEGRATIONS_GEMINI_BASE_URL,
+  apiKey: process.env.GEMINI_API_KEY,
+  baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/",
 });
 
 // Initialize OpenAI client
