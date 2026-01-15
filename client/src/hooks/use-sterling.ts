@@ -5,7 +5,9 @@ export function useSterlingHistory() {
   return useQuery({
     queryKey: [api.sterling.history.path],
     queryFn: async () => {
-      const res = await fetch(api.sterling.history.path);
+      const res = await fetch(api.sterling.history.path, {
+        credentials: "include",
+      });
       if (!res.ok) throw new Error("Failed to fetch chat history");
       return api.sterling.history.responses[200].parse(await res.json());
     },
@@ -20,8 +22,9 @@ export function useSterlingChat() {
         method: api.sterling.chat.method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message }),
+        credentials: "include",
       });
-      if (!res.ok) throw new Error("Failed to send message");
+      if (!res.ok) throw new Error("Sterling couldn't respond");
       return api.sterling.chat.responses[200].parse(await res.json());
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: [api.sterling.history.path] }),
