@@ -1,4 +1,4 @@
-import { db } from "./db";
+import { db, pool } from "./db";
 import {
   users, posts, campaigns, analytics, sterlingMessages,
   type User, type InsertUser,
@@ -9,6 +9,8 @@ import {
 } from "@shared/schema";
 import { eq, desc } from "drizzle-orm";
 import { addDays, subDays } from "date-fns";
+import connectPgSimple from "connect-pg-simple";
+import session from "express-session";
 
 export interface IStorage {
   // User
@@ -52,6 +54,14 @@ export interface IStorage {
 
 export class DatabaseStorage implements IStorage {
   sessionStore: any;
+
+  constructor() {
+    const PgStore = connectPgSimple(session);
+    this.sessionStore = new PgStore({
+      pool,
+      createTableIfMissing: true,
+    });
+  }
 
   async getUser(id: number): Promise<User | undefined> {
     const [user] = await db.select().from(users).where(eq(users.id, id));
