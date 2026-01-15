@@ -36,6 +36,7 @@ export async function registerRoutes(
     if (req.isAuthenticated()) {
       return next();
     }
+    console.log(`[AUTH-FAILURE] Path: ${req.path}, SessionID: ${req.sessionID}, Authenticated: ${req.isAuthenticated()}`);
     res.status(401).json({ message: "Unauthorized" });
   };
 
