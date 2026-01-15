@@ -5,23 +5,19 @@ import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
 import OpenAI from "openai";
-import { GoogleGenAI } from "@google/genai";
 import { registerChatRoutes } from "./replit_integrations/chat";
 import { registerImageRoutes } from "./replit_integrations/image";
+
+// Initialize Gemini-compatible OpenAI client via Replit AI Integrations
+const genAI = new OpenAI({
+  apiKey: process.env.AI_INTEGRATIONS_GEMINI_API_KEY,
+  baseURL: process.env.AI_INTEGRATIONS_GEMINI_BASE_URL,
+});
 
 // Initialize OpenAI client
 const openai = new OpenAI({ 
   apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
   baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
-});
-
-// Initialize Gemini client via Replit AI Integrations
-const genAI = new GoogleGenAI({
-  apiKey: process.env.AI_INTEGRATIONS_GEMINI_API_KEY,
-  httpOptions: {
-    apiVersion: "",
-    baseUrl: process.env.AI_INTEGRATIONS_GEMINI_BASE_URL,
-  },
 });
 
 export async function registerRoutes(
@@ -79,15 +75,17 @@ export async function registerRoutes(
     try {
       const { prompt, platform } = req.body;
       
-      const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
-      
-      const systemPrompt = `You are a professional social media manager. Write a ${platform} post about: ${prompt}. Keep it engaging, professional, and optimized for the platform. Include hashtags.`;
+      const response = await genAI.chat.completions.create({
+        model: "gemini-3-flash-preview",
+        messages: [
+          {
+            role: "system",
+            content: `You are a professional social media manager. Write a ${platform} post about: ${prompt}. Keep it engaging, professional, and optimized for the platform. Include hashtags.`
+          }
+        ],
+      });
 
-      const result = await model.generateContent([
-        { text: systemPrompt }
-      ]);
-
-      const content = result.response.text() || "Could not generate content.";
+      const content = response.choices[0].message.content || "Could not generate content.";
       res.json({ content });
     } catch (error: any) {
       console.error("Gemini Generation Error:", error);
@@ -130,17 +128,19 @@ export async function registerRoutes(
     });
 
     try {
-      // Get Gemini model for reasoning
-      const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
+      // Use Gemini-compatible OpenAI client for reasoning
+      const response = await genAI.chat.completions.create({
+        model: "gemini-3-pro-preview",
+        messages: [
+          {
+            role: "system",
+            content: "You are Sterling, a senior marketing strategist for Adelo. You are calm, confident, and professional. Provide actionable marketing advice. Format with bullet points and clear sections. End with a question or next step."
+          },
+          { role: "user", content: message }
+        ],
+      });
 
-      const systemPrompt = "You are Sterling, a senior marketing strategist for Adelo. You are calm, confident, and professional. Provide actionable marketing advice. Format with bullet points and clear sections. End with a question or next step.";
-
-      const result = await model.generateContent([
-        { text: systemPrompt },
-        { text: message }
-      ]);
-
-      const aiContent = result.response.text() || "I'm having trouble thinking right now.";
+      const aiContent = response.choices[0].message.content || "I'm having trouble thinking right now.";
 
       // Save AI message
       const aiMessage = await storage.createSterlingMessage({
